@@ -1,6 +1,6 @@
 # Project Defeat
 
-A gear / talent / raid comp planner for **World of Warcraft: The Burning Crusade Classic (Anniversary), Phase 2**.
+A gear / talent / raid comp planner for **World of Warcraft: The Burning Crusade Classic (Anniversary), Phase 2**. With plans to make it into the current iteration. Sunwell is on the horizon :D
 
 **[Open the live app →](https://josephevenson08.github.io/project-defeat/)**
 
