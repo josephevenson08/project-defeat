@@ -52,6 +52,8 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 **Day 29 check (2026-12-01):** the Track verdicts stand, with one new finding about today's app. (1) A repo read shows **gems are not held to the Phase 2 ceiling**: the socket dropdown can offer, and the upgrade finder and compare panel can assume, gems tagged phase 3 or 5. The same code does not check the unique-equipped flag on gems. This is from reading code and data; the app was not run. See "Day 29 additions" and questions 27 and 28. Any fix needs your go. (2) The one Wowhead page tried did not load. (3) A Blue Tracker copy of Blizzard's EU hotfix thread shows nothing after 2026-10-27, and no Blizzard Sunwell date was seen.
 
+**Day 30 check (2026-12-02):** the Track verdicts stand. (1) A repo read of consumables and buffs (code and data only; the app was not run): the 31 consumables and the buffs have **no phase field at all**, so the Phase 2 ceiling cannot reach them. They are a fifth place that needs a phase decision, with gems. (2) Two sources say Phase 3 added **Shattrath flasks** (bought with Mark of the Illidari, raid zones only) and **Flask of Chromatic Wonder**. The app holds the base flasks and Chromatic Wonder, but no Shattrath variants and no potions. See "Day 30 additions" and question 29. (3) Blizzard's BlizzCon 2026 round-up post (as summarised by the fetch helper) does not mention TBC Anniversary or the Sunwell, and no Blizzard Sunwell date was seen.
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and the Phase 5 (Sunwell) date. As of 2026-11-16 no Blizzard date for Sunwell was found.
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -340,6 +342,30 @@ Read directly from the repo on 2026-12-01 (code read, plus a throwaway compariso
 - Gap rows 1 and 5 change: gems are a fourth place that needs the phase value, and today they have none.
 - Package 1's check "no second place stores the phase number" would pass while gems stay unfiltered. A new check is added to package 1 below. Applying the ceiling to gems would change what players see, so it breaks package 1's "no visible change" rule and should be a separate, owner-approved fix.
 - For the update itself, the phase-3 gems need no new ingest. Turning them on is a ceiling decision. Design sources are still unsourced.
+
+### Day 30 additions: consumables and buffs under the phase ceiling
+
+Read directly from the repo on 2026-12-02 (code and data read, one throwaway script outside the repo). **The app and its tests were not run.**
+
+**What the data holds.**
+
+- `consumableCatalogue.json` has 31 consumables: 7 Flasks, 11 Battle Elixirs, 6 Guardian Elixirs and 7 Foods. Stat values come from the pinned wowsims snapshot (`sim/core/consumes.go`), names and ids from Wowhead search suggestions.
+- The `Consumable` type has no phase field, and all 31 records have `source: "Other"`. No code in `src/domain/consumables` mentions a phase, and the only buff-side mention is a comment in `sampleBuffs.ts` that calls the list "the raid buffs of TBC Phase 2". Buffs carry no phase field either.
+- There are no potion records (the four categories are Flask, Battle Elixir, Guardian Elixir and Food), so Haste Potion and Destruction Potion, both named in Phase 3 guides, are not modelled.
+- `getConsumablesForRole` filters by role only, so the buffs panel offers every record to a matching role.
+- Buffs: the file's own header says 32 raid buffs after Tranquil Air Totem was removed on 2026-10-09 by the owner's call (a line count of `id: '` gave 33, not reconciled). The Day 8 finding (Blizzard's 2.5.5 notes make Heroism and Bloodlust raid-wide) is already in the buff scope data.
+
+**What the game added (two sources, neither Blizzard).**
+
+- Wowhead news (posted 2026-09-03) says **Mark of the Illidari** is a Phase 3 currency. It drops from trash in Serpentshrine Cavern, Tempest Keep, Hyjal Summit and Black Temple (Wowhead adds that Sunwell is planned later). At Shattrath, after Exalted with the Sha'tar, Cenarion Expedition and your Aldor or Scryer faction, it buys six "Shattrath" flasks (Fortification, Mighty Restoration, Supreme Power, Relentless Assault, Pure Death, Blinding Light), usable only in raid zones, plus Haste Potion and Destruction Potion in stacks of ten.
+- Method (written 2026-07-21, before launch, so a prediction) says every flask gets a Shattrath version for one Mark each, and that **Flask of Chromatic Wonder** (35 all-magic resistance, +18 stats, learned by Alchemists at Honored with the Violet Eye) is new in Phase 3.
+
+**What it means for the plan.**
+
+- Gap row 8: consumables and buffs are a fifth place without a phase value. The same decision as gems applies: today the picker shows all 31 regardless of ceiling.
+- The Shattrath flasks are probably separate items with their own ids. Whether their stats match the base flasks, and whether their raid-only rule matters to the planner, is unread. They would need new records and a source type (the catalogue has only "Other").
+- Chromatic Wonder (id 33208) is already in the catalogue. Whether it should show at Phase 2 is a ceiling question, and its stats were not compared with a tooltip.
+- Both sources for the new flasks are a news post and a guide, so they stay under "Unverified" until Blizzard's Phase 3 post or a tooltip agrees.
 
 ---
 
@@ -960,6 +986,7 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 - **Day 28:** which ids Day 26's nine "of Shadow Wrath" items had, and whether the supplement already holds their base records. This replaces the Day 26 and 27 lines that treat them as absent.
 - **Day 28:** Timesaver's statement that Blizzard's roadmap calls Zul'Aman Phase 3.5 and Sunwell Phase 4 (secondhand; graphic not seen).
 - **Day 29:** what the gem dropdown and upgrade finder show on screen (code read only), whether Quick Dawnstone's phase-5 tag is right, and which enchants are new in Phase 3 or 4.
+- **Day 30:** whether the Shattrath flasks and Flask of Chromatic Wonder exist as described (Wowhead news 2026-09-03 and a pre-launch Method guide only), their item ids and stats, whether potions should be modelled, and whether the 2026-10-22 update changed any consumable. Blizzard's BlizzCon 2026 round-up was read as a helper summary only.
 
 ---
 
@@ -977,7 +1004,7 @@ or more.
 | 5 | **Gems and enchants** | Epic gems and any new enchants. Update per-spec gem recommendations. Day 5: gem list and design sources still unsourced. Day 29: repo audited. 35 phase-3 Epic gems are present; gems skip the ceiling and the unique-equipped flag; enchants have no phase field. | M |
 | 6 | **Tier lists** | Day 10: re-ingest Wowhead's three tier pages (the ingest's title check requires "Phase 2" and must be parameterised) and redo the Warcraft Logs table (`dpsReference.ts`) for Phase 3 or 4 by hand. Panel and format wording change; join logic does not. Tier letters for the current phase are unread; a Zul'Aman logs source is unknown. A switcher needs lists keyed by phase. Day 26: all three pages read; healer is Phase 4, DPS and tank still Phase 3, with five spec moves from the app's data. | S to M (M if Wowhead cannot be used) |
 | 7 | **Acquisition and costs** | Badges of Justice, G'eras vendor, Nether Vortex as currency. `acquisitionCosts.json` needs new currencies. Day 6: the G'eras item list and costs are still unread, so this size was a guess; it also needs a vendor source type, since the catalogue has no source field. Day 25: one current list (80 gear items, five price points, plus Nether Vortex) fits size M. | M |
-| 8 | **Reputations, professions, consumables** | Day 9: no rep model exists in the repo; the 35 phase-3 Epic gems are already in `gemCatalogue.json` (they need verifying and a design/mining source, not adding); Day 23: the three new Outland vendor recipes (Greater Drums, Knothide Quiver, Knothide Ammo Pouch) were not found in the profession data; potion/flask changes only single-sourced. Needs the owner's call on whether rep rewards are in scope. | M (S if rep rewards are out of scope) |
+| 8 | **Reputations, professions, consumables** | Day 9: no rep model exists in the repo; the 35 phase-3 Epic gems are already in `gemCatalogue.json` (they need verifying and a design/mining source, not adding); Day 23: the three new Outland vendor recipes (Greater Drums, Knothide Quiver, Knothide Ammo Pouch) were not found in the profession data; potion/flask changes only single-sourced. Needs the owner's call on whether rep rewards are in scope. Day 30: consumables (31) and buffs have no phase field; Shattrath flasks and potions are absent (two non-Blizzard sources); see question 29. | M (S if rep rewards are out of scope) |
 | 9 | **Simulation** | Only if balance or class changes exist. `dpsReference.ts` and the rotation work depend on the answer to the unverified items above. | unknown |
 | 10 | **UI and copy** | Phase chip, provenance lines, phase switcher, README and docs text that says "Phase 2". | S to M |
 | 11 | **Tests** | Day 11: 431 to 434 tests. Phase wording is in 9 spec files; `planner.spec.ts` alone is 13,439 lines and imports 27 `...Phase2Bis` names, so renaming them breaks the whole file at once. Four groups of change (see "Test and docs impact (Day 11)"). | M to L |
@@ -1023,6 +1050,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 
 27. **Gems above the ceiling today.** (Added Day 29) Phase 3 and 5 gems can be chosen, and assumed by the upgrade finder, while items stop at Phase 2. Is that wanted (for example because you count these gems as available now), a bug to fix as a small separate change, or something to leave until the ceiling rises? A fix must also settle Quick Dawnstone, which the Restoration Shaman guide picks but the data tags phase 5.
 28. **Unique-equipped gems.** (Added Day 29) The upgrade finder and compare panel can fill several sockets with one unique gem. Fix it now as its own change, or fold it into the phase work? Either way it is a `src/` change and waits for your go.
+29. **Consumables and phase.** (Added Day 30) The 31 consumables and the buffs have no phase, so they always show. Phase 3 reportedly added Shattrath flasks and Flask of Chromatic Wonder, which the app only partly holds. Should consumables follow the phase ceiling like items, stay as one always-available list, and should the Shattrath flasks and potions be added at all? This is a data-scope call; nothing changes without your go.
 
 ---
 
@@ -1725,6 +1753,29 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 ---
 
+### Day 30: 2026-12-02
+
+**Done**
+- Re-verify run. The repo was already cloned and clean at `origin/main` (`1742e9f`). `add_repo` and `register_repo_root` were not available and not needed.
+- Four searches (Sunwell date, hotfixes, new consumables, BlizzCon 2026) and four page fetches: Wowhead news on Mark of the Illidari, Method's Phase 3 prep guide, Timesaver's BlizzCon page and Blizzard's BlizzCon round-up. All four loaded.
+- Repo audit of consumables and buffs, read-only, one throwaway script outside the repo. No app, test or ingest runs.
+
+**Learned**
+- Consumables and buffs carry no phase, so the ceiling cannot reach them. See "Day 30 additions". Consumables are 31 records, all with source "Other", and no potions.
+- Phase 3 reportedly added Shattrath flasks (Mark of the Illidari) and Flask of Chromatic Wonder. Two non-Blizzard sources only.
+- Timesaver (2026-09-08) quotes Blizzard's 2026-01-29 line that Classic clarity would come "at BlizzCon 2026". Blizzard's BlizzCon round-up, as the helper summarised it, has nothing on TBC Anniversary or Sunwell. No Blizzard Sunwell date was seen. The hotfix search showed nothing newer than the 2026-10-27 entry already logged.
+
+**Corrections**
+- None to earlier days. The Day 8 note on raid-wide Heroism is consistent with the buff scope data.
+
+**Still unsure**
+- Shattrath flask ids and stats, Chromatic Wonder's stats, any consumable change in the 2026-10-22 update, the buff count (32 vs 33), plus everything on the Day 29 list: Phase 4 lists for 22 specs, Phase 3 lists, the nine suffix-item ids, DPS and tank tier pages, the two disputed badge items, older raids' attunements, the Sunwell date.
+
+**Next (Day 31)**
+- Try a Blizzard-sourced check of Phase 3 consumables (the Phase 3 post, or a tooltip for the Shattrath flask). Then the no-fetch audit of professions (gap row 8): do crafting recipes and the Outland vendor recipes from Day 23 exist in `src/domain/professions`? One Sunwell and hotfix search; stop at the first Wowhead refusal.
+
+---
+
 ## Sources (Day 1)
 
 - Warcraft Tavern, content phases, schedule and roadmap: https://www.warcrafttavern.com/tbc/guides/phases/
@@ -1966,3 +2017,11 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - warcraft.wiki.gg, Anniversary Edition (only the first part read as page text): https://warcraft.wiki.gg/wiki/World_of_Warcraft:_Burning_Crusade_Classic_Anniversary_Edition
 - Not loaded: https://www.wowhead.com/tbc/guide/shadow-priest-dps-za-phase-4-best-in-slot-gear-burning-crusade
 - Repo files read (some in part): `src/domain/gems/gemCatalogue.json`, `metaGemRequirements.json`, `sampleGems.ts`, `gemTypes.ts`, `src/domain/enchants/enchantCatalogue.json`, `enchantSupplement.json`, `enchantTypes.ts`, `sampleEnchants.ts`, `src/domain/bis/bisRecommendations.json`, `src/features/simulator/findUpgrades.ts`, `src/features/gear/SlotPane.tsx`, `compareItems.ts`, `src/domain/builds/addonImport.ts`, `src/domain/gear/itemCatalogue.ts`, `tools/ingest/ingest-gems-enchants.mjs`
+
+## Sources (Day 30)
+
+- Wowhead news, Mark of the Illidari (posted 2026-09-03): https://www.wowhead.com/news/take-advantage-of-mark-of-the-illidari-for-free-raid-consumables-382623
+- Method, how to prepare for Phase 3 (written 2026-07-21, pre-launch): https://www.method.gg/wow-classic/how-to-prepare-for-phase-3-of-wow-tbc-anniversary
+- Timesaver.gg, BlizzCon 2026 page (2026-09-08, low-trust): https://timesaver.gg/blog/tbc-anniversary-blizzcon-2026-what-it-means-for-your-realm
+- Blizzard, WoW at BlizzCon 2026 news round-up (read as a helper summary): https://news.blizzard.com/en-us/article/24301145/world-of-warcraft-at-blizzcon-2026-news-round-up
+- Repo files read: `src/domain/consumables/consumableCatalogue.json`, `consumableTypes.ts`, `sampleConsumables.ts`, `src/domain/buffs/sampleBuffs.ts` (header), `buffExclusivity.ts`, `buffScope.ts` (parts), `src/features/buffs/BuffsPanel.tsx` (parts)
