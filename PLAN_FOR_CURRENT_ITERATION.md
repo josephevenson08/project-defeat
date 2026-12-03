@@ -54,6 +54,8 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 **Day 30 check (2026-12-02):** the Track verdicts stand. (1) A repo read of consumables and buffs (code and data only; the app was not run): the 31 consumables and the buffs have **no phase field at all**, so the Phase 2 ceiling cannot reach them. They are a fifth place that needs a phase decision, with gems. (2) Two sources say Phase 3 added **Shattrath flasks** (bought with Mark of the Illidari, raid zones only) and **Flask of Chromatic Wonder**. The app holds the base flasks and Chromatic Wonder, but no Shattrath variants and no potions. See "Day 30 additions" and question 29. (3) Blizzard's BlizzCon 2026 round-up post (as summarised by the fetch helper) does not mention TBC Anniversary or the Sunwell, and no Blizzard Sunwell date was seen.
 
+**Day 31 check (2026-12-03):** the Track verdicts stand. (1) The Shattrath flasks now have a second source (warcraft.wiki.gg, original game): the one read, Pure Death, has the same effect as the base flask the app already holds, so it needs a source note more than new stats. (2) **Correction to Day 23:** the Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes are already in the repo's scraped recipe file (`tools/ingest/data`), just not in what the app shows. No profession data has a phase field (question 30). (3) Blizzard's US hotfix thread is still titled "Updated October 27", so no hotfix after that date was seen, and no Blizzard Sunwell date was found.
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and the Phase 5 (Sunwell) date. As of 2026-11-16 no Blizzard date for Sunwell was found.
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -366,6 +368,31 @@ Read directly from the repo on 2026-12-02 (code and data read, one throwaway scr
 - The Shattrath flasks are probably separate items with their own ids. Whether their stats match the base flasks, and whether their raid-only rule matters to the planner, is unread. They would need new records and a source type (the catalogue has only "Other").
 - Chromatic Wonder (id 33208) is already in the catalogue. Whether it should show at Phase 2 is a ceiling question, and its stats were not compared with a tooltip.
 - Both sources for the new flasks are a news post and a guide, so they stay under "Unverified" until Blizzard's Phase 3 post or a tooltip agrees.
+
+### Day 31 additions: Shattrath flasks and the profession data
+
+Read on 2026-12-03. Repo files were read directly with throwaway scripts outside the repo. **The app, tests and ingest scripts were not run.**
+
+**Shattrath flasks: second source (original-game wiki, not Anniversary).**
+
+- warcraft.wiki.gg's Shattrath Flask of Pure Death page gives item id **35716**, the same effect as the base flask (up to 80 Shadow, Fire and Frost spell damage), Bind on Pickup, "Only active in Tempest Keep, Serpentshrine Cavern, Caverns of Time: Mount Hyjal, Black Temple and the Sunwell Plateau", sold for **1 Mark of the Illidari** by Arcanist Xorith (Scryer) and Haldor the Compulsive (Aldor). Added in original patch 2.4.0.
+- Its Mark of the Illidari page lists the same six Shattrath flasks as Wowhead's 2026-09-03 news, and the same Exalted requirements (Aldor or Scryers, Sha'tar, Cenarion Expedition).
+- So the item facts now have two sources (Wowhead news for the Anniversary, the wiki for the original item). That they are live in the Anniversary still rests on Wowhead's news alone. No Blizzard text read mentions them.
+- For the planner, the Shattrath flask read today has **the same stat effect as the base flask** that is already in the catalogue (22866, 80 Fire/Frost/Shadow). It differs only in id, source, binding and the raid-only rule. If the other five match too (not read), the sim needs no new stats, only a source note. Only one of the six was read.
+
+**Profession data (repo).**
+
+- The app's Professions tab reads `src/domain/professions/craftingPaths.json`, a levelling path for nine professions, generated from `tools/ingest/data/professionRecipes.json` (2,079 recipes scraped from Wowhead's TBC spell lists). Neither file has a phase field. Recipe records carry an optional Wowhead source code (2 drop, 4 quest, 5 vendor, 6 trainer) and, for 691 of them, a training cost.
+- **Correction to Day 23.** Day 23 said Greater Drums, Knothide Quiver and Knothide Ammo Pouch were not in the profession data. That search covered `src/domain` only, and it is right for what the app shows. But the recipe source file under `tools/ingest/data` already holds all five Greater Drums (War, Speed, Restoration, Battle, Panic), Knothide Quiver (34100) and Knothide Ammo Pouch (34099). The two Knothide records carry a trainer cost, not a vendor source. So adding them to the app is a display choice, not a new scrape.
+- warcraft.wiki.gg says Greater Drums of Speed was added in **patch 2.5.1 (2021, TBC Classic)**, sold by Kurenai or Mag'har vendors at Honored. That matches Blizzard's 2026-10-22 post saying the recipes reach Outland faction vendors then. It does not mention the Tinnitus debuff, which Day 8 had from Tavern only.
+- The recipe file also holds **Flask of Chromatic Wonder** (vendor), **Haste Potion** and **Destruction Potion** (drop) and the four **Alchemist Stones**. It holds no Shattrath flask, which fits: those are bought, not crafted.
+- `professionPayoffs.ts` is the only profession file with a phase field (optional). It puts the Jewelcrafting figurines and necklaces and the Alchemist Stones at phase 5, all flagged as needing verification. Its Leatherworking line already says "Greater versions later gain 40-yard range and an instant cast", with no phase and no date.
+- **Levelling paths and later recipes.** None of the path's recipes for skill 300 and up is a Greater Drums or Knothide recipe. Several steps use recipes whose spell ids are high (for example Adamantite Weapon Chain 42688, Blood of Amber 42592, Kibler's Bits 43772, Elixir of Ironskin 39639). High ids often mean a later original patch, but **this was not checked** and does not show they are unavailable at Phase 2. Listed under Unverified.
+
+**What it means for the plan.**
+
+- Gap row 8, professions part: the recipe data the update needs is already scraped. What is missing is a phase or "available from" note, which no profession data has today, and the owner's call on whether the tab should show it (question 30).
+- Shattrath flasks: if added, they need a source note (Mark of the Illidari, Exalted reps, raid-only) more than new stats.
 
 ---
 
@@ -971,7 +998,7 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 - **Day 23 (superseded Day 25):** the G'eras item names and badge costs then came only from Timesaver.gg, which calls its list "expected". No per-boss Zul'Aman loot had been read then (see Day 24).
 - **Day 23:** the Zul'Aman item level table and 13-badge figure come from one Wowhead page written before the Anniversary launch.
 - **Day 23 (narrowed Day 25):** which catalogue phase tags are wrong. See "Day 25 additions: G'eras badge gear" for the 22 candidates; none is proven in game.
-- ~~**Day 9:** drum recipes unchecked in `craftingPaths.json`.~~ Checked Day 23: it has Drums of War, Battle and Panic; a search of the domain data (catalogue and icons excluded) found no Greater Drums, Knothide Quiver or Knothide Ammo Pouch.
+- ~~**Day 9:** drum recipes unchecked in `craftingPaths.json`.~~ Checked Day 23: it has Drums of War, Battle and Panic; a search of the domain data (catalogue and icons excluded) found no Greater Drums, Knothide Quiver or Knothide Ammo Pouch. (Day 31 correction: they are in `tools/ingest/data/professionRecipes.json`, which the app does not load directly; see "Day 31 additions".)
 
 - **Day 24:** the Zul'Aman per-boss list is one Wowhead page dated before the Anniversary launch; it does not name its version.
 - **Day 24:** the Black Temple item list is one original-game Icy Veins priority guide; it may be incomplete or differ on the Anniversary.
@@ -986,7 +1013,8 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 - **Day 28:** which ids Day 26's nine "of Shadow Wrath" items had, and whether the supplement already holds their base records. This replaces the Day 26 and 27 lines that treat them as absent.
 - **Day 28:** Timesaver's statement that Blizzard's roadmap calls Zul'Aman Phase 3.5 and Sunwell Phase 4 (secondhand; graphic not seen).
 - **Day 29:** what the gem dropdown and upgrade finder show on screen (code read only), whether Quick Dawnstone's phase-5 tag is right, and which enchants are new in Phase 3 or 4.
-- **Day 30:** whether the Shattrath flasks and Flask of Chromatic Wonder exist as described (Wowhead news 2026-09-03 and a pre-launch Method guide only), their item ids and stats, whether potions should be modelled, and whether the 2026-10-22 update changed any consumable. Blizzard's BlizzCon 2026 round-up was read as a helper summary only.
+- **Day 30:** whether the Shattrath flasks and Flask of Chromatic Wonder exist as described (Wowhead news 2026-09-03 and a pre-launch Method guide only), their item ids and stats, whether potions should be modelled, and whether the 2026-10-22 update changed any consumable. Blizzard's BlizzCon 2026 round-up was read as a helper summary only. (Day 31: partly reduced. The six flask names, the Exalted requirements and Pure Death's id 35716, effect, price and raid-only rule now also come from warcraft.wiki.gg, an original-game source. Live Anniversary status is still Wowhead-only; the other five flasks' ids and stats are unread.)
+- **Day 31:** whether the levelling-path steps with high spell ids (Adamantite Weapon Chain 42688, Blood of Amber 42592, Kibler's Bits 43772, Elixir of Ironskin 39639 and others) were available in Anniversary Phase 2. Spell ids were only noticed, not looked up. Also the Tinnitus debuff on Greater Drums, which the wiki page read today does not mention (Tavern only, Day 8).
 
 ---
 
@@ -1004,7 +1032,7 @@ or more.
 | 5 | **Gems and enchants** | Epic gems and any new enchants. Update per-spec gem recommendations. Day 5: gem list and design sources still unsourced. Day 29: repo audited. 35 phase-3 Epic gems are present; gems skip the ceiling and the unique-equipped flag; enchants have no phase field. | M |
 | 6 | **Tier lists** | Day 10: re-ingest Wowhead's three tier pages (the ingest's title check requires "Phase 2" and must be parameterised) and redo the Warcraft Logs table (`dpsReference.ts`) for Phase 3 or 4 by hand. Panel and format wording change; join logic does not. Tier letters for the current phase are unread; a Zul'Aman logs source is unknown. A switcher needs lists keyed by phase. Day 26: all three pages read; healer is Phase 4, DPS and tank still Phase 3, with five spec moves from the app's data. | S to M (M if Wowhead cannot be used) |
 | 7 | **Acquisition and costs** | Badges of Justice, G'eras vendor, Nether Vortex as currency. `acquisitionCosts.json` needs new currencies. Day 6: the G'eras item list and costs are still unread, so this size was a guess; it also needs a vendor source type, since the catalogue has no source field. Day 25: one current list (80 gear items, five price points, plus Nether Vortex) fits size M. | M |
-| 8 | **Reputations, professions, consumables** | Day 9: no rep model exists in the repo; the 35 phase-3 Epic gems are already in `gemCatalogue.json` (they need verifying and a design/mining source, not adding); Day 23: the three new Outland vendor recipes (Greater Drums, Knothide Quiver, Knothide Ammo Pouch) were not found in the profession data; potion/flask changes only single-sourced. Needs the owner's call on whether rep rewards are in scope. Day 30: consumables (31) and buffs have no phase field; Shattrath flasks and potions are absent (two non-Blizzard sources); see question 29. | M (S if rep rewards are out of scope) |
+| 8 | **Reputations, professions, consumables** | Day 9: no rep model exists in the repo; the 35 phase-3 Epic gems are already in `gemCatalogue.json` (they need verifying and a design/mining source, not adding); Day 23: the three new Outland vendor recipes (Greater Drums, Knothide Quiver, Knothide Ammo Pouch) were not found in the profession data; potion/flask changes only single-sourced. Needs the owner's call on whether rep rewards are in scope. Day 30: consumables (31) and buffs have no phase field; Shattrath flasks and potions are absent (two non-Blizzard sources); see question 29. Day 31: correction, the three Outland recipes are in the scraped recipe file under `tools/ingest/data`, only not shown by the app; no profession file but `professionPayoffs.ts` has a phase field (question 30). The one Shattrath flask read matches its base flask's stats. | M (S if rep rewards are out of scope) |
 | 9 | **Simulation** | Only if balance or class changes exist. `dpsReference.ts` and the rotation work depend on the answer to the unverified items above. | unknown |
 | 10 | **UI and copy** | Phase chip, provenance lines, phase switcher, README and docs text that says "Phase 2". | S to M |
 | 11 | **Tests** | Day 11: 431 to 434 tests. Phase wording is in 9 spec files; `planner.spec.ts` alone is 13,439 lines and imports 27 `...Phase2Bis` names, so renaming them breaks the whole file at once. Four groups of change (see "Test and docs impact (Day 11)"). | M to L |
@@ -1050,7 +1078,8 @@ These need an answer before the plan can be called final. The daily runs add to 
 
 27. **Gems above the ceiling today.** (Added Day 29) Phase 3 and 5 gems can be chosen, and assumed by the upgrade finder, while items stop at Phase 2. Is that wanted (for example because you count these gems as available now), a bug to fix as a small separate change, or something to leave until the ceiling rises? A fix must also settle Quick Dawnstone, which the Restoration Shaman guide picks but the data tags phase 5.
 28. **Unique-equipped gems.** (Added Day 29) The upgrade finder and compare panel can fill several sockets with one unique gem. Fix it now as its own change, or fold it into the phase work? Either way it is a `src/` change and waits for your go.
-29. **Consumables and phase.** (Added Day 30) The 31 consumables and the buffs have no phase, so they always show. Phase 3 reportedly added Shattrath flasks and Flask of Chromatic Wonder, which the app only partly holds. Should consumables follow the phase ceiling like items, stay as one always-available list, and should the Shattrath flasks and potions be added at all? This is a data-scope call; nothing changes without your go.
+29. **Consumables and phase.** (Added Day 30) The 31 consumables and the buffs have no phase, so they always show. Phase 3 reportedly added Shattrath flasks and Flask of Chromatic Wonder, which the app only partly holds. Should consumables follow the phase ceiling like items, stay as one always-available list, and should the Shattrath flasks and potions be added at all? This is a data-scope call; nothing changes without your go. (Day 31: the Shattrath Flask of Pure Death has the same effect as the base flask, per an original-game wiki page, so the choice is mostly about showing its source and raid-only rule, not new stats.)
+30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go.
 
 ---
 
@@ -1776,6 +1805,31 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 ---
 
+### Day 31: 2026-12-03
+
+**Done**
+- Re-verify run. The repo was already cloned and clean; fetched and reset to `origin/main` (`8d09bc0`). `add_repo` and `register_repo_root` were not available and not needed.
+- Four searches (Shattrath flasks, Sunwell date, Greater Drums recipes, hotfixes) and five fetches: warcraft.wiki.gg's Shattrath Flask of Pure Death, Mark of the Illidari, Pattern: Greater Drums of Speed and Greater Drums of Speed pages, and page 47 of Blizzard's US hotfix thread. All five loaded. No Wowhead page was tried.
+- No Blizzard Phase 3 consumable text was re-read: Day 9 already read that post in full and found no flask or potion news.
+- Repo audit of profession data, read-only: `src/domain/professions/*` (parts), `craftingPaths.json`, `tools/ingest/data/professionRecipes.json`, `consumableCatalogue.json`. Throwaway scripts outside the repo. No app, test or ingest runs.
+
+**Learned**
+- The Shattrath flasks have a second, original-game source. Pure Death (35716) has the same effect as the catalogued base flask, plus a raid-only rule and a 1-Mark price. See "Day 31 additions".
+- The scraped recipe file already holds the three Outland Leatherworking recipes Blizzard named, plus Chromatic Wonder, Haste and Destruction Potion. Only `professionPayoffs.ts` has a phase field.
+- Greater Drums came in TBC Classic patch 2.5.1 (2021), sold by Kurenai or Mag'har vendors at Honored (wiki).
+- Blizzard's US hotfix thread is titled "Updated October 27", matching the EU thread (Days 22, 29). The search showed no Blizzard Sunwell date.
+
+**Corrections**
+- Day 23 said the three Outland recipes were absent from the profession data. They are absent from what the app shows but present in `tools/ingest/data/professionRecipes.json`. Fixed in "Unverified", gap row 8 and the Day 31 additions.
+
+**Still unsure**
+- The other five Shattrath flasks' ids and stats, live Anniversary status of the flasks (Wowhead only), the high-spell-id levelling steps, Tinnitus, and everything on the Day 30 list (Phase 4 lists for 22 specs, Phase 3 lists, suffix-item ids, DPS and tank tier pages, the two disputed badge items, older raids' attunements, Sunwell date).
+
+**Next (Day 32)**
+- Look up two or three of the high-spell-id levelling recipes on warcraft.wiki.gg to see which original patch added them, and whether any could be missing at Phase 2. Read the other Shattrath flask pages on the wiki if quick. One Sunwell and hotfix check; try one Wowhead page only if fetching has recovered, and stop at the first refusal.
+
+---
+
 ## Sources (Day 1)
 
 - Warcraft Tavern, content phases, schedule and roadmap: https://www.warcrafttavern.com/tbc/guides/phases/
@@ -2025,3 +2079,13 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Timesaver.gg, BlizzCon 2026 page (2026-09-08, low-trust): https://timesaver.gg/blog/tbc-anniversary-blizzcon-2026-what-it-means-for-your-realm
 - Blizzard, WoW at BlizzCon 2026 news round-up (read as a helper summary): https://news.blizzard.com/en-us/article/24301145/world-of-warcraft-at-blizzcon-2026-news-round-up
 - Repo files read: `src/domain/consumables/consumableCatalogue.json`, `consumableTypes.ts`, `sampleConsumables.ts`, `src/domain/buffs/sampleBuffs.ts` (header), `buffExclusivity.ts`, `buffScope.ts` (parts), `src/features/buffs/BuffsPanel.tsx` (parts)
+
+## Sources (Day 31)
+
+- warcraft.wiki.gg, Shattrath Flask of Pure Death (original game): https://warcraft.wiki.gg/wiki/Shattrath_Flask_of_Pure_Death
+- warcraft.wiki.gg, Mark of the Illidari (original game): https://warcraft.wiki.gg/wiki/Mark_of_the_Illidari
+- warcraft.wiki.gg, Pattern: Greater Drums of Speed (added 2.5.1): https://warcraft.wiki.gg/wiki/Pattern:_Greater_Drums_of_Speed
+- warcraft.wiki.gg, Greater Drums of Speed: https://warcraft.wiki.gg/wiki/Greater_Drums_of_Speed
+- Blizzard US forums, The Burning Crusade Hotfixes (title "Updated October 27"; page 47 read): https://us.forums.blizzard.com/en/wow/t/2227871/47
+- Search only (no Blizzard Sunwell date in titles): https://kami-labs.fr/en/wow-classic/tbc-phase-4-sunwell-apres-blizzcon/ , https://blizzardwatch.com/2026/01/29/burning-crusade-classic-anniversary-phase-release-dates/
+- Repo files read: `src/domain/professions/craftingPaths.json`, `professionPayoffs.ts`, `sampleCraftingGuides.ts` (search), `tools/ingest/data/professionRecipes.json`, `tools/ingest/ingest-profession-recipes.mjs` (search), `src/domain/consumables/consumableCatalogue.json`
