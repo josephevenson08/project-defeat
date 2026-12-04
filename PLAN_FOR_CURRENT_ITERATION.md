@@ -56,6 +56,8 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 **Day 31 check (2026-12-03):** the Track verdicts stand. (1) The Shattrath flasks now have a second source (warcraft.wiki.gg, original game): the one read, Pure Death, has the same effect as the base flask the app already holds, so it needs a source note more than new stats. (2) **Correction to Day 23:** the Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes are already in the repo's scraped recipe file (`tools/ingest/data`), just not in what the app shows. No profession data has a phase field (question 30). (3) Blizzard's US hotfix thread is still titled "Updated October 27", so no hotfix after that date was seen, and no Blizzard Sunwell date was found.
 
+**Day 32 check (2026-12-04):** the Track verdicts stand. (1) Two of the levelling path's late recipes (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0, the Zul'Aman patch; whether the Anniversary held them back until 2026-10-22 is unread (see "Day 32 additions" and question 30). (2) Fetching stopped after two pages: four later fetches failed on an unanswered permission request. (3) The only Sunwell page read (Kami Labs, 2026-09-15) says Blizzard gave no date; no newer Blizzard date was seen in search titles, and no hotfix after 2026-10-27 was seen.
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and the Phase 5 (Sunwell) date. As of 2026-11-16 no Blizzard date for Sunwell was found.
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -393,6 +395,24 @@ Read on 2026-12-03. Repo files were read directly with throwaway scripts outside
 
 - Gap row 8, professions part: the recipe data the update needs is already scraped. What is missing is a phase or "available from" note, which no profession data has today, and the owner's call on whether the tab should show it (question 30).
 - Shattrath flasks: if added, they need a source note (Mark of the Illidari, Exalted reps, raid-only) more than new stats.
+
+### Day 32 additions: when the late levelling recipes came in
+
+Read on 2026-12-04 from warcraft.wiki.gg (original game) and a 2007 Engadget article. No repo files were changed and nothing was run.
+
+| Levelling-path step | Spell id (repo) | What the wiki says | Second source |
+| --- | --- | --- | --- |
+| Adamantite Weapon Chain (Blacksmithing) | 42688 | Plans item 35296, **added patch 2.3.0**, world drop in TBC and from Sealed Scroll Cases | none read |
+| Kibler's Bits (Cooking 300) | 43772 | Item 33874, **added patch 2.3.0**; recipe source not named on the page | Engadget, "New recipes in Patch 2.3" (2007-10-15) lists it |
+| Blood of Amber | 42592 | not read (fetch stopped) | none |
+| Elixir of Ironskin | 39639 | not read (fetch stopped) | none |
+
+**What it means.** The repo's levelling path mixes in recipes from original patch 2.3.0, which is also the patch that brought Zul'Aman. In the Anniversary, Zul'Aman came on 2026-10-22. No source read so far says whether 2.3 profession recipes were in the game from launch or arrived with that update. There are two readings:
+
+- If they were in from launch, the path is fine at every phase and needs no change.
+- If they were held back, the app's Phase 2 levelling path has been pointing at recipes players could not get, and raising the ceiling quietly makes the path correct. A phase note on these steps would still be honest.
+
+This is a data accuracy check for package 3 (catalogue spot-check), not a new package. It needs one trusted Anniversary source (a Blizzard note or a dated Wowhead recipe page), and it adds no new work if the answer is "from launch". See question 30.
 
 ---
 
@@ -1015,6 +1035,7 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 - **Day 29:** what the gem dropdown and upgrade finder show on screen (code read only), whether Quick Dawnstone's phase-5 tag is right, and which enchants are new in Phase 3 or 4.
 - **Day 30:** whether the Shattrath flasks and Flask of Chromatic Wonder exist as described (Wowhead news 2026-09-03 and a pre-launch Method guide only), their item ids and stats, whether potions should be modelled, and whether the 2026-10-22 update changed any consumable. Blizzard's BlizzCon 2026 round-up was read as a helper summary only. (Day 31: partly reduced. The six flask names, the Exalted requirements and Pure Death's id 35716, effect, price and raid-only rule now also come from warcraft.wiki.gg, an original-game source. Live Anniversary status is still Wowhead-only; the other five flasks' ids and stats are unread.)
 - **Day 31:** whether the levelling-path steps with high spell ids (Adamantite Weapon Chain 42688, Blood of Amber 42592, Kibler's Bits 43772, Elixir of Ironskin 39639 and others) were available in Anniversary Phase 2. Spell ids were only noticed, not looked up. Also the Tinnitus debuff on Greater Drums, which the wiki page read today does not mention (Tavern only, Day 8).
+  - **Day 32 update:** two of the four are now looked up (warcraft.wiki.gg, original game). Plans: Adamantite Weapon Chain (item 35296) was added in **patch 2.3.0** (2007-11-13) as a world drop. Kibler's Bits (item 33874, Cooking 300) was added in **patch 2.3.0**; Engadget's 2007 patch 2.3 recipe list agrees. Patch 2.3.0 is the original Zul'Aman patch. Whether the Anniversary released 2.3 recipes at launch or held them for the 2026-10-22 update is **not read anywhere** and is the real question. Blood of Amber and Elixir of Ironskin were not read (fetches stopped).
 
 ---
 
@@ -1079,7 +1100,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 27. **Gems above the ceiling today.** (Added Day 29) Phase 3 and 5 gems can be chosen, and assumed by the upgrade finder, while items stop at Phase 2. Is that wanted (for example because you count these gems as available now), a bug to fix as a small separate change, or something to leave until the ceiling rises? A fix must also settle Quick Dawnstone, which the Restoration Shaman guide picks but the data tags phase 5.
 28. **Unique-equipped gems.** (Added Day 29) The upgrade finder and compare panel can fill several sockets with one unique gem. Fix it now as its own change, or fold it into the phase work? Either way it is a `src/` change and waits for your go.
 29. **Consumables and phase.** (Added Day 30) The 31 consumables and the buffs have no phase, so they always show. Phase 3 reportedly added Shattrath flasks and Flask of Chromatic Wonder, which the app only partly holds. Should consumables follow the phase ceiling like items, stay as one always-available list, and should the Shattrath flasks and potions be added at all? This is a data-scope call; nothing changes without your go. (Day 31: the Shattrath Flask of Pure Death has the same effect as the base flask, per an original-game wiki page, so the choice is mostly about showing its source and raid-only rule, not new stats.)
-30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go.
+30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go. Day 32 refinement: at least two steps on today's levelling path (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0 recipes, the patch that brought Zul'Aman. If the Anniversary held 2.3 recipes back until the Zul'Aman update (not checked), the Phase 2 path has been recommending recipes players could not get. Do you want a source check of the path's late-added recipes as part of package 3, or is the path accepted as "true for the current game" once the ceiling rises?
 
 ---
 
@@ -1830,6 +1851,31 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 ---
 
+### Day 32: 2026-12-04
+
+**Done**
+- Re-verify run. The repo was already cloned and clean; fetched and reset to `origin/main` (`ee6a555`). `add_repo` and `register_repo_root` were not available and not needed.
+- Four searches (Adamantite Weapon Chain, Kibler's Bits, Sunwell date, hotfixes) and seven fetch attempts.
+- **Loaded (4):** warcraft.wiki.gg's Plans: Adamantite Weapon Chain and Kibler's Bits pages, Engadget's 2007 "New recipes in Patch 2.3", and Kami Labs' Sunwell page.
+- **Not loaded (3):** warcraft.wiki.gg's Blood of Amber, Elixir of Ironskin and Shattrath Flask of Relentless Assault pages. Each failed because a permission request was not answered. None was retried or fetched another way, and no Wowhead page was tried.
+- No repo files were read today beyond this plan; the spell ids came from Day 31's notes.
+
+**Learned**
+- Adamantite Weapon Chain (plans item 35296, world drop) and Kibler's Bits (item 33874) were both added in original patch 2.3.0. Engadget's 2007 list agrees on Kibler's Bits. See "Day 32 additions".
+- That raises a question no source has answered: did the Anniversary hold 2.3 recipes until the Zul'Aman update? Question 30 refined.
+- Kami Labs (2026-09-15): "On Sunwell Plateau ... BlizzCon said nothing. No date." The search result titles showed no newer Blizzard date and no hotfix thread page newer than those already logged. One Blizzard news result (article 24307310) had no title in the search and was not opened.
+
+**Corrections**
+- None to earlier days. Day 31's note that the high spell ids were "not checked" stays true for two of the four.
+
+**Still unsure**
+- Whether 2.3 recipes were live at Anniversary launch, Blood of Amber and Elixir of Ironskin patches, the five other Shattrath flasks, Tinnitus, and the Day 31 list (Phase 4 lists for 22 specs, Phase 3 lists, suffix-item ids, DPS and tank tier pages, the two disputed badge items, older raids' attunements, Sunwell date).
+
+**Next (Day 33)**
+- Search for an Anniversary-dated source on 2.3 recipes (for example a Blizzard or Wowhead note on Kibler's Bits or Zul'Aman-era recipes in TBC Anniversary). If fetching works, read Blood of Amber and one Shattrath flask page. One Sunwell and hotfix check; stop at the first refusal.
+
+---
+
 ## Sources (Day 1)
 
 - Warcraft Tavern, content phases, schedule and roadmap: https://www.warcrafttavern.com/tbc/guides/phases/
@@ -2089,3 +2135,12 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Blizzard US forums, The Burning Crusade Hotfixes (title "Updated October 27"; page 47 read): https://us.forums.blizzard.com/en/wow/t/2227871/47
 - Search only (no Blizzard Sunwell date in titles): https://kami-labs.fr/en/wow-classic/tbc-phase-4-sunwell-apres-blizzcon/ , https://blizzardwatch.com/2026/01/29/burning-crusade-classic-anniversary-phase-release-dates/
 - Repo files read: `src/domain/professions/craftingPaths.json`, `professionPayoffs.ts`, `sampleCraftingGuides.ts` (search), `tools/ingest/data/professionRecipes.json`, `tools/ingest/ingest-profession-recipes.mjs` (search), `src/domain/consumables/consumableCatalogue.json`
+
+## Sources (Day 32)
+
+- warcraft.wiki.gg, Plans: Adamantite Weapon Chain (added 2.3.0): https://warcraft.wiki.gg/wiki/Plans:_Adamantite_Weapon_Chain
+- warcraft.wiki.gg, Kibler's Bits (added 2.3.0): https://warcraft.wiki.gg/wiki/Kibler%27s_Bits
+- Engadget, New recipes in Patch 2.3 (2007-10-15): https://www.engadget.com/2007-10-15-new-recipes-in-patch-2-3.html
+- Kami Labs, Sunwell Phase 4: BlizzCon gave no release date (2026-09-15): https://kami-labs.fr/en/wow-classic/tbc-phase-4-sunwell-apres-blizzcon/
+- Not loaded (permission request unanswered): https://warcraft.wiki.gg/wiki/Blood_of_Amber , https://warcraft.wiki.gg/wiki/Elixir_of_Ironskin , https://warcraft.wiki.gg/wiki/Shattrath_Flask_of_Relentless_Assault
+- Search only, not opened: https://news.blizzard.com/en-us/article/24307310/
