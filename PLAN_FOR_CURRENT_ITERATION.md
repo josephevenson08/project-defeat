@@ -58,6 +58,8 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 **Day 32 check (2026-12-04):** the Track verdicts stand. (1) Two of the levelling path's late recipes (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0, the Zul'Aman patch; whether the Anniversary held them back until 2026-10-22 is unread (see "Day 32 additions" and question 30). (2) Fetching stopped after two pages: four later fetches failed on an unanswered permission request. (3) The only Sunwell page read (Kami Labs, 2026-09-15) says Blizzard gave no date; no newer Blizzard date was seen in search titles, and no hotfix after 2026-10-27 was seen.
 
+**Day 33 check (2026-12-05):** the Track verdicts stand. (1) Kibler's Bits, one of the two 2.3 recipes on the levelling path, comes from the cooking daily reward bags (Wowpedia), and a low-trust site (IGGM, 2026-03-04) says cooking dailies were open in Anniversary Phase 1. That points to "in from launch" for that recipe, but no Blizzard or Wowhead Anniversary text was found; Adamantite Weapon Chain is still unanswered (question 30). (2) The untitled Blizzard result from Day 32 is "Hotfixes: November 24, 2026"; its body did not load, so its TBC entries are still unread. (3) No Blizzard Sunwell date was seen; Icy Veins' Anniversary overview (last updated 2026-01-13) still lists Phase 5 as "Unknown".
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and the Phase 5 (Sunwell) date. As of 2026-11-16 no Blizzard date for Sunwell was found.
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -403,7 +405,7 @@ Read on 2026-12-04 from warcraft.wiki.gg (original game) and a 2007 Engadget art
 | Levelling-path step | Spell id (repo) | What the wiki says | Second source |
 | --- | --- | --- | --- |
 | Adamantite Weapon Chain (Blacksmithing) | 42688 | Plans item 35296, **added patch 2.3.0**, world drop in TBC and from Sealed Scroll Cases | none read |
-| Kibler's Bits (Cooking 300) | 43772 | Item 33874, **added patch 2.3.0**; recipe source not named on the page | Engadget, "New recipes in Patch 2.3" (2007-10-15) lists it |
+| Kibler's Bits (Cooking 300) | 43772 | Item 33874, **added patch 2.3.0**; recipe source not named on the page | Engadget, "New recipes in Patch 2.3" (2007-10-15) lists it. Day 33: Wowpedia says the recipe is found in Barrel of Fish or Crate of Meat, the rewards of the Shattrath cooking dailies from The Rokk |
 | Blood of Amber | 42592 | not read (fetch stopped) | none |
 | Elixir of Ironskin | 39639 | not read (fetch stopped) | none |
 
@@ -413,6 +415,18 @@ Read on 2026-12-04 from warcraft.wiki.gg (original game) and a 2007 Engadget art
 - If they were held back, the app's Phase 2 levelling path has been pointing at recipes players could not get, and raising the ceiling quietly makes the path correct. A phase note on these steps would still be honest.
 
 This is a data accuracy check for package 3 (catalogue spot-check), not a new package. It needs one trusted Anniversary source (a Blizzard note or a dated Wowhead recipe page), and it adds no new work if the answer is "from launch". See question 30.
+
+### Day 33 additions: evidence on whether 2.3 recipes were in from launch
+
+Read on 2026-12-05. No repo files were read beyond this plan, and nothing was run.
+
+| Evidence | Source and trust | What it suggests |
+| --- | --- | --- |
+| Recipe: Kibler's Bits is "one of several recipes that can be found in Barrel of Fish or Crate of Meat", the rewards of the daily cooking quests from The Rokk in Lower City | Wowpedia (original game); no patch line on the page | Kibler's Bits arrives with the 2.3 cooking dailies, not as a standalone trainer or vendor recipe |
+| Cooking dailies (trainer in Lower City) and fishing dailies (Old Man Barlo) are described as Phase 1 content | IGGM, "TBC Classic Anniversary Phase 1" article (2026-03-04); low trust, a gold and boosting seller | If true, the Kibler's Bits source was open from Anniversary Phase 1 |
+| "Cooking and Fishing dailies will be available from the beginning" (quoted as a May 2021 change) | Player list on Blizzard's forum (Sawyer, 2025-06-30); about TBC Classic 2021, not the Anniversary, and not a Blizzard post | The 2021 game opened 2.3 dailies at launch; the poster himself was unsure the Anniversary would copy every 2021 change |
+
+**What it means.** Kibler's Bits now leans towards "available at Phase 1", from one low-trust Anniversary source plus the 2021 precedent. This is not settled: no Blizzard or Wowhead Anniversary text was read. Adamantite Weapon Chain (a world drop) has no Anniversary evidence either way. Blood of Amber and Elixir of Ironskin were not tried today. The cost of being wrong stays small: at worst, one or two levelling steps need a phase note. Question 30 stays open for the owner.
 
 ---
 
@@ -1036,6 +1050,7 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 - **Day 30:** whether the Shattrath flasks and Flask of Chromatic Wonder exist as described (Wowhead news 2026-09-03 and a pre-launch Method guide only), their item ids and stats, whether potions should be modelled, and whether the 2026-10-22 update changed any consumable. Blizzard's BlizzCon 2026 round-up was read as a helper summary only. (Day 31: partly reduced. The six flask names, the Exalted requirements and Pure Death's id 35716, effect, price and raid-only rule now also come from warcraft.wiki.gg, an original-game source. Live Anniversary status is still Wowhead-only; the other five flasks' ids and stats are unread.)
 - **Day 31:** whether the levelling-path steps with high spell ids (Adamantite Weapon Chain 42688, Blood of Amber 42592, Kibler's Bits 43772, Elixir of Ironskin 39639 and others) were available in Anniversary Phase 2. Spell ids were only noticed, not looked up. Also the Tinnitus debuff on Greater Drums, which the wiki page read today does not mention (Tavern only, Day 8).
   - **Day 32 update:** two of the four are now looked up (warcraft.wiki.gg, original game). Plans: Adamantite Weapon Chain (item 35296) was added in **patch 2.3.0** (2007-11-13) as a world drop. Kibler's Bits (item 33874, Cooking 300) was added in **patch 2.3.0**; Engadget's 2007 patch 2.3 recipe list agrees. Patch 2.3.0 is the original Zul'Aman patch. Whether the Anniversary released 2.3 recipes at launch or held them for the 2026-10-22 update is **not read anywhere** and is the real question. Blood of Amber and Elixir of Ironskin were not read (fetches stopped).
+  - **Day 33 update:** Kibler's Bits is a reward from the 2.3 cooking daily bags (Wowpedia), and IGGM (2026-03-04, low trust) lists cooking dailies as Anniversary Phase 1 content. This leans towards "in from launch" for Kibler's Bits only, with no Blizzard or Wowhead Anniversary source. Adamantite Weapon Chain, Blood of Amber and Elixir of Ironskin are unchanged.
 
 ---
 
@@ -1100,7 +1115,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 27. **Gems above the ceiling today.** (Added Day 29) Phase 3 and 5 gems can be chosen, and assumed by the upgrade finder, while items stop at Phase 2. Is that wanted (for example because you count these gems as available now), a bug to fix as a small separate change, or something to leave until the ceiling rises? A fix must also settle Quick Dawnstone, which the Restoration Shaman guide picks but the data tags phase 5.
 28. **Unique-equipped gems.** (Added Day 29) The upgrade finder and compare panel can fill several sockets with one unique gem. Fix it now as its own change, or fold it into the phase work? Either way it is a `src/` change and waits for your go.
 29. **Consumables and phase.** (Added Day 30) The 31 consumables and the buffs have no phase, so they always show. Phase 3 reportedly added Shattrath flasks and Flask of Chromatic Wonder, which the app only partly holds. Should consumables follow the phase ceiling like items, stay as one always-available list, and should the Shattrath flasks and potions be added at all? This is a data-scope call; nothing changes without your go. (Day 31: the Shattrath Flask of Pure Death has the same effect as the base flask, per an original-game wiki page, so the choice is mostly about showing its source and raid-only rule, not new stats.)
-30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go. Day 32 refinement: at least two steps on today's levelling path (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0 recipes, the patch that brought Zul'Aman. If the Anniversary held 2.3 recipes back until the Zul'Aman update (not checked), the Phase 2 path has been recommending recipes players could not get. Do you want a source check of the path's late-added recipes as part of package 3, or is the path accepted as "true for the current game" once the ceiling rises?
+30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go. Day 32 refinement: at least two steps on today's levelling path (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0 recipes, the patch that brought Zul'Aman. If the Anniversary held 2.3 recipes back until the Zul'Aman update (not checked), the Phase 2 path has been recommending recipes players could not get. Do you want a source check of the path's late-added recipes as part of package 3, or is the path accepted as "true for the current game" once the ceiling rises? Day 33: Kibler's Bits comes from the cooking daily bags, and one low-trust source says those dailies were open in Phase 1, so that step is probably fine at every phase; the world-drop Blacksmithing plans are still unknown.
 
 ---
 
@@ -1876,6 +1891,29 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 ---
 
+### Day 33: 2026-12-05
+
+**Done**
+- Re-verify run. The repo was already cloned and clean; fetched and reset to `origin/main` (`4896dec`). `add_repo` and `register_repo_root` were not available and not needed.
+- Seven searches (2.3 recipes in the Anniversary, Sunwell date, hotfixes, Kibler's Bits source, cooking dailies twice, 2021 dailies) and eight fetches. All loaded except the body of Blizzard's hotfix article, which came back as page metadata only. No Wowhead page was tried.
+- No repo files were read beyond this plan.
+
+**Learned**
+- Kibler's Bits comes from the cooking daily reward bags (Wowpedia). IGGM (2026-03-04, low trust) says cooking dailies were open in Anniversary Phase 1. A player-written Blizzard forum list says TBC Classic 2021 opened the dailies at launch. See "Day 33 additions".
+- Blizzard news article 24307310 (the untitled result from Day 32) is "Hotfixes: November 24, 2026" and names The Burning Crusade Classic among the games covered, but its entries did not load. Earlier runs that saw the 2026-11-24 post found no TBC entry (Day 24), so this probably adds nothing new, but it was not read today.
+- Icy Veins' Anniversary overview was last updated 2026-01-13 and lists Phases 2 to 5 as "Unknown", so it is stale and not evidence either way. No Blizzard Sunwell date was seen in any search result title.
+
+**Corrections**
+- None to earlier days.
+
+**Still unsure**
+- Adamantite Weapon Chain, Blood of Amber and Elixir of Ironskin availability; a trusted Anniversary source for the cooking dailies; the November 24 hotfix entries; and the Day 32 list (five other Shattrath flasks, Tinnitus, Phase 4 lists for 22 specs, Phase 3 lists, suffix-item ids, DPS and tank tier pages, the two disputed badge items, older raids' attunements, Sunwell date).
+
+**Next (Day 34)**
+- Try Blood of Amber and Elixir of Ironskin on warcraft.wiki.gg for their patch. Look for a Blizzard US forum copy of the November 24 hotfix list or the TBC hotfix thread's latest page. Re-check the Wowhead DPS and tank tier pages for a Phase 4 update; stop at the first refusal. One Sunwell check.
+
+---
+
 ## Sources (Day 1)
 
 - Warcraft Tavern, content phases, schedule and roadmap: https://www.warcrafttavern.com/tbc/guides/phases/
@@ -2144,3 +2182,13 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Kami Labs, Sunwell Phase 4: BlizzCon gave no release date (2026-09-15): https://kami-labs.fr/en/wow-classic/tbc-phase-4-sunwell-apres-blizzcon/
 - Not loaded (permission request unanswered): https://warcraft.wiki.gg/wiki/Blood_of_Amber , https://warcraft.wiki.gg/wiki/Elixir_of_Ironskin , https://warcraft.wiki.gg/wiki/Shattrath_Flask_of_Relentless_Assault
 - Search only, not opened: https://news.blizzard.com/en-us/article/24307310/
+
+## Sources (Day 33)
+
+- Wowpedia, Recipe: Kibler's Bits (source: Barrel of Fish or Crate of Meat): https://wowpedia.fandom.com/wiki/Recipe:_Kibler%27s_Bits
+- warcraft.wiki.gg, Crate of Tasty Meat (a Cataclysm item, not the TBC bag; ruled out): https://warcraft.wiki.gg/wiki/Crate_of_Tasty_Meat
+- IGGM, TBC Classic Anniversary Phase 1 dungeons, professions and dailies (2026-03-04, low trust): https://www.iggm.com/news/wow-tbc-classic-anniversary-phase-1-dungeon-profession-pvp-dailies
+- Blizzard forums, player list "A list of TBC Classic changes from original" (Sawyer, 2025-06-30): https://us.forums.blizzard.com/en/wow/t/a-list-of-tbc-classic-changes-from-original-that-i-could-find/2124681
+- Blizzard forums, "Daily Fishing and Cooking Quests" (2019, retail; not relevant): https://us.forums.blizzard.com/en/wow/t/daily-fishing-and-cooking-quests/145978
+- Icy Veins, TBC Classic Anniversary overview (last updated 2026-01-13): https://www.icy-veins.com/tbc-classic/tbc-classic-anniversary-overview
+- Blizzard News, Hotfixes: November 24, 2026 (title only; body did not load): https://news.blizzard.com/en-us/article/24307310/
