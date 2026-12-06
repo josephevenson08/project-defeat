@@ -60,7 +60,10 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 **Day 33 check (2026-12-05):** the Track verdicts stand. (1) Kibler's Bits, one of the two 2.3 recipes on the levelling path, comes from the cooking daily reward bags (Wowpedia), and a low-trust site (IGGM, 2026-03-04) says cooking dailies were open in Anniversary Phase 1. That points to "in from launch" for that recipe, but no Blizzard or Wowhead Anniversary text was found; Adamantite Weapon Chain is still unanswered (question 30). (2) The untitled Blizzard result from Day 32 is "Hotfixes: November 24, 2026"; its body did not load, so its TBC entries are still unread. (3) No Blizzard Sunwell date was seen; Icy Veins' Anniversary overview (last updated 2026-01-13) still lists Phase 5 as "Unknown".
 
-**What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and the Phase 5 (Sunwell) date. As of 2026-11-16 no Blizzard date for Sunwell was found.
+**Day 34 check (2026-12-06): Blizzard has now dated the Sunwell update. Fury of the Sunwell goes live 2027-01-14, 3:00 PM Pacific (23:00 GMT).**
+Verdicts stand, with one change to the timeline. (1) Blizzard's own post "BCCA: Fury of the Sunwell Arrives January 14" (dated December 3) gives the date. It ships the Sunwell Plateau raid (six bosses, **no attunement**, all bosses open from the start, the remaining Tier 6 pieces), Magisters' Terrace (Normal and Heroic), the Isle of Quel'Danas with the Shattered Sun Offensive, and **Arena Season 4** (Season 3 ends 2027-01-04; Season 4 starts 2027-01-19). Warcraft Tavern and Blizzard Watch (2026-12-03) agree on the date. (2) **Blizzard Watch calls it "Phase 4"** ("fourth phase of content"), which is a third naming scheme (see "Naming"). (3) The app is now about **39 days from a third missed content update**, so the owner's Track A go (question 22) matters more; a smaller first release (question 23) is still the realistic way to catch up. (4) Blizzard's post reached us through the fetch helper's stored copy; only some of the other fetches loaded today.
+
+**What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
 
@@ -92,7 +95,7 @@ fan sites or a single source under "Unverified" until a second source agrees; an
 | --- | --- |
 | What the app targets | TBC Classic Anniversary **Phase 2** (Karazhan, Gruul, Magtheridon, SSC, Tempest Keep). `src/domain/phase.ts` sets `CURRENT_PHASE = 2`. |
 | What the game is on | **Phase 3** (Black Temple and Mount Hyjal) went live 2026-08-27. The **Zul'Aman / catch-up update went live 2026-10-22**. Fan sites call it Phase 3.5 or Phase 4. The owner calls it Phase 4. |
-| Next in the game | **Phase 5, Fury of the Sunwell.** No firm date. Warcraft Tavern says "Autumn 2026", patch TBA (Day 2, summary-based read). Day 24 correction: Wowhead (2026-01-29) reports that Blizzard's State of Azeroth roadmap names Fury of the Sunwell, expected "before Winter". No Blizzard text with the name or a date has been read by these runs. |
+| Next in the game | **Fury of the Sunwell (called Phase 5 by the plan and wowsims, "Phase 4" by Blizzard Watch), live 2027-01-14, 3:00 PM Pacific.** Day 34: Blizzard's own post (dated December 3) gives the date; Blizzard Watch and Warcraft Tavern agree. It adds the Sunwell Plateau (no attunement), Magisters' Terrace, the Isle of Quel'Danas and Arena Season 4 (starts 2027-01-19). Earlier days' "Autumn 2026", "before Winter" and "December 2026" were estimates and are superseded. |
 | How far behind the app is | Two content updates. The item catalogue already holds wowsims-tagged Phase 3, 4 and 5 items (see "Coupling inventory"), but rankings, raids, loot tables and tier lists do not. |
 | Ready to implement? | **No.** Day 4 found that Hyjal and Black Temple loot cannot be linked to bosses from data already in the repo. Day 5 got a token-to-boss mapping, but only from a 2019 wiki page about the original game, and Blizzard's own Phase 3 post is still unread. Day 6: Zul'Aman loot and the G'eras badge-gear list could not be read at all (fetches refused again), so the badge-gear and Zul'Aman item scope is still unknown. See "Raid data inventory (Day 4)", "Tier 6, tokens and gems (Day 5)" and "Zul'Aman and badge gear (Day 6)". Day 7: BiS lists for Phase 3 and 4 do exist on three sites, but the one Icy Veins page read is a 2022 original-game page, Wowhead's were refused, and the ingest's Wowhead URL scheme does not match the Phase 3/4 pages (see "BiS sources (Day 7)"). Day 8: no class, spell, talent or balance change was found in Blizzard's 2.5.5 PTR notes or the Zul'Aman post, so the simulator looks unaffected by game updates beyond data (see "Anniversary mechanics (Day 8)"). Day 9: Blizzard's Phase 3 post was finally read; it confirms the Hyjal/Black Temple attunement facts and the Phase 3 rep and gem sources, and the repo already holds 35 Epic phase-3 gems. See "Attunements, reputations and consumables (Day 9)". Day 10: the Spec Tier Lists tab runs on three Wowhead pages and a Phase 2 Warcraft Logs table; Wowhead's current tier letters could not be read, and the only Anniversary Phase 3 list found is a low-trust boosting site. See "Tier lists and logs data (Day 10)". Day 11: the suite is **431 to 434 tests, not 340**, and the redesign port is **finished** (steps 0 to 7, last on 2026-10-25), so the plan's old "port steps 4 to 7 are planned" was wrong. About 90 tests carry Phase 2 text, and several check numbers that will change when the ceiling rises. See "Test and docs impact (Day 11)". Day 12: risks, a nine-package order and effort ranges are drafted (about 3 to 8 weeks depending on data access, plus 1 to 3 for a switcher). Packages 1 to 3 (phase module, types, catalogue check) need no Wowhead access and change nothing visible; the data packages wait on open questions 10 and 19. See "Risks, effort and work packages (Day 12)". Day 13: implementation plan v1 written (three tracks, five gates, acceptance checks for nine packages); packages 1 to 3 can start on the owner's go, the data packages still cannot. See "Implementation plan v1 (Day 13)". Day 14: go/no-go review done; see the "Go/no-go summary" at the top. Go for packages 1 to 3 only; Sunwell still undated in every source read. Day 26: Wowhead Phase 4 gear lists for 4 specs and all three tier pages were read (see "Day 26 additions"); verdicts unchanged. Day 27: a fifth Phase 4 list (Priest healing) was read and the Tier 6 tags were checked in the catalogue (see "Day 27 additions"); verdicts unchanged. Day 28: Wowhead did not load; four Tavern pages gave summary-only picks, and the missing-item counts from Days 26 and 27 were corrected (see "Day 28 additions"). Day 29: a repo audit found that gems skip the Phase 2 ceiling (see "Day 29 additions: gems and enchants"); no new item or ranking data. |
 
@@ -106,6 +109,8 @@ Day 28 note: the finding above is about the Blizzard posts these runs read. Time
 own roadmap numbering is Phase 3.5 for Zul'Aman and Phase 4 for Sunwell, and cites Warcraft Tavern's copy of the roadmap graphic. No
 run has seen that graphic from Blizzard. Wowhead's roadmap guide (updated 2026-08-27, no Blizzard link) calls Zul'Aman Phase 4 and
 Sunwell Phase 5. This matters for question 6.
+
+Day 34 note: Blizzard's Sunwell post (read through the fetch helper) is titled "BCCA: Fury of the Sunwell Arrives January 14" and, like the Zul'Aman post, gives no phase number. Blizzard Watch's article of 2026-12-03 is titled "...Realms Move to Phase 4 on January 14, 2027" and calls Sunwell "the fourth phase of content", so it counts Zul'Aman as a mini-phase (3.5). So now **three schemes** exist for the same content: wowsims and this plan (Zul'Aman = 4, Sunwell = 5), Blizzard Watch (Zul'Aman = 3.5, Sunwell = 4), and Wowhead's roadmap guide (Zul'Aman = 4, Sunwell = 5). Blizzard itself uses names only. This makes question 6 more pressing, because a phase chip that says "Phase 4" would mean different things to different players.
 
 Sources disagree on what to call the October update. Warcraft Tavern's phase table lists "3.5" and "Phase 4: The Gods of
 Zul'Aman" on the same date, 2026-10-22. Blizzard Watch (2026-10-09) calls it "more of a mini-phase" called Phase 3.5. Until a
@@ -811,7 +816,7 @@ Nothing is left to sequence against (Day 11: port steps 0 to 7 are built and pus
 | R6 | **`planner.spec.ts` compile break** | 27 `...Phase2Bis` imports; a rename stops the whole 13,439-line file loading. | High if names change | Whole suite red | Keep old names as aliases until the end (Day 11 group A). |
 | R7 | **Tests that encode "stops at Phase 2"** | They fail by design when the ceiling rises. | Certain | M of rewrite | Rewrite in the same commit that raises the ceiling. |
 | R8 | **Full suite takes about 10.7 minutes** (HANDOFF) | Slows every check. | Certain | Cost only | Run single spec files between milestones. |
-| R9 | **Moving target** | Phase 5 (Sunwell) has no firm date, so the data model may be asked to take a third phase soon. | Medium | Rework if the model is hard-coded | Tag everything by phase from the start (package 1). |
+| R9 | **Moving target** | Phase 5 (Sunwell) is now dated **2027-01-14** (Day 34), so the data model will be asked to take a third new phase within weeks of any go. | Medium | Rework if the model is hard-coded | Tag everything by phase from the start (package 1). |
 | R10 | **Unattended research cannot fetch many pages** | Several earlier days lost reads to refused fetches. | Medium | Unverified list stays long | Question 13 (pre-approve fetch access). |
 | R11 | **Naming drift** | Blizzard uses no phase number; fan sites say 3.5 or 4. | Low | Copy only | Question 6. |
 | R12 | **Seals, buff limit, dual spec unconfirmed** | Could make the simulator wrong for the live game. | Low to medium | Sim accuracy only | Questions 16 and in-game checks by the owner. Not a blocker for data work. |
@@ -931,7 +936,7 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 | 2 | Overlords of Outland | Serpentshrine Cavern, Tempest Keep: The Eye, Arena Season 2 | 2026-05-14 | **In the app** |
 | 3 | Black Temple (patch number unknown) | Battle for Mount Hyjal (5 bosses), Black Temple (9 bosses). Arena Season 3 began Sept 1 | 2026-08-27, 3:00 PM Pacific (Blizzard Watch, MMOs.com, Warcraft Tavern agree) | **Not in the app** |
 | 3.5 / 4 | The Gods of Zul'Aman | Zul'Aman, Badges of Justice, attunement removal, dungeon changes | 2026-10-22, 3:00 PM Pacific | **Not in the app** |
-| 5 | Fury of the Sunwell | Sunwell Plateau, Magisters' Terrace, Isle of Quel'Danas, Arena Season 4 | "Autumn 2026", unconfirmed | Watch only |
+| 5 (Blizzard Watch: "4") | Fury of the Sunwell | Sunwell Plateau (6 bosses, no attunement), Magisters' Terrace (Normal and Heroic), Isle of Quel'Danas and Shattered Sun Offensive, Arena Season 4 (2027-01-19) | **2027-01-14, 3:00 PM Pacific** (Blizzard post dated Dec 3; Blizzard Watch and Warcraft Tavern agree) | Watch only; date now firm |
 
 ### What Phase 3 adds (affects the app)
 
@@ -1085,7 +1090,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 2. **Which phase is "current"?** Target the 2026-10-22 update (Phase 4) directly, or build Phase 3 first and Phase 4 on top?
    Because attunements, badges and gear all changed in October, building only Phase 3 would be out of date on arrival.
 3. **How does this fit the redesign port?** (Reworded Day 11: the port is finished, steps 0 to 7.) Nothing needs sequencing against it. The remaining choice is whether this work runs on a branch or on `main`, given that each push to `main` redeploys the site (question 7).
-4. **Phase 5.** Wait for Sunwell news, or plan the data model so it slots in later?
+4. **Phase 5.** (Updated Day 34: Sunwell is dated 2027-01-14.) Plan the data model so Sunwell slots in later, or aim to ship it with the catch-up work? Sunwell adds only the remaining Tier 6 pieces plus new loot, Magisters' Terrace, Quel'Danas gear and Arena Season 4 PvP gear; PvP data is out of scope today.
 5. **Ranking source.** Keep Wowhead as the single source (consistent with the current data), or accept a second source where
    Wowhead's phase guides lag? (Day 7: Wowhead has Phase 3 and 4 guides but is the source we cannot fetch; see 14 and 15.)
 6. **Naming.** (Added Day 2) Blizzard calls the October update "The Gods of Zul'Aman" with no phase number. In the app, label it
@@ -1107,7 +1112,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 9. **Builds and phases.** (Added Day 3) Add a phase field to saved builds (and bump the build format version), or keep builds phase-free as they are now?
 21. **Where the work happens.** (Added Day 12) Package 1 to 3 change nothing visible. Do you want them on `main` (each push redeploys) or on a branch that merges only when the whole set is ready? A branch protects the live site but delays seeing real data in the app.
 22. **Order of the first packages.** (Added Day 12) Start with the no-risk refactor (packages 1 to 3) while the data source question is open, or hold everything until questions 10 and 19 are answered?
-23. **Time budget.** (Added Day 12) The effort ranges are 3 to 8 weeks of work. Is there a target date, or a smaller first release (for example Phase 3 raids only, or Zul'Aman plus badge gear only) you would accept? Note question 2 says Phase 3 alone would be out of date on arrival.
+23. **Time budget.** (Added Day 12) The effort ranges are 3 to 8 weeks of work. Is there a target date, or a smaller first release (for example Phase 3 raids only, or Zul'Aman plus badge gear only) you would accept? Note question 2 says Phase 3 alone would be out of date on arrival. (Day 34: Sunwell goes live 2027-01-14, so anything that takes the 3 to 8 weeks estimated here would land after it. A "Phase 4 first, Sunwell next" sequence is the likely shape; your call.)
 24. **Early items under today's ceiling.** (Added Day 23) Five item level 128 relics are tagged phase 0 or 1, so the code lets them through the Phase 2 ceiling, and one low-trust source lists three of them as new badge gear. Do you want them checked in game and corrected as a small separate fix, or handled with the rest of the catalogue check (package 3)? (Day 24: Warcraft Tavern's summarised G'eras table lists all five. Life-step Belt, a Zul'Aman chest item per Wowhead but tagged phase 3, is a related case; it is hidden today, so it matters only when the ceiling moves.) Any fix is a `src/` change and waits for your go. (Day 25: Wowhead's post-launch page, updated 2026-11-04, sells all five relics for 20 badges, so the case that they are wrongly visible today is much stronger.)
 25. **Random-suffix items.** (Added Day 26) Wowhead's Phase 4 Shadow Priest list includes "of Shadow Wrath" items that are not in the catalogue. Should rankings skip them and say how many were skipped, or should the catalogue learn to hold them? The second is a larger data change. (Day 27: no rule in the catalogue builder was found that excludes them on purpose. A separate `supplement-items.mjs` already adds single items and flags them as needing verification; whether it can handle suffix items was not checked.) (Day 28: the app loads that file's output, `itemSupplement.json`, which already holds base records for several items ranked in the Phase 2 caster lists. The ten records printed carry armour or weapon basics but no stat bonuses. So also decide: show such items with base data and a note, or add suffix variants with their bonuses.)
 26. **Mixed-phase tier tab.** (Added Day 26) Wowhead's healer list is Phase 4 while its DPS and tank lists are still Phase 3. May the tab show each list with its own phase label, or should it wait until all three match?
@@ -1914,6 +1919,31 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 ---
 
+### Day 34: 2026-12-06
+
+**Done**
+- Re-verify run. The repo was already cloned and clean at `4f92519`. `add_repo` and `register_repo_root` were not available and not needed.
+- Planned five fetches and one search. The first search (Sunwell release date) found the news; of the nine fetches tried in total, the Blizzard Sunwell post, the Warcraft Tavern article and the Blizzard Watch article loaded. The Blood of Amber, Elixir of Ironskin, November 24 hotfix and Wowhead DPS tier page fetches failed on unanswered permission requests and were not retried.
+- Updated the Go/no-go summary, "Status", "Naming", the phase timeline, risk R9 and questions 4 and 23.
+
+**Learned**
+- **Sunwell has a date: 2027-01-14, 3:00 PM Pacific (23:00 GMT).** Blizzard's post "BCCA: Fury of the Sunwell Arrives January 14" (dated December 3) says so; Warcraft Tavern and Blizzard Watch (2026-12-03) agree. Three sources, one primary.
+- Content: Sunwell Plateau (Kalecgos, Brutallus, Felmyst, the Eredar Twins, M'uru, Kil'jaeden; no attunement; all bosses open; remaining Tier 6 pieces), Magisters' Terrace (Normal and Heroic), Isle of Quel'Danas with the Shattered Sun Offensive (realm progress unlocks vendors, including Badge of Justice vendors that sell epic gear and epic gems).
+- Arena: Season 3 ends 2027-01-04; Season 4 begins 2027-01-19. Brutal Gladiator Shoulders need 2000 rating and Weapons 1700; Guardian's Boots, Rings and Bracers need none. Rating gates purchase only. Unspent Arena Points convert to Honor at 1 to 10.
+- This confirms the Tier 6 claim the plan already carried: bracers, belt and boots come from Sunwell, so Phase 3 and 4 Tier 6 is a partial set (Day 5, still original-game wiki sourced for the slot split; the Blizzard post only says "remaining Tier 6 set pieces").
+- Blizzard Watch names this "Phase 4". See "Naming".
+
+**Corrections**
+- Every earlier "no Blizzard date for Sunwell" statement (Days 16 to 33) is now out of date as of 2026-12-03. They were true when written; nothing in them was wrong. The "Autumn 2026", "before Winter" and "December 2026" estimates were all too early.
+
+**Still unsure**
+- Whether the Blizzard post's time and the Season 4 dates are exact in the original text (the fetch helper returned a stored copy dated 2026-12-04; the Warcraft Tavern copy agrees). Sunwell loot lists, the Isle of Quel'Danas gear, and whether any Sunwell-tagged catalogue item is sold earlier (the two disputed badge items, Day 25 and 27). Blood of Amber and Elixir of Ironskin patches, the November 24 hotfix entries, and the Day 33 list (five other Shattrath flasks, Tinnitus, Phase 4 lists for 22 specs, Phase 3 lists, suffix-item ids, DPS and tank tier pages, older raids' attunements).
+
+**Next (Day 35)**
+- Read what Blizzard says about Sunwell gear, the Isle of Quel'Danas badge gear and any patch notes (patch number, class changes, anything that touches the simulator) now that a date exists. Check whether Sunwell loot or Tier 6 changes alter the "Tier 6 is a five-piece set" claim. One hotfix check; stop at the first refusal.
+
+---
+
 ## Sources (Day 1)
 
 - Warcraft Tavern, content phases, schedule and roadmap: https://www.warcrafttavern.com/tbc/guides/phases/
@@ -2192,3 +2222,11 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Blizzard forums, "Daily Fishing and Cooking Quests" (2019, retail; not relevant): https://us.forums.blizzard.com/en/wow/t/daily-fishing-and-cooking-quests/145978
 - Icy Veins, TBC Classic Anniversary overview (last updated 2026-01-13): https://www.icy-veins.com/tbc-classic/tbc-classic-anniversary-overview
 - Blizzard News, Hotfixes: November 24, 2026 (title only; body did not load): https://news.blizzard.com/en-us/article/24307310/
+
+## Sources (Day 34)
+
+- Blizzard, "BCCA: Fury of the Sunwell Arrives January 14" (primary, dated December 3; read as the fetch helper's stored copy): https://worldofwarcraft.blizzard.com/news/24316572
+- Warcraft Tavern, Fury of the Sunwell releases January 14 for TBC Anniversary: https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-releases-january-14-for-tbc-anniversary/
+- Blizzard Watch, realms move to Phase 4 on January 14, 2027 (2026-12-03): https://blizzardwatch.com/2026/12/03/the-burning-crusade-classic-anniversary-realms-move-to-phase-4-on-january-14-2027/
+- Search only: https://gamingcy.com/blog/fury-of-the-sunwell-tbc-anniversary-release-date
+- Not loaded (permission request unanswered): https://warcraft.wiki.gg/wiki/Blood_of_Amber , https://warcraft.wiki.gg/wiki/Elixir_of_Ironskin , https://news.blizzard.com/en-us/article/24307310/ , https://www.wowhead.com/tbc/guide/dps-rankings-tier-list-pve-burning-crusade-classic-wow
