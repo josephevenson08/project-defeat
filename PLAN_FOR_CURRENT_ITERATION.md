@@ -1923,7 +1923,7 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 **Done**
 - Re-verify run. The repo was already cloned and clean at `4f92519`. `add_repo` and `register_repo_root` were not available and not needed.
-- Planned five fetches and one search. The first search (Sunwell release date) found the news; of the nine fetches tried in total, the Blizzard Sunwell post, the Warcraft Tavern article and the Blizzard Watch article loaded. The Blood of Amber, Elixir of Ironskin, November 24 hotfix and Wowhead DPS tier page fetches failed on unanswered permission requests and were not retried.
+- One search (Sunwell release date) found the news. Of seven fetches, the Blizzard Sunwell post, the Warcraft Tavern article and the Blizzard Watch article loaded. The Blood of Amber, Elixir of Ironskin, November 24 hotfix and Wowhead DPS tier page fetches failed on unanswered permission requests and were not retried.
 - Updated the Go/no-go summary, "Status", "Naming", the phase timeline, risk R9 and questions 4 and 23.
 
 **Learned**
