@@ -63,6 +63,8 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 **Day 34 check (2026-12-06): Blizzard has now dated the Sunwell update. Fury of the Sunwell goes live 2027-01-14, 3:00 PM Pacific (23:00 GMT).**
 Verdicts stand, with one change to the timeline. (1) Blizzard's own post "BCCA: Fury of the Sunwell Arrives January 14" (dated December 3) gives the date. It ships the Sunwell Plateau raid (six bosses, **no attunement**, all bosses open from the start, the remaining Tier 6 pieces), Magisters' Terrace (Normal and Heroic), the Isle of Quel'Danas with the Shattered Sun Offensive, and **Arena Season 4** (Season 3 ends 2027-01-04; Season 4 starts 2027-01-19). Warcraft Tavern and Blizzard Watch (2026-12-03) agree on the date. (2) **Blizzard Watch calls it "Phase 4"** ("fourth phase of content"), which is a third naming scheme (see "Naming"). (3) The app is now about **39 days from a third missed content update**, so the owner's Track A go (question 22) matters more; a smaller first release (question 23) is still the realistic way to catch up. (4) Blizzard's post reached us through the fetch helper's stored copy; only some of the other fetches loaded today.
 
+**Day 35 check (2026-12-07):** verdicts stand; the Sunwell date now has a fourth source. (1) Icy Veins' news post "Fury of the Sunwell arrives on January 14th: all the details" (read as a stored copy) gives the same date and time (3:00 PM PST / 23:00 GMT), the same bosses, no attunement, the same Arena Season 4 dates and rating gates, and says Badge of Justice vendors on the Isle of Quel'Danas sell epic gear and epic gems. It states no patch number and no class, balance or consumable change, as Blizzard's post does not. (2) A low-trust, commercial boosting page (Gamingcy, 2026-12-03) gives the Tier 6 slot split: Sunwell drops **bracer, belt and boot tokens** (Kalecgos, Brutallus, Felmyst), Black Temple shoulder, legs and chest, Hyjal helm and gloves. It agrees with the Day 5 wiki split and with the Day 34 reading of Blizzard's "remaining Tier 6 pieces"; still no Blizzard or Wowhead Anniversary text for the split. (3) No Sunwell PTR for the Anniversary was found; the only "Sunwell on the PTR" article found is the original game's (2022-04-15, patch 2.5.4). (4) No new Blizzard hotfix entry for TBC after 2026-10-27 was seen in search results.
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -1942,6 +1944,28 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 **Next (Day 35)**
 - Read what Blizzard says about Sunwell gear, the Isle of Quel'Danas badge gear and any patch notes (patch number, class changes, anything that touches the simulator) now that a date exists. Check whether Sunwell loot or Tier 6 changes alter the "Tier 6 is a five-piece set" claim. One hotfix check; stop at the first refusal.
 
+### Day 35: 2026-12-07
+
+**Done**
+- Re-verify run. Repo clean at `63747ef`. Two searches (Sunwell content and PTR; December hotfixes) and four fetches. All fetches loaded: Icy Veins' Sunwell news post, Blizzard's Sunwell post (stored copy again), Gamingcy's Sunwell raid guide and Warcraft Tavern's "Sunwell on PTR" page. No fetch was refused.
+- Added the "Day 35 check" to the Go/no-go summary.
+
+**Learned**
+- **The Sunwell date has four sources now** (Blizzard, Warcraft Tavern, Blizzard Watch, Icy Veins). All give 2027-01-14, 3:00 PM PST / 23:00 GMT. Season 3 ends 2027-01-04; Season 4 starts 2027-01-19. Neither Blizzard's post nor Icy Veins gives a patch number or lists any class, balance, item or consumable change; this repeats the Day 8 result that the simulator looks unaffected beyond data.
+- Magisters' Terrace bosses (Selin Fireheart, Vexallus, Priestess Delrissa, Kael'thas Sunstrider) are named by Blizzard. Sunwell bosses: Kalecgos, Brutallus, Felmyst, the Eredar Twins, M'uru, Kil'jaeden.
+- Tier 6 slot split (Gamingcy, low trust): Sunwell gives bracer, belt and boot tokens from Kalecgos, Brutallus and Felmyst; the Twins, M'uru and Kil'jaeden give none. This is consistent with the plan's Day 5 claim. It means Phase 3 and 4 Tier 6 stays a five-piece set (helm, gloves, shoulders, chest, legs) until 2027-01-14.
+- The same page says Anniversary Sunwell opens all six bosses at once (original game gated them over weeks); this matches Blizzard's "all bosses are available from the start". It also *expects* a Shattrath portal, which is a prediction.
+- The only "Sunwell on PTR" page found is the original game's (2022). No Anniversary Sunwell PTR or patch notes were found yet.
+
+**Corrections**
+- None to earlier days.
+
+**Still unsure**
+- Patch number and PTR timing for Sunwell; whether the Anniversary changes any Tier 6 or Sunwell item; Sunwell loot lists (Gamingcy's page mixes original-game data and says databases disagree); Isle of Quel'Danas badge gear list; whether Tier 6 is a five-piece set in the app's current data (not rechecked today). All items from the Day 34 list still stand.
+
+**Next (Day 36)**
+- Look for Sunwell PTR or patch notes again (Blizzard forum "PTR Development Notes", Wowhead). Try the Blizzard hotfix page once. Then pick one Unverified item (a Phase 4 BiS page or the Tier 6 token sources) and try to confirm it from a second trusted source.
+
 ---
 
 ## Sources (Day 1)
@@ -2230,3 +2254,11 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Blizzard Watch, realms move to Phase 4 on January 14, 2027 (2026-12-03): https://blizzardwatch.com/2026/12/03/the-burning-crusade-classic-anniversary-realms-move-to-phase-4-on-january-14-2027/
 - Search only: https://gamingcy.com/blog/fury-of-the-sunwell-tbc-anniversary-release-date
 - Not loaded (permission request unanswered): https://warcraft.wiki.gg/wiki/Blood_of_Amber , https://warcraft.wiki.gg/wiki/Elixir_of_Ironskin , https://news.blizzard.com/en-us/article/24307310/ , https://www.wowhead.com/tbc/guide/dps-rankings-tier-list-pve-burning-crusade-classic-wow
+
+## Sources (Day 35)
+
+- Icy Veins, Fury of the Sunwell arrives on January 14th, all the details (read as a stored copy): https://www.icy-veins.com/wow-classic/news/fury-of-the-sunwell-arrives-on-january-14th-all-the-details/
+- Blizzard, BCCA: Fury of the Sunwell Arrives January 14 (re-read, stored copy dated 2026-12-04): https://worldofwarcraft.blizzard.com/news/24316572
+- Gamingcy, Sunwell Plateau raid guide (2026-12-03; commercial boosting site, low trust): https://gamingcy.com/blog/sunwell-plateau-raid-guide
+- Warcraft Tavern, Sunwell Plateau now available on TBC Classic PTR (original game, 2022-04-15; not about the Anniversary): https://warcrafttavern.com/tbc/news/sunwell-plateau-now-available-on-tbc-classic-ptr
+- Search only: https://massivelyop.com/2026/12/04/wow-classics-burning-crusade-anniversary-servers-moves-into-phase-4-and-the-sunwell-on-january-14/ , https://us.forums.blizzard.com/en/wow/t/2201610
