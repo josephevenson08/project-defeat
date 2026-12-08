@@ -65,6 +65,8 @@ Verdicts stand, with one change to the timeline. (1) Blizzard's own post "BCCA: 
 
 **Day 35 check (2026-12-07):** verdicts stand; the Sunwell date now has a fourth source. (1) Icy Veins' news post "Fury of the Sunwell arrives on January 14th: all the details" (read as a stored copy) gives the same date and time (3:00 PM PST / 23:00 GMT), the same bosses, no attunement, the same Arena Season 4 dates and rating gates, and says Badge of Justice vendors on the Isle of Quel'Danas sell epic gear and epic gems. It states no patch number and no class, balance or consumable change, as Blizzard's post does not. (2) A low-trust, commercial boosting page (Gamingcy, 2026-12-03) gives the Tier 6 slot split: Sunwell drops **bracer, belt and boot tokens** (Kalecgos, Brutallus, Felmyst), Black Temple shoulder, legs and chest, Hyjal helm and gloves. It agrees with the Day 5 wiki split and with the Day 34 reading of Blizzard's "remaining Tier 6 pieces"; still no Blizzard or Wowhead Anniversary text for the split. (3) No Sunwell PTR for the Anniversary was found; the only "Sunwell on the PTR" article found is the original game's (2022-04-15, patch 2.5.4). (4) No new Blizzard hotfix entry for TBC after 2026-10-27 was seen in search results.
 
+**Day 36 check (2026-12-08):** verdicts stand. No Anniversary Sunwell PTR or patch notes were found; the Blizzard PTR thread read is the older Gruul/Magtheridon test thread. Warcraft Tavern repeats the 2027-01-14 date and says nothing is announced after Sunwell. No TBC hotfix after 2026-10-27 was seen.
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -1968,6 +1970,28 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 ---
 
+### Day 36: 2026-12-08
+
+**Done**
+- Re-verify run. Repo reset to `a229751`. Two searches (Sunwell PTR and patch notes; December TBC hotfixes) and two fetches (Blizzard US forum PTR development notes thread; Warcraft Tavern's Sunwell date post). Both fetches loaded as stored copies.
+- Added the "Day 36 check" to the Go/no-go summary.
+
+**Learned**
+- **No Anniversary Sunwell PTR or patch notes were found.** The Blizzard forum PTR thread read (id 2201610) is the older Anniversary PTR thread (Gruul and Magtheridon raid test 12 December, Classic Era transfers); it has no Sunwell or class or balance note. Search titles show only a Blizzard "WoW: Forever Hotfixes - December 3, 2026" (not this game version) and no TBC hotfix newer than 2026-10-27.
+- Warcraft Tavern again gives 2027-01-14, 3:00 PM PST (23:00 GMT), Season 3 ending 2027-01-04, Season 4 after maintenance from 2027-01-19. It says there is no word yet on whether the Anniversary moves on to Wrath of the Lich King, so nothing beyond the Sunwell is announced.
+- Shattered Sun Offensive reputation comes from daily quests with realm-wide progress, and Badge of Justice vendors sell epic gear and epic gems once the staging area is reinforced. This matches Icy Veins (Day 35); the badge-gear list itself is still unread.
+
+**Corrections**
+- None to earlier days.
+
+**Still unsure**
+- Patch number and PTR timing for Sunwell; Sunwell and Quel'Danas item lists; Tier 6 split from a trusted Anniversary source; Phase 4 rankings for 22 specs. All earlier lists stand.
+
+**Next (Day 37)**
+- Retry Wowhead Phase 4 gear lists for the spec pages not yet read; look again for a Sunwell PTR post; try the Blizzard hotfix page once.
+
+---
+
 ## Sources (Day 1)
 
 - Warcraft Tavern, content phases, schedule and roadmap: https://www.warcrafttavern.com/tbc/guides/phases/
@@ -2262,3 +2286,9 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Gamingcy, Sunwell Plateau raid guide (2026-12-03; commercial boosting site, low trust): https://gamingcy.com/blog/sunwell-plateau-raid-guide
 - Warcraft Tavern, Sunwell Plateau now available on TBC Classic PTR (original game, 2022-04-15; not about the Anniversary): https://warcrafttavern.com/tbc/news/sunwell-plateau-now-available-on-tbc-classic-ptr
 - Search only: https://massivelyop.com/2026/12/04/wow-classics-burning-crusade-anniversary-servers-moves-into-phase-4-and-the-sunwell-on-january-14/ , https://us.forums.blizzard.com/en/wow/t/2201610
+
+## Sources (Day 36)
+
+- Blizzard US forums, The Burning Crusade Classic Anniversary PTR Development Notes (older thread; no Sunwell content): https://us.forums.blizzard.com/en/wow/t/2201610
+- Warcraft Tavern, Fury of the Sunwell releases January 14: https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-releases-january-14-for-tbc-anniversary/
+- Search only: https://us.forums.blizzard.com/en/wow/p/31171534 (WoW: Forever hotfixes, not this version)
