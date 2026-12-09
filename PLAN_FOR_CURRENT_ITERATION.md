@@ -67,6 +67,8 @@ Verdicts stand, with one change to the timeline. (1) Blizzard's own post "BCCA: 
 
 **Day 36 check (2026-12-08):** verdicts stand. No Anniversary Sunwell PTR or patch notes were found; the Blizzard PTR thread read is the older Gruul/Magtheridon test thread. Warcraft Tavern repeats the 2027-01-14 date and says nothing is announced after Sunwell. No TBC hotfix after 2026-10-27 was seen.
 
+**Day 37 check (2026-12-09):** verdicts stand. Still no Anniversary Sunwell PTR or patch notes in search results (only the original game's 2022 PTR pages and the four 2027-01-14 date sources). Blizzard's hotfix page and Wowhead's Rogue Phase 4 page did not load (permission requests went unanswered). One new, low-weight finding: an Icy Veins Rogue page (original-game page, "Phase 3/4", last change 2022) says Phase 4 BiS is nearly the same as Phase 3 except Signet of Primal Wrath from Zul'Aman timed chests. That fits Day 26 and 27 findings but is not an Anniversary source.
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -1990,6 +1992,29 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 **Next (Day 37)**
 - Retry Wowhead Phase 4 gear lists for the spec pages not yet read; look again for a Sunwell PTR post; try the Blizzard hotfix page once.
 
+### Day 37: 2026-12-09
+
+**Done**
+- Re-verify run. Repo reset to `469c025`. Two searches (Sunwell PTR and patch notes; Wowhead Phase 4 BiS pages for Rogue, Mage, Warlock, Hunter) and four fetch attempts. Loaded: Icy Veins Rogue Phase 3/4 page. Not loaded: Blizzard's hotfix page (`24307310`) and Wowhead's Rogue Phase 4 page (the cn host redirected, then the permission request went unanswered). Stopped at the first refusals, as the plan says.
+- Added the "Day 37 check" to the Go/no-go summary.
+- The `add_repo` and `register_repo_root` tools were not offered in this session. The clone from earlier runs was already in place, so nothing was lost.
+
+**Learned**
+- Still no Anniversary Sunwell PTR or patch notes. Search returned only the four known date sources, the older PTR thread (id 2201610), the original game's 2022 PTR pages and a Gamingcy release-date page (commercial, low trust).
+- Icy Veins' combined Rogue page (stored copy; its changelog says "Guide moved", 07 May 2022, so it is original-game text) says Phase 4 BiS is almost the same as Phase 3 except **Signet of Primal Wrath** (Zul'Aman timed chests). This is consistent with the small Phase 4 lists seen on Days 26 and 27, but it is not an Anniversary source and its gear table did not load.
+- Search titles show Warcraft Tavern has Phase 4 pages for Subtlety and Assassination Rogue, Arcane Mage, Destruction and Demonology Warlock and Beast Mastery Hunter, and Icy Veins has "Phase 3 / 4" pages for several specs. Search also lists Icy Veins "Phase 5 / Tier 6" pages for some specs; whether that is old original-game labelling or current is unread.
+
+**Corrections**
+- None to earlier days.
+
+**Still unsure**
+- Patch number and PTR timing for Sunwell; Sunwell and Quel'Danas item lists; Tier 6 split from a trusted Anniversary source; Phase 4 rankings for 22 specs (Wowhead pages keep failing to load); the November 24 hotfix entries. The Day 34 to 36 lists stand.
+
+**Next (Day 38)**
+- Retry one Wowhead Phase 4 spec page from a search result link directly. Look for a Sunwell PTR post once. Then check the Icy Veins "Phase 5 / Tier 6" page naming to see whether it is current or original-game text.
+
+---
+
 ---
 
 ## Sources (Day 1)
@@ -2292,3 +2317,9 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Blizzard US forums, The Burning Crusade Classic Anniversary PTR Development Notes (older thread; no Sunwell content): https://us.forums.blizzard.com/en/wow/t/2201610
 - Warcraft Tavern, Fury of the Sunwell releases January 14: https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-releases-january-14-for-tbc-anniversary/
 - Search only: https://us.forums.blizzard.com/en/wow/p/31171534 (WoW: Forever hotfixes, not this version)
+
+## Sources (Day 37)
+
+- Icy Veins, Rogue DPS Phase 3 / 4 gear (original-game page, changelog 2022; gear table did not load): https://icy-veins.com/tbc-classic/rogue-dps-pve-phase-3-4-gear-best-in-slot
+- Search only: https://www.warcrafttavern.com/tbc/guides/subtlety-rogue-pve-phase-4-best-in-slow-bis/ , https://www.icy-veins.com/forums/topic/65039-zulaman-and-phase-4-gear-lists-now-available/ , https://gamingcy.com/blog/fury-of-the-sunwell-tbc-anniversary-release-date
+- Not loaded (permission request unanswered): https://www.wowhead.com/tbc/cn/guide/rogue-dps-za-phase-4-best-in-slot-gear-burning-crusade , https://news.blizzard.com/en-us/article/24307310/
