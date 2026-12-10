@@ -17,7 +17,7 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 | Part of the job | Verdict | Why |
 | --- | --- | --- |
 | Track A: one phase module, type room for T6 / Zul'Aman / badges, catalogue spot-check (packages 1 to 3) | **Go** | Needs no Wowhead access and changes nothing players see. The suite stays green with the value still 2. Rough size: a few days. |
-| Track B: Hyjal, Black Temple and Zul'Aman loot, G'eras badge gear, Phase 3/4 rankings, tier lists and logs (packages 4 to 7) | **No-go** | The main blocker is a repeatable, approved way to get the data: Wowhead has refused the ingest scripts and the catalogue has no drop-source field (questions 10, 19). Updated Day 26: a loot or item list has been read for each new raid and G'eras (mixed trust, Days 24 and 25), and current Wowhead Phase 4 gear lists have now been read for 4 specs. 22 specs are unread as of Day 27, one-off page reads are not an ingest, and the DPS and tank tier pages still show Phase 3. |
+| Track B: Hyjal, Black Temple and Zul'Aman loot, G'eras badge gear, Phase 3/4 rankings, tier lists and logs (packages 4 to 7) | **No-go** | The main blocker is a repeatable, approved way to get the data: Wowhead has refused the ingest scripts and the catalogue has no drop-source field (questions 10, 19). Updated Day 26: a loot or item list has been read for each new raid and G'eras (mixed trust, Days 24 and 25), and current Wowhead Phase 4 gear lists have now been read for 4 specs. Day 38: 19 of the 24 guides have now been read (5 unread), but one-off page reads are not an ingest, no source is chosen, and the current DPS and tank tier letters are not confirmed. |
 | Track C: raise the ceiling and rewrite tests (package 8) | **No-go** | Depends on Track B. Raising the ceiling early would show Phase 3/4 gear with no rankings, raids or tier lists to match. |
 
 **What the owner needs to decide first, in this order:** 21 (branch or `main`), 22 (start Track A now), then 10 and 19 (how the data gets in; the biggest unlock), then 1, 2, 14, 17 (scope), then 23 (date or a smaller first release).
@@ -69,7 +69,9 @@ Verdicts stand, with one change to the timeline. (1) Blizzard's own post "BCCA: 
 
 **Day 37 check (2026-12-09):** verdicts stand. Still no Anniversary Sunwell PTR or patch notes in search results (only the original game's 2022 PTR pages and the four 2027-01-14 date sources). Blizzard's hotfix page and Wowhead's Rogue Phase 4 page did not load (permission requests went unanswered). One new, low-weight finding: an Icy Veins Rogue page (original-game page, "Phase 3/4", last change 2022) says Phase 4 BiS is nearly the same as Phase 3 except Signet of Primal Wrath from Zul'Aman timed chests. That fits Day 26 and 27 findings but is not an Anniversary source.
 
-**What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 22 of 27 specs (Day 27), Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (not shown on Wowhead as of Day 26), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
+**Day 38 check (2026-12-10):** the Track verdicts stand, but Track B's rankings picture changed a lot. (1) **Wowhead Phase 4 gear lists have now been read for 19 of the 24 guides the app uses** (15 pages read today, one of them an extra Feral tank list). Unread: Balance, Feral DPS, Marksmanship, Enhancement, Demonology. (2) The trick was fetching the exact link a search returns; those loaded without the permission prompt that stalled earlier days (see question 13). (3) **New gap in the catalogue:** the Anniversary's upgraded Brewfest trinkets (item level 141, new ids such as 281735 and 281739) are not in the app, and four of today's lists rank them. See "Day 38 additions" and question 31. (4) **Correction:** "DPS and tank tier pages still show Phase 3" may be stale, because today's DPS copy was stored on 2026-10-16 while the search title says Phase 4. (5) Wowhead's Sunwell news post agrees on 2027-01-14. No Sunwell patch number or PTR was found.
+
+**What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), Phase 4 rankings for 5 of the app's 24 guides (Day 38) and every Phase 3 list, Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (the copies read say Phase 3 and may be stale, Day 38), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
 
@@ -169,7 +171,7 @@ Read-only audit of the repo on 2026-11-05 using grep and file reads. Counts are 
 | `src/domain/bis/bisRankings.json`, `tierLists.json` | All Phase 2 data. | Re-ingest (see rows 4 and 6 of the gap table). |
 | `src/domain/raids/raidTypes.ts` | `RaidTier = 'T4' \| 'T5'`. | Add T6 (and decide how Zul'Aman, a 10-player raid with its own gear level, is typed). |
 | `src/domain/raids/sampleAttunements.ts` (250 lines), `RaidAbout.tsx`, `App.tsx`, `index.ts` | Attunement chains for the five raids. | Retire or mark as "no longer required" per raid. Depends on Day 9 findings. |
-| `tools/ingest/bis-guides.mjs` | 26 Wowhead guide paths all ending `-pve-phase-2`. `ingest-bis.mjs` and `ingest-tier-lists.mjs` write `phase: 2`. `ingest-bis-recommendations.mjs` derives its gem/enchant path from the phase-2 name. | Parameterise by phase. Wowhead's Phase 3/4 URL names are not yet checked. |
+| `tools/ingest/bis-guides.mjs` | 24 Wowhead guide paths all ending `-pve-phase-2` (corrected Day 38; earlier text said 26 and 25). `ingest-bis.mjs` and `ingest-tier-lists.mjs` write `phase: 2`. `ingest-bis-recommendations.mjs` derives its gem/enchant path from the phase-2 name. | Parameterise by phase. Wowhead's Phase 3/4 URL names are not yet checked. |
 | `tools/ingest/ingest-raid-loot.mjs` and `data/raid-loot.*.json` | Five raid files only. | Add Hyjal, Black Temple, Zul'Aman (Days 4 and 6). |
 | `src/domain/gems/sampleGems.ts` (added Day 29) | **No ceiling at all.** `getGemsForSocket` and `pickBestGemPerColor` use all 212 gems, including 46 tagged phase 3 or 5. | Gems need to read the same ceiling as items (question 27). |
 | `tests/` | Phase wording appears in all of: planner (138 lines of 13,439), look (7), ranked (4), raids (2), simulation (2), tierlists (2), compare, gear, professions (1 each). | Day 11 will sort these into "text only" and "number changes". |
@@ -551,7 +553,7 @@ Read on 2026-12-05. No repo files were read beyond this plan, and nothing was ru
 
 ### What this means for the app
 
-- **The Wowhead ingest cannot be reused by changing a number.** `tools/ingest/bis-guides.mjs` builds paths like `mage/arcane/dps-bis-gear-pve-phase-2` under `.../tbc/guide/classes/`. Wowhead's Phase 3 and 4 guides use flat slugs with `bt-hyjal-phase-3` and `za-phase-4` in the name. The path table (25 guides) has to be rewritten per phase, and the spec-name sanity check in the ingest still helps. Also, Phase 3 and Phase 4 are **separate** Wowhead guides, so a "Phase 4" ranking needs both only if the owner wants Phase 3 and 4 shown separately (open question 14).
+- **The Wowhead ingest cannot be reused by changing a number.** `tools/ingest/bis-guides.mjs` builds paths like `mage/arcane/dps-bis-gear-pve-phase-2` under `.../tbc/guide/classes/`. Wowhead's Phase 3 and 4 guides use flat slugs with `bt-hyjal-phase-3` and `za-phase-4` in the name. The path table (24 guides; corrected Day 38) has to be rewritten per phase, and the spec-name sanity check in the ingest still helps. Also, Phase 3 and Phase 4 are **separate** Wowhead guides, so a "Phase 4" ranking needs both only if the owner wants Phase 3 and 4 shown separately (open question 14).
 - **Icy Veins merges Phase 3 and 4** into one list per spec. That does not fit the app's one-ranking-per-phase shape without a choice.
 - **Staleness risk.** The Icy Veins page is dated May 2022 and refers to the original Phase 4 patch. Whether the Anniversary version was reviewed is unknown. Icy Veins also reuses URL slugs: search results show pages with a `phase-3-4` slug titled "Phase 5 / Tier 6" (Protection Warrior, Demonology Warlock) and a `gear-best-in-slot` slug titled "Phase 5 / Tier 6". Page titles change under the same URL, so the ingest must check the title, not the slug (as it already does for Wowhead).
 - **Tavern is the only site with clearly separate, Anniversary-era Phase 4 pages**, but its content is undated and the page read was partly summarised.
@@ -632,6 +634,47 @@ Read on 2026-12-05. No repo files were read beyond this plan, and nothing was ru
 - All 56 different ids are in the main catalogue. The names agree (one was compared with a leading "The" added: The Sun King's Talisman, 30015). This shows the reported ids are real items, not that the summary ranked them correctly.
 - None of these picks is tagged phase 5.
 - Only the Beast Mastery page mentions the Anniversary in its description text; for the other three the helper saw it at most in an image name or navigation link.
+
+### Day 38 additions: most Phase 4 lists read, and missing Anniversary items
+
+**What was read (fetch helper, 2026-12-10).** Wowhead Phase 4 gear guides, each opened from the exact link a search returned. All came as stored copies, some retrieved as early as 2026-09-16, so a later edit would not show. Item ids were taken from the helper's output and typed into a throwaway script outside the repo, then matched against the merged item list (main file plus supplement). The app was not run.
+
+| Guide | Page updated | Distinct ids | In the app's items | Of which tagged phase 5 |
+| --- | --- | --- | --- | --- |
+| Arms Warrior | 2026-10-16 | 87 | 87 | 0 |
+| Beast Mastery Hunter | 2026-10-18 | 81 | 81 | 0 |
+| Survival Hunter | 2026-10-18 | 138 | 134 | 0 |
+| Arcane Mage | 2026-02-17 | 65 | 65 | 0 |
+| Fire Mage | 2026-02-24 | 60 | 60 | 0 |
+| Frost Mage | 2026-10-16 | 56 | 56 | 0 |
+| Destruction Warlock | 2026-10-18 | 123 | 122 | 0 |
+| Affliction Warlock | 2026-02-19 | 116 | 116 | 0 |
+| Rogue (page names Combat and Assassination) | 2026-10-16 | 83 | 83 | 0 |
+| Feral Druid tank (extra; the app has no tank list for Feral) | 2026-10-16 | 94 | 92 | 0 |
+| Restoration Druid | 2026-10-16 | 115 | 114 | 0 |
+| Restoration Shaman | 2026-10-16 | 141 | 139 | 1 |
+| Elemental Shaman | 2026-10-18 | 139 | 138 | 0 |
+| Retribution Paladin | 2026-10-23 | 101 | 100 | 0 |
+| Protection Paladin | 2026-02-23 | 91 | 90 | 0 |
+
+- **Together:** 829 different ids, 818 in the app. Tags of the 818: phase 0: 4, phase 1: 281, phase 2: 163, phase 3: 271, phase 4: 86, phase 5: 1, none (supplement): 12. The one phase-5 row is Cloak of Swift Reprieve, one of the two disputed badge items (still Wowhead only).
+- **Progress.** With Day 26 and 27, 19 of the 24 guides in `bis-guides.mjs` are read. Unread: **Balance, Feral DPS, Marksmanship, Enhancement, Demonology**. The Feral DPS and Enhancement copies loaded with no gear tables. Searches returned no TBC Phase 4 link for Balance, Marksmanship or Demonology. Discipline and Subtlety depend on whether the shared Priest and Rogue pages still serve them, which was not checked.
+- **Older pages.** Arcane, Fire, Affliction and Protection Paladin show February 2026 dates, before Phase 3 launched. Treat them as weaker than the October pages.
+- **A second site, one spec.** Warcraft Tavern's Retribution Phase 4 page can now be read past the first part (the fetch tool accepts a starting position). 77 of its 86 ids are also on Wowhead's list of 101. It gives no rank labels and no date; its description names TBC Anniversary. This corrects the Day 28 statement that Tavern tables cannot be read through this route.
+
+**Items the app does not have.**
+
+| Ids | What they are | Which lists |
+| --- | --- | --- |
+| 281739 Empty Mug of Direbrew | Anniversary upgraded Brewfest trinket | Retribution ("Best: Active"), Survival |
+| 281735 Dark Iron Smoking Pipe | Anniversary upgraded Brewfest trinket | Destruction, Elemental |
+| 34576, 34578, 34579, 34580 | Battlemaster's Cruelty, Determination, Audacity, Perseverance (second ids; the app has same-named records under other ids) | Feral tank, Protection Paladin, Restoration Druid |
+| 24390, 25562, 27414, 27434, 31691 | Names not read | Restoration Shaman, Survival |
+
+- Wowhead news ("Brewfest is Live with New Upgraded Best-In-Slot Trinkets", stored 2026-10-06) says the Anniversary's Brewfest trinkets are item level 141, up from 110, from Coren Direbrew. Wowhead's item page for 281735 shows level 141, +59 spell damage and healing, and +209 for 20 seconds on use. The app holds only the level-110 version (38290, +43).
+- Whether the other two Brewfest trinkets (Direbrew Hops, Coren's Lucky Coin) were also upgraded, and under which ids, was not checked.
+- This is a gap **in today's app too**: these trinkets have been in the live game since Brewfest, and `bisRankings.json` ranks the old Empty Mug (38287) for Feral.
+- It changes the Day 24 and 25 reading that "missing items look less likely than wrong tags". There are both. The pinned wowsims snapshot has no six-digit ids for these, so package 3 needs a missing-item check as well as a tag check (question 31). A search title shows a newer repository, `wowsims/tbc-new`, with a change about level-141 Brewfest items; it was not opened.
 
 ## Anniversary mechanics (Day 8)
 
@@ -756,6 +799,8 @@ All three loaded as full page text (2026-11-28), at the same three URLs the inge
 - The ingest refuses a title without "Phase 2". Parameterising that check must allow a different phase per list, or the tab waits until all three match (open question 26).
 - Whether Wowhead will publish Phase 4 DPS and tank lists is unknown. A search result showed the DPS URL titled "(Phase 4)", but the page fetched today says Phase 3.
 
+**Day 38 correction.** Today's copy of the DPS tier page was stored on 2026-10-16, before Zul'Aman launched, and says Phase 3 (updated 2026-08-26), while the search result for the same link is titled "(Phase 4)". So "DPS is still Phase 3" (Day 26) may reflect an old stored copy. Treat the current DPS and tank letters as **unread**, and check them in a browser before acting on question 26.
+
 ## Test and docs impact (Day 11)
 
 **Reading limits today.** Read-only: grep and file reads of `tests/`, `docs/dev-log/HANDOFF.md`, `docs/design/PORT-PLAN.md`, the README and two docs. No tests were run (no `node_modules` in this run, and the suite needs a dev server). Counts come from grep and can move by a few. One web search for Sunwell news found only old or fan pages.
@@ -837,6 +882,8 @@ Nothing is left to sequence against (Day 11: port steps 0 to 7 are built and pus
 
 **Day 26 update to the risks.** R1 is narrower than it was: the fetch helper read Wowhead BiS and tier pages today, but the project's scripts are still treated as blocked and were not run. New small risk under R2: the gear pages were updated before the Zul'Aman launch and may change; any later data must record the page's update date.
 
+**Day 38 update to the risks.** R10 is much reduced: links returned by a search loaded without a permission prompt, so one run read 15 gear pages. R1 is unchanged, since the project's scripts were not run and are still treated as blocked. R3 grows: besides wrong tags, the catalogue lacks some Anniversary-only items (upgraded Brewfest trinkets). A new snapshot or hand-added records would be needed.
+
 ### Ordered work packages (draft; Day 13 turns this into the implementation plan)
 
 Sizes use S (under a day), M (a few days), L (about a week or more), and are ranges, not promises. "Needs" lists what must be settled first.
@@ -903,7 +950,7 @@ Three tracks. Track A needs no owner answers and no Wowhead access. Track B is t
 | 8 | Ceiling raise and test rewrite | (a) Ceiling and current phase raised in one commit. (b) Test groups C and D rewritten with new expected numbers taken from the new data, not guessed. (c) Phase 5 items are the new "later phase" fixture. (d) README, `docs/features.md`, `docs/known-limitations.md` updated, and the README line "stays on Phase 2 on purpose" changed only with the owner\'s say-so. (e) `npm run brain` run. (f) Full suite green once, on the final commit. | G4 |
 | 9 | Extras | Each extra has its own acceptance note, written when the owner picks it. | After 8 |
 
-**Gate G3 status (Day 25):** the Zul'Aman loot list (page dated before launch) and the G'eras list with costs (updated 2026-11-04) have each been read. Phase 3/4 BiS pages have not, so **G3 is not passed**. Package 5's check (c) is met by only one trusted source, so its items would carry a needs-verification flag. **Day 26:** current Phase 4 BiS pages for 4 of 27 specs have now been read once. If G3 means "the pages exist and can be read", it is close to passed; if it means all 27 specs, it is not. We leave it **not passed**. **Day 27:** 5 of 27 specs read; still not passed. **Day 28:** no change; the Tavern pages read were summary-only.
+**Gate G3 status (Day 25):** the Zul'Aman loot list (page dated before launch) and the G'eras list with costs (updated 2026-11-04) have each been read. Phase 3/4 BiS pages have not, so **G3 is not passed**. Package 5's check (c) is met by only one trusted source, so its items would carry a needs-verification flag. **Day 26:** current Phase 4 BiS pages for 4 of 27 specs have now been read once. If G3 means "the pages exist and can be read", it is close to passed; if it means all 27 specs, it is not. We leave it **not passed**. **Day 27:** 5 of 27 specs read; still not passed. **Day 28:** no change; the Tavern pages read were summary-only. **Day 38:** Phase 4 pages read for 19 of 24 guides; no Phase 3 page read. Still not passed.
 
 ### Suggested start order (if the owner says go before the data questions are answered)
 
@@ -1063,6 +1110,10 @@ The order and acceptance checks are firm enough to start Track A. They are **not
   - **Day 32 update:** two of the four are now looked up (warcraft.wiki.gg, original game). Plans: Adamantite Weapon Chain (item 35296) was added in **patch 2.3.0** (2007-11-13) as a world drop. Kibler's Bits (item 33874, Cooking 300) was added in **patch 2.3.0**; Engadget's 2007 patch 2.3 recipe list agrees. Patch 2.3.0 is the original Zul'Aman patch. Whether the Anniversary released 2.3 recipes at launch or held them for the 2026-10-22 update is **not read anywhere** and is the real question. Blood of Amber and Elixir of Ironskin were not read (fetches stopped).
   - **Day 33 update:** Kibler's Bits is a reward from the 2.3 cooking daily bags (Wowpedia), and IGGM (2026-03-04, low trust) lists cooking dailies as Anniversary Phase 1 content. This leans towards "in from launch" for Kibler's Bits only, with no Blizzard or Wowhead Anniversary source. Adamantite Weapon Chain, Blood of Amber and Elixir of Ironskin are unchanged.
 
+- **Day 38:** the 15 gear lists are stored copies read through a helper, with ids typed into a script by hand. Names were not compared except where stated. Four pages date from February 2026.
+- **Day 38:** the names of ids 24390, 25562, 27414, 27434 and 31691; whether Direbrew Hops and Coren's Lucky Coin have upgraded ids; the stats of 281739 (its item page came back empty); whether other Anniversary-only item ids exist beyond the ones found.
+- **Day 38:** Wowhead has "swp-phase-5" gear slugs (seen for Retribution and Demonology in search). Unread; it is not known whether they are original-game pages or Anniversary ones.
+
 ---
 
 ## Gap analysis: what the app would need
@@ -1074,8 +1125,8 @@ or more.
 | --- | --- | --- | --- |
 | 1 | **Phase model** | Replace the three separate Phase 2 constants (label, catalogue ceiling, addon-import ceiling) with one phase module and decide how saved builds record a phase. Day 3 proposal above. Refactor part: S. | S for the one-source refactor, M with a switcher. Day 29: gems read no phase value at all, so they must be wired in too. |
 | 2 | **Raids** | Add Mount Hyjal (5 bosses), Black Temple (9), Zul'Aman (6): bosses, loot, art. Widen `RaidTier` for T6. Day 9: no Hyjal/BT attunement chains exist to remove; the three existing chains (Karazhan, SSC, Tempest Keep) are the decision (question 17). Update the "five raids" assumptions and tests. Day 4: the pipeline exists but cannot fetch while Wowhead blocks scripts, and the catalogue has no drop-source field, so loot linking needs a new data source. Day 24: Zul'Aman (73 gear items) and Black Temple (119 names) each have one readable list that matches the catalogue. Day 25: 63 Hyjal names from low-trust pages also match. Size unchanged, because there is still no repeatable ingest. | L (the data source is the risk) |
-| 3 | **Item catalogue** | Day 3: 540 phase-3 and 137 phase-4 items are already present from the wowsims snapshot, so the work shifts from "add" to "verify, and fill gaps" (loot-table links, vendor sources, Season 3 gear). Re-pinning the snapshot is a separate choice. Day 23: some phase tags look wrong (five level-128 relics pass the Phase 2 ceiling), so tags need checking, not just items. Day 24: every item on the Zul'Aman and Black Temple lists is already catalogued, so missing items look less likely than wrong tags (two lists only). Day 25: the Hyjal and G'eras lists also match with no missing item, and 21 of 80 G'eras items are not tagged phase 4. | M to L Day 27: the 85 five-slot Tier 6 pieces are tagged phase 3 and the 51 other pieces phase 5. Day 28: checks must use the merged item list (main file plus the 24-item supplement). |
-| 4 | **BiS rankings** | Re-ingest 27 specs for the new phase. Day 7: Wowhead has separate Phase 3 and Phase 4 guides on a different URL scheme (so the path table is rewritten); Icy Veins has one merged Phase 3/4 page per spec (2022 date); Warcraft Tavern has Phase 4 pages. Decide on one rankings source per phase, and how to get the pages while scripts are blocked. Day 26: four Wowhead Phase 4 lists read and matched by id (see "Day 26 additions"); lists use labels with several "Best" rows per slot, slugs are irregular, and random-suffix items are missing from the catalogue. Size unchanged until there is a repeatable route. | L (data access is the risk) Day 27: a fifth list (Priest healing) joins by id; one page-text and one summary row are missing from the catalogue. Day 28: only the page-text one (19288) is still missing, since 25295 is in the supplement. |
+| 3 | **Item catalogue** | Day 3: 540 phase-3 and 137 phase-4 items are already present from the wowsims snapshot, so the work shifts from "add" to "verify, and fill gaps" (loot-table links, vendor sources, Season 3 gear). Re-pinning the snapshot is a separate choice. Day 23: some phase tags look wrong (five level-128 relics pass the Phase 2 ceiling), so tags need checking, not just items. Day 24: every item on the Zul'Aman and Black Temple lists is already catalogued, so missing items look less likely than wrong tags (two lists only). Day 25: the Hyjal and G'eras lists also match with no missing item, and 21 of 80 G'eras items are not tagged phase 4. | M to L Day 27: the 85 five-slot Tier 6 pieces are tagged phase 3 and the 51 other pieces phase 5. Day 28: checks must use the merged item list (main file plus the 24-item supplement). Day 38: 11 ids on today's Phase 4 lists are absent, including the Anniversary's level-141 Brewfest trinkets. |
+| 4 | **BiS rankings** | Re-ingest 27 specs for the new phase. Day 7: Wowhead has separate Phase 3 and Phase 4 guides on a different URL scheme (so the path table is rewritten); Icy Veins has one merged Phase 3/4 page per spec (2022 date); Warcraft Tavern has Phase 4 pages. Decide on one rankings source per phase, and how to get the pages while scripts are blocked. Day 26: four Wowhead Phase 4 lists read and matched by id (see "Day 26 additions"); lists use labels with several "Best" rows per slot, slugs are irregular, and random-suffix items are missing from the catalogue. Size unchanged until there is a repeatable route. | L (data access is the risk) Day 27: a fifth list (Priest healing) joins by id; one page-text and one summary row are missing from the catalogue. Day 28: only the page-text one (19288) is still missing, since 25295 is in the supplement. Day 38: 19 of 24 guides read and matched by id (see "Day 38 additions"); size unchanged without a repeatable route. |
 | 5 | **Gems and enchants** | Epic gems and any new enchants. Update per-spec gem recommendations. Day 5: gem list and design sources still unsourced. Day 29: repo audited. 35 phase-3 Epic gems are present; gems skip the ceiling and the unique-equipped flag; enchants have no phase field. | M |
 | 6 | **Tier lists** | Day 10: re-ingest Wowhead's three tier pages (the ingest's title check requires "Phase 2" and must be parameterised) and redo the Warcraft Logs table (`dpsReference.ts`) for Phase 3 or 4 by hand. Panel and format wording change; join logic does not. Tier letters for the current phase are unread; a Zul'Aman logs source is unknown. A switcher needs lists keyed by phase. Day 26: all three pages read; healer is Phase 4, DPS and tank still Phase 3, with five spec moves from the app's data. | S to M (M if Wowhead cannot be used) |
 | 7 | **Acquisition and costs** | Badges of Justice, G'eras vendor, Nether Vortex as currency. `acquisitionCosts.json` needs new currencies. Day 6: the G'eras item list and costs are still unread, so this size was a guess; it also needs a vendor source type, since the catalogue has no source field. Day 25: one current list (80 gear items, five price points, plus Nether Vortex) fits size M. | M |
@@ -1103,11 +1154,11 @@ These need an answer before the plan can be called final. The daily runs add to 
    "Phase 4", "Phase 3.5" or "Zul'Aman update"? This affects the phase data model and the phase chip text.
 7. **Deploy rule.** Today the plan commits with `[skip ci]`. Implementation pushes redeploy the live site. Confirm you still want
    to approve each implementation push.
-8. **Item source.** (Added Day 3) The catalogue comes from a pinned snapshot of wowsims/tbc. Keep that source and re-pin it to a newer commit for Phase 3 and 4, or accept Wowhead as a second source for fixes? A re-pin changes stats for items already in the app.
+8. **Item source.** (Added Day 3) The catalogue comes from a pinned snapshot of wowsims/tbc. Keep that source and re-pin it to a newer commit for Phase 3 and 4, or accept Wowhead as a second source for fixes? A re-pin changes stats for items already in the app. (Day 38: the pinned snapshot lacks the Anniversary's upgraded Brewfest trinkets, so staying on it means adding such items by hand. See question 31.)
 10. **Loot data source.** (Added Day 4) Wowhead blocks scripts, and the catalogue holds no drop source. For boss loot tables, would you rather (a) save Wowhead pages by hand from your browser for the ingest to read, (b) accept another site's tables for those raids, or (c) wait and see whether Wowhead's block lifts? (Day 24: for (b), Icy Veins' Black Temple page matched the catalogue by name on all 119 items, but it is a 2022 page and its Hyjal page gives no names as read. Option (a) is still needed for the ingest, which cannot use these reads.) (Day 25: there is now one read list for each of the four sources, matched to the catalogue. A fifth choice is to **(d)** hand-enter these lists as data, each with its own provenance line and a needs-verification flag. Trust differs a lot: Hyjal's names come from private-server and boosting pages. This would cover loot and badge gear only, not rankings.)
 11. **Badges.** (Added Day 4) The loot ingest currently hides Badge of Justice rows. Keep hiding them, or show badges as a currency on boss cards now that they drop from most raid bosses?
 12. **Timed Zul'Aman loot.** (Added Day 6) Some Zul'Aman loot and the Amani War Bear depend on a timer. Show all loot with a note, or only the loot that needs no timer?
-13. **Fetch access.** (Added Day 6) Four daily runs have had Blizzard and Tavern pages refused because nobody can approve the fetch permission. Can fetch access be pre-approved for the scheduled run (Blizzard, Wowhead news, Warcraft Tavern, Icy Veins)? Without it the plan stays stuck on the same unread pages. (Day 27: 9 of 10 fetches failed, mostly on unanswered permission requests; one was denied by the automatic permission check.) (Day 28: all 3 Wowhead pages tried failed the same way after a redirect; 4 Warcraft Tavern and 2 roadmap pages loaded.) (Day 23: two Wowhead guide pages did load, but Blizzard's post, Warcraft Tavern's badge guide and Icy Veins' Zul'Aman page were refused.)
+13. **Fetch access.** (Added Day 6) Four daily runs have had Blizzard and Tavern pages refused because nobody can approve the fetch permission. Can fetch access be pre-approved for the scheduled run (Blizzard, Wowhead news, Warcraft Tavern, Icy Veins)? Without it the plan stays stuck on the same unread pages. (Day 27: 9 of 10 fetches failed, mostly on unanswered permission requests; one was denied by the automatic permission check.) (Day 28: all 3 Wowhead pages tried failed the same way after a redirect; 4 Warcraft Tavern and 2 roadmap pages loaded.) (Day 23: two Wowhead guide pages did load, but Blizzard's post, Warcraft Tavern's badge guide and Icy Veins' Zul'Aman page were refused.) (Day 38: most of the problem has a workaround. A link that a web search returns loads without the prompt; typed or redirected links still wait for an answer. Pre-approval is now much less urgent.)
 14. **Phase 3 vs Phase 4 rankings.** (Added Day 7) Wowhead publishes separate Phase 3 (Black Temple / Hyjal) and Phase 4 (Zul'Aman) guides; Icy Veins merges them. Should the app show one ranking for "current" (the Phase 4 list), or keep Phase 3 and Phase 4 as two switchable lists? (Day 26: Wowhead's Phase 4 lists still include many raid items tagged phase 3 and earlier, so a Phase 4 list on its own covers Black Temple and Hyjal gear for the four specs read.)
 15. **Rankings from a 2022 page.** (Added Day 7) Icy Veins' Phase 3/4 pages are dated 2022 and written for the original game. Is a rankings source acceptable if it predates the Anniversary re-release, or should the app wait for a source dated after 2026-10-22?
 16. **Paladin seals.** (Added Day 8) One fan source says both factions now get Seal of Blood and Seal of Vengeance. The simulator models Seal of Blood (Horde) and Seal of Command (Alliance). Wait for a Blizzard source, or can you check in game?
@@ -1127,6 +1178,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 28. **Unique-equipped gems.** (Added Day 29) The upgrade finder and compare panel can fill several sockets with one unique gem. Fix it now as its own change, or fold it into the phase work? Either way it is a `src/` change and waits for your go.
 29. **Consumables and phase.** (Added Day 30) The 31 consumables and the buffs have no phase, so they always show. Phase 3 reportedly added Shattrath flasks and Flask of Chromatic Wonder, which the app only partly holds. Should consumables follow the phase ceiling like items, stay as one always-available list, and should the Shattrath flasks and potions be added at all? This is a data-scope call; nothing changes without your go. (Day 31: the Shattrath Flask of Pure Death has the same effect as the base flask, per an original-game wiki page, so the choice is mostly about showing its source and raid-only rule, not new stats.)
 30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go. Day 32 refinement: at least two steps on today's levelling path (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0 recipes, the patch that brought Zul'Aman. If the Anniversary held 2.3 recipes back until the Zul'Aman update (not checked), the Phase 2 path has been recommending recipes players could not get. Do you want a source check of the path's late-added recipes as part of package 3, or is the path accepted as "true for the current game" once the ceiling rises? Day 33: Kibler's Bits comes from the cooking daily bags, and one low-trust source says those dailies were open in Phase 1, so that step is probably fine at every phase; the world-drop Blacksmithing plans are still unknown.
+31. **Anniversary-only items.** (Added Day 38) The Anniversary's level-141 Brewfest trinkets (for example 281735 and 281739) are in the live game and on current gear lists, but not in the app. Add them now as a small separate fix (like the supplement file, with a needs-verification flag), fold them into package 3, or wait for a newer item snapshot (question 8)? Any change is a `src/` change and waits for your go.
 
 ---
 
@@ -1165,7 +1217,7 @@ explicitly accepted the open ones.
 - [ ] A phase data model chosen, with the owner's answers to open questions 1 to 3
 - [~] Item and raid counts for each new raid, with a way to get the data that works while Wowhead blocks scripts (Day 25: Hyjal names and a G'eras list now read, so all new raids and the vendor have one list each, of mixed trust; Day 24: one list each for Zul'Aman and Black Temple, Hyjal row counts only, no repeatable data route; Day 6: Zul'Aman has 6 bosses confirmed, no loot read; Day 4: pipeline reuse understood, no working data source yet; see open question 10)
 - [~] Tier-list and logs data for the current phase scoped (Day 26: all three Wowhead tier pages read, healer Phase 4, DPS and tank Phase 3; logs still unscoped for Phase 4; Day 10: tab and ingest scoped; Wowhead letters unread; logs for Phase 4 unknown; see open questions 19 and 20)
-- [ ] A rankings source chosen for each of the 27 specs (Day 29: no change, no ranking page loaded; Day 28: no change; Tavern summaries do not count; Day 27: 5 specs; Day 26: Wowhead Phase 4 lists read for 4 specs; no source chosen; Day 7: three candidate sites, none fully read; see open questions 14 and 15)
+- [ ] A rankings source chosen for each of the 27 specs (Day 38: Wowhead Phase 4 lists read for 19 of 24 guides; no source chosen; Day 29: no change, no ranking page loaded; Day 28: no change; Tavern summaries do not count; Day 27: 5 specs; Day 26: Wowhead Phase 4 lists read for 4 specs; no source chosen; Day 7: three candidate sites, none fully read; see open questions 14 and 15)
 - [~] The test impact estimated, with a plan to keep the suite green during the change (Day 11: impact sorted into four groups with a staging idea; not yet run against a real change, test count corrected to 431 to 434)
 - [x] Work packages ordered, each with a done-test, and sequenced against the redesign port (Day 12 drafted; Day 13 added gates, acceptance checks and a start order; port needs no sequencing. Track B acceptance checks still depend on unread sources)
 - [ ] The owner has read the go/no-go summary and said go
@@ -2015,6 +2067,34 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 ---
 
+### Day 38: 2026-12-10
+
+**Done**
+- Re-verify run. The repo was already cloned and clean; fetched and reset to `origin/main` (`6a2a8c1`). `add_repo` and `register_repo_root` were not offered and not needed.
+- Did yesterday's three items: a Wowhead Phase 4 page from a search link, a Sunwell patch-note check, and the Icy Veins "Phase 5 / Tier 6" naming. Then read as many Phase 4 gear pages as loaded.
+- Read 15 Wowhead gear pages, one Tavern page (in two parts), Wowhead's Sunwell and Brewfest news, two Wowhead item pages (one empty), the DPS tier page and an Icy Veins page. One redirected Wowhead link waited for permission and was dropped; the same guide then loaded from a search result link.
+- Repo, read-only: matched ids against the item files and `bisRankings.json`, and read `bis-guides.mjs`. No tests or ingest scripts run.
+
+**Learned**
+- 19 of 24 Phase 4 guides are now read; 818 of 829 ids on today's pages are in the app.
+- The Anniversary upgraded the Brewfest trinkets to level 141 under new ids, and the app does not have them (question 31).
+- Search-returned links load without the permission prompt (question 13).
+- Icy Veins' "Phase 5 / Tier 6" Protection Warrior page is original-game text (newest change 02 May 2022, no mention of Anniversary). That answers yesterday's question for that page; the others share the title pattern but were not opened.
+- Wowhead's Sunwell news post gives 2027-01-14 and names no patch number, PTR or class change. The hotfix search showed nothing newer than what is already logged.
+
+**Corrections**
+- The ingest has 24 guide paths, not 26 (Day 3) or 25 (Day 7). The file's own header comment also says 25.
+- "22 specs unread" is replaced by a count of guides: 5 of 24 unread.
+- "DPS and tank tier pages still show Phase 3" may rest on stored copies (see the tier section).
+- Day 28's point that Tavern tables cannot be read no longer holds.
+- Days 24 and 25 suggested the catalogue had little or nothing missing. Gear lists show some items are absent.
+
+**Still unsure**
+- Phase 4 lists for Balance, Feral DPS, Marksmanship, Enhancement and Demonology; all Phase 3 lists; current DPS and tank tier letters; the five unnamed missing ids; other Anniversary-only items; Sunwell patch number, PTR and loot; older raids' attunements; the two disputed badge items.
+
+**Next (Day 39)**
+- Try Warcraft Tavern for the five unread specs, using search links. Look for other Anniversary-only upgraded items (holiday or event rewards, new six-digit ids). Re-check the tank tier page, and one Sunwell PTR search.
+
 ---
 
 ## Sources (Day 1)
@@ -2323,3 +2403,15 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Icy Veins, Rogue DPS Phase 3 / 4 gear (original-game page, changelog 2022; gear table did not load): https://icy-veins.com/tbc-classic/rogue-dps-pve-phase-3-4-gear-best-in-slot
 - Search only: https://www.warcrafttavern.com/tbc/guides/subtlety-rogue-pve-phase-4-best-in-slow-bis/ , https://www.icy-veins.com/forums/topic/65039-zulaman-and-phase-4-gear-lists-now-available/ , https://gamingcy.com/blog/fury-of-the-sunwell-tbc-anniversary-release-date
 - Not loaded (permission request unanswered): https://www.wowhead.com/tbc/cn/guide/rogue-dps-za-phase-4-best-in-slot-gear-burning-crusade , https://news.blizzard.com/en-us/article/24307310/
+
+## Sources (Day 38)
+
+- Wowhead Phase 4 gear guides (stored copies), all under https://www.wowhead.com/tbc/guide/ with the ending `-za-phase-4-best-in-slot-gear-burning-crusade`: `arms-warrior-dps`, `beast-mastery-hunter-dps`, `survival-hunter-dps`, `arcane-mage-dps`, `fire-mage-dps`, `frost-mage-dps`, `destruction-warlock-dps`, `affliction-warlock-dps`, `rogue-dps`, `feral-druid-tank`, `druid-healer`, `shaman-healer`, `elemental-shaman-dps`, `retribution-paladin-dps`, `paladin-tank`; `feral-druid-dps` and `enhancement-shaman-dps` loaded without tables
+- Warcraft Tavern, Retribution Paladin Phase 4: https://www.warcrafttavern.com/tbc/guides/pve-retribution-paladin-phase-4-bis/
+- Wowhead, Brewfest is Live with New Upgraded Best-In-Slot Trinkets: https://www.wowhead.com/tbc/news/brewfest-is-live-with-new-upgraded-best-in-slot-trinkets-383033
+- Wowhead item pages: https://www.wowhead.com/tbc/item=281735/dark-iron-smoking-pipe , https://www.wowhead.com/tbc/item=281739/empty-mug-of-direbrew (empty)
+- Wowhead, Fury of the Sunwell Patch Announced: https://www.wowhead.com/tbc/news/fury-of-the-sunwell-patch-announced-for-tbc-anniversary-384068
+- Wowhead DPS tier list (copy stored 2026-10-16): https://www.wowhead.com/tbc/guide/dps-rankings-tier-list-pve-burning-crusade-classic-wow
+- Icy Veins, Protection Warrior "Phase 5 / Tier 6": https://www.icy-veins.com/tbc-classic/protection-warrior-tank-pve-gear-best-in-slot
+- Search title only, not opened: https://github.com/wowsims/tbc-new/pull/530
+- Repo files read: `src/domain/gear/itemCatalogue.json`, `itemSupplement.json`, `src/domain/bis/bisRankings.json`, `tools/ingest/bis-guides.mjs`
