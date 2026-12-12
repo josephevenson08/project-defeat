@@ -73,6 +73,8 @@ Verdicts stand, with one change to the timeline. (1) Blizzard's own post "BCCA: 
 
 **Day 39 check (2026-12-11):** the Track verdicts stand. (1) **Every one of the 24 guides now has one Phase 4 gear list read:** 20 on Wowhead, and Feral DPS, Marksmanship, Enhancement and Demonology on Warcraft Tavern only. 287 of the 288 ids on today's five lists are in the app. (2) **The missing-item gap is wider than Brewfest.** The Midsummer (Ahune) rewards were also reissued under new ids at item level 128. The app has none of the 13 reissued ids found so far (4 Brewfest, 9 Ahune), and the Ahune ones date from the Phase 2 period, so this affects today's app (question 31). (3) Hallow's End rewards may be a third case; sources disagree. (4) No Sunwell patch number or PTR was found. The launch is 34 days away.
 
+**Day 40 check (2026-12-12):** the Track verdicts stand. (1) **Hallow's End is now a confirmed third case of reissued items:** Wowhead has new ids for the Horseman's Signet Ring (281911, item level 141) and The Horseman's Blade (281923, 141), agreeing with Warcraft Tavern's 141. A second ring record (281912, 154) is unexplained. The app holds only the old records. (2) Discipline and Subtlety each have a Warcraft Tavern Phase 4 ideal set read now; all 34 ids are in the app. (3) Wowhead's Sunwell overview guide names patch **2.5.6** (one source, written before the date announcement). No Sunwell PTR was found. The launch is 33 days away.
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), a Wowhead Phase 4 list for 4 of the app's 24 guides (Day 39; those four have a Tavern list only) and every Phase 3 list, Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (the copies read say Phase 3 and may be stale, Day 38), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -710,6 +712,22 @@ Read on 2026-12-05. No repo files were read beyond this plan, and nothing was ru
 - The old versions carry mixed phase tags (0, 1, 3 and 5), so a ceiling treats them inconsistently.
 - Balance's Wowhead list still names the old Frostscythe (35514). Gear guides may not have caught up with these reissues, so gear lists alone will not find every missing item.
 - **Hallow's End, unsettled.** Warcraft Tavern news (2026-10-18) says the Headless Horseman's rings, sword and helm are level 141. Wowhead's guide (updated 2026-01-04, before the event) and its item page for the helm (33808) show 110 and 115. No new ids were found. The app holds the old levels.
+- **Hallow's End, Day 40 update.** See "Day 40 additions" below: two of the reissued ids are now found.
+
+### Day 40 additions: Hallow's End ids, two more specs (2026-12-12)
+
+| New id (not in the app) | Item | Item level on Wowhead | Record the app holds |
+| --- | --- | --- | --- |
+| 281911 | The Horseman's Signet Ring (+25 stamina, +23 intellect, +47 spell damage and healing) | 141 | 33958 and 34073, level 110 |
+| 281923 | The Horseman's Blade (+18 agility, +20 stamina, +60 attack power) | 141 | 38175, level 115 |
+| 281912 | The Horseman's Signet Ring, second record (+28 stamina, +26 intellect, +53) | 154 | none; what it is and how it is obtained is unread |
+
+- Warcraft Tavern's news (2026-10-18) says the rings, sword and helm are level 141. Wowhead's item pages now agree for one ring and the sword. Neither item page states the drop source, so "this is the Anniversary Headless Horseman drop" rests on the matching level and Tavern's article.
+- **Not found:** new ids for The Horseman's Helm (Wowhead's page for 33808 still shows 110), Witches Band, or Ring of Ghoulish Delight. Searches showed only the old ids. That is not proof none exist.
+- The repo's item files hold 33808, 33958, 34073, 34074, 34075 and 38175, and none of 281911, 281912 or 281923. No entry in `bisRankings.json` uses any of the old ids.
+- The count of missing reissued items is now **at least 16**: 4 Brewfest, 9 Ahune, 3 Horseman records (counting the unexplained one).
+- **Discipline and Subtlety.** Warcraft Tavern has separate Phase 4 pages for both. The "ideal set" of each (17 ids each) was read and all 34 ids are in the app. The full per-slot tables were cut off, and neither page showed an update date. The Subtlety set uses both Warglaives of Azzinoth.
+- **One of Day 38's unnamed missing ids has a name:** 31691 is Natasha's Guardian Cord (Wowhead search title). 23197, 24390, 25562, 27414 and 27434 are still unnamed.
 
 ## Anniversary mechanics (Day 8)
 
@@ -1154,6 +1172,7 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 - **Day 39:** the five gear lists were read through a helper and typed by hand; four are undated Tavern pages. Do not treat their row order as a checked ranking.
 - **Day 39:** stats of the Ahune cloaks and necks (278774 to 279240) were not read; their level of 128 is Wowhead's and a low-trust site's. Which old Ahune record each new id replaces is matched by name only.
 - **Day 39:** whether the Hallow's End rewards were raised to level 141 (Tavern says yes, Wowhead's pre-event pages show 110 and 115), and under which ids. Whether Love is in the Air (February 2027) or other events reissue items.
+- **Day 40:** the source of ids 281911, 281912 and 281923; what 281912 (level 154) is; whether the Horseman's helm, Witches Band and Ring of Ghoulish Delight have new ids; whether the Sunwell patch is 2.5.6; whether Wowhead's shared Priest and Rogue Phase 4 pages cover Discipline and Subtlety.
 
 ---
 
@@ -1219,7 +1238,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 28. **Unique-equipped gems.** (Added Day 29) The upgrade finder and compare panel can fill several sockets with one unique gem. Fix it now as its own change, or fold it into the phase work? Either way it is a `src/` change and waits for your go.
 29. **Consumables and phase.** (Added Day 30) The 31 consumables and the buffs have no phase, so they always show. Phase 3 reportedly added Shattrath flasks and Flask of Chromatic Wonder, which the app only partly holds. Should consumables follow the phase ceiling like items, stay as one always-available list, and should the Shattrath flasks and potions be added at all? This is a data-scope call; nothing changes without your go. (Day 31: the Shattrath Flask of Pure Death has the same effect as the base flask, per an original-game wiki page, so the choice is mostly about showing its source and raid-only rule, not new stats.)
 30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go. Day 32 refinement: at least two steps on today's levelling path (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0 recipes, the patch that brought Zul'Aman. If the Anniversary held 2.3 recipes back until the Zul'Aman update (not checked), the Phase 2 path has been recommending recipes players could not get. Do you want a source check of the path's late-added recipes as part of package 3, or is the path accepted as "true for the current game" once the ceiling rises? Day 33: Kibler's Bits comes from the cooking daily bags, and one low-trust source says those dailies were open in Phase 1, so that step is probably fine at every phase; the world-drop Blacksmithing plans are still unknown.
-31. **Anniversary-only items.** (Added Day 38) The Anniversary's level-141 Brewfest trinkets (for example 281735 and 281739) are in the live game and on current gear lists, but not in the app. Add them now as a small separate fix (like the supplement file, with a needs-verification flag), fold them into package 3, or wait for a newer item snapshot (question 8)? Any change is a `src/` change and waits for your go. (Day 39: the same applies to nine Midsummer (Ahune) items at level 128, which have been in the game since Phase 2. The `bisLists.ts` reasoning that drops Hailstone Pendant from the Protection Warrior list may need revisiting at the same time. Should package 3 also include a check of each holiday event for reissued ids?)
+31. **Anniversary-only items.** (Added Day 38) The Anniversary's level-141 Brewfest trinkets (for example 281735 and 281739) are in the live game and on current gear lists, but not in the app. Add them now as a small separate fix (like the supplement file, with a needs-verification flag), fold them into package 3, or wait for a newer item snapshot (question 8)? Any change is a `src/` change and waits for your go. (Day 39: the same applies to nine Midsummer (Ahune) items at level 128, which have been in the game since Phase 2. The `bisLists.ts` reasoning that drops Hailstone Pendant from the Protection Warrior list may need revisiting at the same time. Should package 3 also include a check of each holiday event for reissued ids?) (Day 40: Hallow's End is now confirmed for at least the signet ring and sword, ids 281911 and 281923, so the holiday check covers three events so far.)
 
 ---
 
@@ -2166,6 +2185,13 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 
 ---
 
+## Sources (Day 40)
+
+- Warcraft Tavern Hallow's End guide and news (2026-10-18, stored copy): https://www.warcrafttavern.com/tbc/guides/hallows-end/ , https://www.warcrafttavern.com/tbc/news/the-hallows-end-holiday-event-is-live-in-tbc-classic-anniversary-edition/
+- Wowhead item pages: https://www.wowhead.com/tbc/item=281911/the-horsemans-signet-ring , https://www.wowhead.com/tbc/item=281912/the-horsemans-signet-ring , https://www.wowhead.com/tbc/item=281923/the-horsemans-blade , https://www.wowhead.com/tbc/item=33808/the-horsemans-helm
+- Warcraft Tavern Discipline and Subtlety Phase 4: https://www.warcrafttavern.com/tbc/guides/pve-discipline-priest-phase-4-bis/ , https://www.warcrafttavern.com/tbc/guides/subtlety-rogue-pve-phase-4-best-in-slow-bis/
+- Wowhead, Sunwell announcement news and overview guide (guide dated 2026-01-08): https://www.wowhead.com/tbc/news/fury-of-the-sunwell-patch-announced-for-tbc-anniversary-384068 , https://www.wowhead.com/tbc/guide/phase-5-overview-sunwell-plateau-swp-burning-crusade-classic
+
 ## Sources (Day 1)
 
 - Warcraft Tavern, content phases, schedule and roadmap: https://www.warcrafttavern.com/tbc/guides/phases/
@@ -2497,3 +2523,26 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Hallow's End: https://www.warcrafttavern.com/tbc/news/the-hallows-end-holiday-event-is-live-in-tbc-classic-anniversary-edition/ and https://www.wowhead.com/tbc/guide/burning-crusade-classic-hallows-end
 - Tier pages: https://www.wowhead.com/tbc/guide/dps-rankings-tier-list-pve-burning-crusade-classic-wow and https://www.warcrafttavern.com/tbc/tank-tier-list/
 - Sunwell: https://massivelyop.com/2026/12/04/wow-classics-burning-crusade-anniversary-servers-moves-into-phase-4-and-the-sunwell-on-january-14/ and https://www.bluetracker.gg/wow/topic/eu-en/596374-the-burning-crusade-classic-anniversary-ptr-development-notes/
+
+### Day 40: 2026-12-12
+
+**Done**
+- Re-verify run. The repo was already cloned; fetched and reset to `origin/main` (`471d476`). `add_repo` and `register_repo_root` were not offered and not needed.
+- Did yesterday's list: Hallow's End, Discipline and Subtlety, the unnamed missing ids, and a Sunwell PTR and loot search.
+- Repo, read-only: matched ids against the two item files and `bisRankings.json`, and read the Priest and Rogue rows of `bis-guides.mjs`. No tests or ingest scripts run.
+
+**Learned**
+- The Anniversary's Horseman ring and sword have new level-141 ids that the app does not have. A second ring record at 154 is unexplained.
+- Discipline and Subtlety have Tavern Phase 4 pages; their ideal sets use only items the app already holds.
+- Wowhead's Sunwell overview guide gives patch 2.5.6 and says Sunwell adds level-115 Shattered Sun weapons and trinkets. It predates the announcement (updated 2026-01-08), so treat it as low weight.
+- A GitHub pull request on another project (a mage simulator) mentions id 281911 as the Anniversary version. It could not be read (fetch limit), so it is not counted as a source.
+
+**Corrections**
+- Day 39 said no new Hallow's End ids were found. They exist for at least the ring and the sword.
+
+**Still unsure**
+- Horseman helm and the other two rings; what 281912 is; all Phase 3 lists; current DPS and tank tier letters; five unnamed missing ids; Sunwell PTR and loot; older raids' attunements; the two disputed badge items.
+
+**Next (Day 41)**
+- Check whether other events (Love is in the Air, Noblegarden, Children's Week) have reissued ids. Retry the current DPS tier list for tank and DPS letters. One Sunwell PTR search.
+
