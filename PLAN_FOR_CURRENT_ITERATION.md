@@ -75,6 +75,8 @@ Verdicts stand, with one change to the timeline. (1) Blizzard's own post "BCCA: 
 
 **Day 40 check (2026-12-12):** the Track verdicts stand. (1) **Hallow's End is now a confirmed third case of reissued items:** Wowhead has new ids for the Horseman's Signet Ring (281911, item level 141) and The Horseman's Blade (281923, 141), agreeing with Warcraft Tavern's 141. A second ring record (281912, 154) is unexplained. The app holds only the old records. (2) Discipline and Subtlety each have a Warcraft Tavern Phase 4 ideal set read now; all 34 ids are in the app. (3) Wowhead's Sunwell overview guide names patch **2.5.6** (one source, written before the date announcement). No Sunwell PTR was found. The launch is 33 days away.
 
+**Day 41 check (2026-12-13):** the Track verdicts stand. (1) **A Phase 4 logs-based DPS ranking has now been read** (Warcraft Tavern, 20 DPS specs, built on Warcraft Logs data; method not explained). It has no tier letters. Wowhead's DPS and tank tier pages still came back as old copies showing Phase 3, so the current letters are still unread. (2) A look for more reissued event items (Love is in the Air, Noblegarden, Children's Week) found none; that is weak evidence, not proof. (3) No Sunwell PTR was found. The launch is 32 days away.
+
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), a Wowhead Phase 4 list for 4 of the app's 24 guides (Day 39; those four have a Tavern list only) and every Phase 3 list, Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (the copies read say Phase 3 and may be stale, Day 38), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
 **Effort if go:** about 3 to 8 weeks depending on data access, plus 1 to 3 for a phase switcher (estimates, not measured).
@@ -729,6 +731,14 @@ Read on 2026-12-05. No repo files were read beyond this plan, and nothing was ru
 - **Discipline and Subtlety.** Warcraft Tavern has separate Phase 4 pages for both. The "ideal set" of each (17 ids each) was read and all 34 ids are in the app. The full per-slot tables were cut off, and neither page showed an update date. The Subtlety set uses both Warglaives of Azzinoth.
 - **One of Day 38's unnamed missing ids has a name:** 31691 is Natasha's Guardian Cord (Wowhead search title). 23197, 24390, 25562, 27414 and 27434 are still unnamed.
 
+### Day 41 additions: event check (2026-12-13)
+
+- **Noblegarden and Children's Week:** the WoWClassicUI pages read (2026-05-14) mention only cosmetics and consumables, and a pet. Neither mentions new or upgraded gear. They are thin pages from one site.
+- **Love is in the Air:** nothing read says the Anniversary had upgraded gear for it. The Wowhead page read is mostly about retail, and only part of it was read. As far as this run's background knowledge goes, the holiday's gear-dropping boss was added after TBC, so no TBC items are expected (not checked against a source today).
+- **Darkmoon Faire:** the four Burning Crusade cards (Crusade, Wrath, Vengeance, Madness) are already in the catalogue, tagged phase 3 at item level 100. Nothing read says the Anniversary changed them. A low-trust guide (IGGM) calls them new in Phase 3, which fits the tag.
+- **Not checked:** fishing, Stranglethorn and other non-holiday events.
+- So the reissued items found stay at Brewfest, Midsummer and Hallow's End (question 31).
+
 ## Anniversary mechanics (Day 8)
 
 **Reading limits today.** Two kinds of fetch worked: Blizzard's forum post "The Burning Crusade Classic Anniversary PTR Development Notes" (primary, read in full as plain text, about 8,800 characters, undated in the text; it refers to December 12 to 15, so late 2025) and several Warcraft Tavern pages. The Tavern pages came through a fetch helper that returns a model-made extract, so their quotes are labelled "extractor's verbatim" and are not checked against the page. The Tavern changes guide has no date. The PTR notes are for **patch 2.5.5** and were written *before* launch; they are "planned for testing", not final release notes. Blizzard's Anniversary patch notes for Phase 3 and the October update were not found.
@@ -796,7 +806,7 @@ Corrections and consequences:
 
 - `consumableCatalogue.json` has 31 entries from wowsims `consumes.go` at the pinned commit.
 - **Shattrath Flask of Relentless Assault** (bought with Mark of the Illidari) comes from a 2021 original-game Tavern preview. Not confirmed for the Anniversary.
-- **Haste and Destruction Potions on Shattrath vendors:** Warcraft Tavern, 2026-08-10, **PTR only** at that time, 10 for 1 Mark of the Illidari, earned in Phase 3 raids. No live date read. `acquisitionCost.ts` knows Badge of Justice; a Mark of the Illidari currency would be new. Single source; Unverified.
+- **Haste and Destruction Potions on Shattrath vendors:** Warcraft Tavern, 2026-08-10, **PTR only** at that time, 10 for 1 Mark of the Illidari, earned in Phase 3 raids. (Day 41 correction: this line is out of date. Day 30 later read a Wowhead post of 2026-09-03, after launch, that describes the Mark buying both potions.) Original note: no live date read. `acquisitionCost.ts` knows Badge of Justice; a Mark of the Illidari currency would be new.
 - No Blizzard text read mentions new flasks, elixirs or food in Phase 3 or the October update.
 
 ### Differences between sources
@@ -853,6 +863,26 @@ All three loaded as full page text (2026-11-28), at the same three URLs the inge
 - Whether Wowhead will publish Phase 4 DPS and tank lists is unknown. A search result showed the DPS URL titled "(Phase 4)", but the page fetched today says Phase 3.
 
 **Day 38 correction.** Today's copy of the DPS tier page was stored on 2026-10-16, before Zul'Aman launched, and says Phase 3 (updated 2026-08-26), while the search result for the same link is titled "(Phase 4)". So "DPS is still Phase 3" (Day 26) may reflect an old stored copy. Treat the current DPS and tank letters as **unread**, and check them in a browser before acting on question 26.
+
+### Day 41 additions: current tier pages and a Phase 4 logs ranking
+
+- **Wowhead tier pages.** Search titles say "Phase 4" for both the DPS and tank pages. The fetch helper returned old stored copies of both (DPS stored 2026-10-16, tank 2026-09-22), each updated 2026-08-26 and covering Phase 3. The current Phase 4 letters are still unread.
+- **Warcraft Tavern DPS rankings** (stored copy of 2026-12-12) has a Phase 4 (Zul'Aman) column. It says the figures come from Warcraft Logs recordings, without saying how they were picked or averaged. It gives DPS and percent of the top spec, not letters. Read through the helper's summary.
+
+| Rank | Spec | % of top | Rank | Spec | % of top |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Arcane Mage | 100 | 11 | Arms Warrior | 81 |
+| 2 | Destruction Warlock | 97 | 12 | Marksmanship Hunter | 80 |
+| 3 | Beast Mastery Hunter | 93 | 13 | Elemental Shaman | 80 |
+| 4 | Survival Hunter | 89 | 14 | Enhancement Shaman | 79 |
+| 5 | Fury Warrior | 89 | 15 | Balance Druid | 75 |
+| 6 | Combat Rogue | 87 | 16 | Shadow Priest | 74 |
+| 7 | Affliction Warlock | 87 | 17 | Assassination Rogue | 73 |
+| 8 | Fire Mage | 86 | 18 | Frost Mage | 73 |
+| 9 | Retribution Paladin | 85 | 19 | Feral Druid | 68 |
+| 10 | Demonology Warlock | 84 | 20 | Subtlety Rogue | 66 |
+
+- This is one third-party reading of logs, not the app's own ingest. It suggests Phase 4 log data exists. It does not tell us which Warcraft Logs partition to query (still unknown, Day 10).
 
 ## Test and docs impact (Day 11)
 
@@ -2524,6 +2554,19 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Tier pages: https://www.wowhead.com/tbc/guide/dps-rankings-tier-list-pve-burning-crusade-classic-wow and https://www.warcrafttavern.com/tbc/tank-tier-list/
 - Sunwell: https://massivelyop.com/2026/12/04/wow-classics-burning-crusade-anniversary-servers-moves-into-phase-4-and-the-sunwell-on-january-14/ and https://www.bluetracker.gg/wow/topic/eu-en/596374-the-burning-crusade-classic-anniversary-ptr-development-notes/
 
+## Sources (Day 41)
+
+- Wowhead DPS and tank tier pages (old stored copies, Phase 3): https://www.wowhead.com/tbc/guide/dps-rankings-tier-list-pve-burning-crusade-classic-wow , https://www.wowhead.com/tbc/guide/tank-rankings-tier-list-pve-burning-crusade-classic-wow
+- Warcraft Tavern DPS rankings: https://www.warcrafttavern.com/tbc/dps-rankings/
+- Warcraft Tavern phases: https://www.warcrafttavern.com/tbc/guides/phases/
+- Warcraft Tavern potions news (2026-08-10): https://www.warcrafttavern.com/tbc/news/haste-destruction-potions-coming-to-vendors-in-tbc-anniversary/
+- Method, preparing for Phase 3 (2026-07-21): https://www.method.gg/wow-classic/how-to-prepare-for-phase-3-of-wow-tbc-anniversary
+- WoWClassicUI (2026-05-14): https://wowclassicui.com/2026/05/14/noblegarden-classic-tbc-mop-2026-3/ , https://wowclassicui.com/2026/05/14/childrens-week-classic-tbc-mop-where-to-start/
+- Wowhead, Love is in the Air (mostly retail): https://www.wowhead.com/guide/world-events/holidays/love-is-in-the-air
+- IGGM Darkmoon trinkets (low trust): https://www.iggm.com/news/wow-tbc-classic-anniversary-phase-3-4-new-darkmoon-faire-trinkets-guide
+- WoW Forever BiS index (no stated sources; not used): https://wowforever.be/bis/tbc/p4/
+- Could not load: https://us.forums.blizzard.com/en/wow/t/burning-crusade-classic-phase-3-ptr-development-notes/2334648/4 ; Wowhead blue tracker loaded with no post list
+
 ### Day 40: 2026-12-12
 
 **Done**
@@ -2546,3 +2589,23 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 **Next (Day 41)**
 - Check whether other events (Love is in the Air, Noblegarden, Children's Week) have reissued ids. Retry the current DPS tier list for tank and DPS letters. One Sunwell PTR search.
 
+### Day 41: 2026-12-13
+
+**Done**
+- Re-verify run. The clone already existed and matched `origin/main`. `add_repo` and `register_repo_root` were not offered and not needed.
+- Did yesterday's list: other holiday events, the current tier lists, and a Sunwell PTR search.
+- Repo, read-only: looked up the Darkmoon cards in the item files and searched for potion records. No tests or ingest scripts run.
+
+**Learned**
+- Warcraft Tavern publishes a Phase 4 DPS ranking for 20 specs based on Warcraft Logs data.
+- No further reissued holiday items were found. The Darkmoon cards are already in the app.
+- Warcraft Tavern's phase table dates the phases as before and gives patch 2.5.6 for Phase 3, with the Sunwell patch "TBA". Patch numbers remain unclear (see the Day 2 note).
+
+**Corrections**
+- The Day 9 consumables note still called the Haste and Destruction Potion vendor "PTR only". Day 30 had already read it as live. The note is fixed.
+
+**Still unsure**
+- Current Wowhead DPS and tank tier letters; the Warcraft Logs partition for Phase 4; Horseman helm and the other two rings; what 281912 is; all Phase 3 lists; Sunwell PTR and loot; older raids' attunements; the two disputed badge items.
+
+**Next (Day 42)**
+- Check Tavern's healer and tank rankings for Phase 4. Check for new TBC hotfixes (two weeks of them are unread). One Sunwell PTR search. Holiday events need no more time unless a new lead appears.
