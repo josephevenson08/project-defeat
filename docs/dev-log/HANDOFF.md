@@ -1,6 +1,6 @@
 # Project Defeat — handoff
 
-**Started 2026-08-09, substantially rewritten 2026-08-15, current to 2026-11-19 (the port complete and live; everything through the class cooldowns and the README refresh pushed; the move to the current game content planned in `PLAN_FOR_CURRENT_ITERATION.md`).** A self-contained brief for picking
+**Started 2026-08-09, substantially rewritten 2026-08-15, current to 2026-12-12 (the port complete and live; the move to the current game content is Day 40 of planning in `PLAN_FOR_CURRENT_ITERATION.md`, still waiting on the owner's answers).** A self-contained brief for picking
 this up in a fresh chat. If `git log` disagrees with this file, trust git.
 
 **Start here:** read "Where this is right now", directly below. It covers everything needed to continue. The port's
@@ -10,7 +10,44 @@ further down this file is the record of how earlier decisions were reached, newe
 
 ---
 
-## Where this is right now (2026-10-24 — READ THIS FIRST)
+## Where this is right now (2026-12-12 — READ THIS FIRST)
+
+### For the next chat, in one paragraph
+
+**The app is finished and live for Phase 2; the open work is deciding how it moves to the game's current content.** The redesign port is complete (steps 0 to 7 — see "Where this was on 2026-10-24" below, which this section replaces as the starting point). Since 2026-11-03 the whole of the active work has been [`PLAN_FOR_CURRENT_ITERATION.md`](../../PLAN_FOR_CURRENT_ITERATION.md), kept current by a scheduled run each morning, now on **Day 40**. **It is planning only: nothing in `src/` changes for it until the owner says go**, which is the owner's own rule and still holds. The verdict it has reached and kept: **GO for Track A** (packages 1 to 3 — one phase module, type room for Tier 6 / Zul'Aman / badges, a catalogue spot-check; none of it changes anything a player sees), **NO-GO for Track B** (the loot, badge gear, rankings, tier lists and logs for the new content) **and Track C** (raising the phase ceiling), both for the same reason: **there is still no approved, repeatable way to get the data in.** Wowhead refuses the ingest scripts, and the catalogue has no drop-source field. **There is now a clock on this: Sunwell is dated 2027-01-14**, which is about a month out, and Wowhead's overview names patch 2.5.6 for it (one source, written before the date was announced). **Ask before each push.**
+
+### What the owner has to decide, in this order
+
+Nothing moves until the first two are answered; the daily run adds questions but never decides.
+
+| Order | Question | Why it is first |
+| --- | --- | --- |
+| **21, 22** | Does Track A run on `main` or a branch, and does it start now while the data question is open? | Track A is the only part with a GO. Answering these is what lets any code be written at all. |
+| **10, 19** | How does the data get in — hand-saved Wowhead pages for the ingest, a different source, or something else? (10 is loot, 19 is the tier letters.) | **The biggest unlock.** Tracks B and C are blocked on this alone, and no amount of further reading moves it. |
+| 1, 2, 14, 17 | One phase or a switcher; which phase is "current"; Phase 3 and 4 rankings together or apart; what happens to the old attunement chains. | Scope. These set how much data Track B has to carry. |
+| 23 | A target date, or a smaller first release (Zul'Aman plus badge gear, say). | With Sunwell dated, a smaller first release may be the realistic shape. |
+
+### What changed since this file was last current (2026-11-19)
+
+- **Sunwell has a date: 2027-01-14** (Day 34). Until then every daily run had reported "no Blizzard date"; the estimates in the earlier log entries are superseded.
+- **All 24 of the app's guides now have one Phase 4 gear list read** (Day 39): 20 on Wowhead, and Feral DPS, Marksmanship, Enhancement and Demonology on Warcraft Tavern only. **This is not an ingest** — they are one-off page reads, no source is chosen, and the current DPS and tank tier letters are still unconfirmed. The blocker is unchanged.
+- **Reissued holiday items are a real gap in *today's* app, not only in the Phase 4 work** (question 31, Days 38 to 40). The Anniversary reissued Brewfest, Midsummer (Ahune) and now Hallow's End rewards under **new item ids at new item levels** — for example the Horseman's Signet Ring at 281911 and The Horseman's Blade at 281923, both item level 141 — and the app holds only the old records. The Ahune items date from the Phase 2 period, so a player wearing one today is wearing something the catalogue cannot name.
+  - **This was found independently once before.** On 2026-09-28 the first real in-game export, from the owner's own shaman, carried trinket **281739 — Empty Mug of Direbrew** — and the import reported it as not in the catalogue. The planning run reached the same item from the other direction. Two routes to one gap is the strongest evidence in the plan for answering question 31.
+
+### The suite, checked today
+
+**431 of 435 pass. The 4 that failed were this checkout, not the code**, and they are worth knowing about because the next person to pull will hit the same thing:
+
+- `three` is a dependency now (the 3D scene, step 7) and `node_modules` was stale after the pull, so the Vite build failed to resolve it and took four scene tests with it. `npm install` fixes it.
+- After installing, one test still failed: `tests/scene.spec.ts`, "the scene runs behind every screen in its colour". **It does not reproduce as a code fault.** Driven by hand on this machine the canvas is present and carries `is-shown`; the renderer here is SwiftShader (software), where the first paint is slow enough to lose a 15-second wait while other tests share the machine. **Re-check it on a machine with a real graphics card before treating it as a regression.**
+
+### Housekeeping
+
+- **Three stashes are sitting on this checkout** (`git stash list`): two are doc edits from 2026-10-16 that were never committed (step 3's port-plan section, the README table, `docs/features.md`, the brain note) and are now almost certainly stale, since the port finished and those docs were written by later sessions; one older is "weapon dps engine wiring" and is not from that session. Read them before dropping them.
+- `SOURCES-AND-LICENSES.md` is still deliberately uncommitted (the owner's call, 2026-09-24). Do not commit it.
+- The in-game export addon (`addon/`) is built, published-ready and documented in [`addon/README.md`](../../addon/README.md). Still outstanding for CurseForge: a 400x400 avatar and a description. Everything else on their checklist is satisfied.
+
+## Where this was on 2026-10-24 (the port, as it finished)
 
 ### For the next chat, in one paragraph
 
