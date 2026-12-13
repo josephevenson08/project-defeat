@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**574 commits across 131 days**, from 2026-06-25 to 2026-12-12.
+**576 commits across 131 days**, from 2026-06-25 to 2026-12-12.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,15 +13,17 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_17 commits_
+_19 commits_
 
-### Saturday 12 December — 5 commits
+### Saturday 12 December — 7 commits
 
 - Plan day 40: Hallow's End items reissued, Discipline and Subtlety sets checked \[skip ci\] — [`ce5f1d1`](https://github.com/josephevenson08/project-defeat/commit/ce5f1d1214652caa477fef33a3c199fd781dbec2)
 - Update README.md — [`26705a2`](https://github.com/josephevenson08/project-defeat/commit/26705a27fd49714b1b9f2826dec0df69644491b0)
 - Refresh the handoff to 2026-12-12: the plan's state, Sunwell's date, the suite check — [`7341c8c`](https://github.com/josephevenson08/project-defeat/commit/7341c8c9a5675fdb5e7f7d836f3a9b278186d52c)
 - Price the one-charge caster cooldowns as one better cast per use — [`7d99076`](https://github.com/josephevenson08/project-defeat/commit/7d99076b178817b915a14edab30112376a24a51d)
 - Docs for the one-charge cooldowns: limitations, handoff, brain — [`f971f10`](https://github.com/josephevenson08/project-defeat/commit/f971f101d430e9c735e8cd9114ee2c8055c8b156)
+- Price Blood Fury, Berserking and Orc Command — [`f35de03`](https://github.com/josephevenson08/project-defeat/commit/f35de03abe5f491fe35240aa1483f35e38ee87d0)
+- Docs for the racial cooldowns: features, limitations, handoff, brain — [`7607d2e`](https://github.com/josephevenson08/project-defeat/commit/7607d2e29600f508d19bc8d9c7e6e067fb27a00a)
 
 ### Friday 11 December — 1 commit
 
