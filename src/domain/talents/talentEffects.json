@@ -1428,7 +1428,7 @@
           "talent": "Cold Blood"
         }
       ],
-      "reason": "A one-charge cooldown: the next ability is a certain crit. It is worth one better use per cooldown, not an uptime, and is not priced yet; Adrenaline Rush and Blade Flurry, the timed ones, are."
+      "reason": "A one-charge cooldown: the next ability is a certain crit. The caster ones are priced as one better cast per use (`classCooldowns.ts`); this one waits, because the rogue estimate casts none of the finishers it is spent on and Assassination already reads within 1% of its reference. Adrenaline Rush and Blade Flurry, the timed ones, are priced."
     },
     {
       "className": "Rogue",
@@ -1922,22 +1922,14 @@
     },
     {
       "className": "Shaman",
-      "talent": "Elemental Devastation / Elemental Mastery / Nature's Swiftness",
+      "talent": "Elemental Devastation",
       "talents": [
         {
           "talentId": 1645,
           "talent": "Elemental Devastation"
-        },
-        {
-          "talentId": 573,
-          "talent": "Elemental Mastery"
-        },
-        {
-          "talentId": 591,
-          "talent": "Nature's Swiftness"
         }
       ],
-      "reason": "Procs and cooldowns: melee crit after a spell crit, a guaranteed crit, an instant cast. Each needs a timeline."
+      "reason": "A proc: melee crit after a spell crit. It needs a timeline."
     },
     {
       "className": "Shaman",
@@ -2479,33 +2471,18 @@
     },
     {
       "className": "Mage",
-      "talent": "Ignite / Combustion / Winter's Chill",
+      "talent": "Ignite / Winter's Chill",
       "talents": [
         {
           "talentId": 34,
           "talent": "Ignite"
         },
         {
-          "talentId": 36,
-          "talent": "Combustion"
-        },
-        {
           "talentId": 68,
           "talent": "Winter's Chill"
         }
       ],
-      "reason": "Per-spell and school-scoped: Ignite is a burn left by Fire crits, Combustion a cooldown, and Winter's Chill a stacking debuff Frost spells keep up (the Buffs tab carries the debuff itself). Each needs a timeline or a per-spell field TalentModifiers does not have."
-    },
-    {
-      "className": "Mage",
-      "talent": "Presence of Mind",
-      "talents": [
-        {
-          "talentId": 86,
-          "talent": "Presence of Mind"
-        }
-      ],
-      "reason": "A one-charge cooldown: one instant cast. It is worth one cast sooner per cooldown, not an uptime, and is not priced yet; Arcane Power and Icy Veins, the timed ones, are."
+      "reason": "Per-spell and school-scoped: Ignite is a burn left by Fire crits, and Winter's Chill a stacking debuff Frost spells keep up (the Buffs tab carries the debuff itself). Each needs a timeline or a per-spell field TalentModifiers does not have."
     },
     {
       "className": "Mage",
@@ -2713,18 +2690,14 @@
     },
     {
       "className": "Priest",
-      "talent": "Inner Focus / Power Infusion",
+      "talent": "Power Infusion",
       "talents": [
-        {
-          "talentId": 348,
-          "talent": "Inner Focus"
-        },
         {
           "talentId": 322,
           "talent": "Power Infusion"
         }
       ],
-      "reason": "Timed cooldowns, which a closed-form model has no timeline to place."
+      "reason": "A timed cooldown, not priced yet: the class cooldowns priced at duration over cooldown (`classCooldowns.ts`) do not include it."
     },
     {
       "className": "Priest",
@@ -3032,17 +3005,6 @@
         }
       ],
       "reason": "Affliction hit, Shadow damage and Destruction crit. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write Shadow Mastery in talents.go, which is all this ingest reads, and hit and crit scoped to a tree have no field."
-    },
-    {
-      "className": "Warlock",
-      "talent": "Amplify Curse",
-      "talents": [
-        {
-          "talentId": 1061,
-          "talent": "Amplify Curse"
-        }
-      ],
-      "reason": "An activated cooldown for the next curse. Uptime needs a usage policy this model has none of."
     },
     {
       "className": "Warlock",
@@ -3523,6 +3485,22 @@
     },
     {
       "className": "Shaman",
+      "kind": "cooldown",
+      "talentId": 573,
+      "talent": "Elemental Mastery",
+      "spec": "Elemental",
+      "note": "A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Lightning Bolt that is a certain crit."
+    },
+    {
+      "className": "Shaman",
+      "kind": "cooldown",
+      "talentId": 591,
+      "talent": "Nature's Swiftness",
+      "spec": "Elemental",
+      "note": "A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Lightning Bolt cast instantly."
+    },
+    {
+      "className": "Shaman",
       "kind": "utility",
       "talentId": 564,
       "talent": "Convection"
@@ -3852,6 +3830,22 @@
     },
     {
       "className": "Mage",
+      "kind": "cooldown",
+      "talentId": 36,
+      "talent": "Combustion",
+      "spec": "Fire",
+      "note": "A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: Fireballs with rising crit chance until three crits, counted exactly."
+    },
+    {
+      "className": "Mage",
+      "kind": "cooldown",
+      "talentId": 86,
+      "talent": "Presence of Mind",
+      "spec": "Arcane",
+      "note": "A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one cast made instant, which frees its cast time less a global."
+    },
+    {
+      "className": "Mage",
       "kind": "utility",
       "talentId": 75,
       "talent": "Arcane Concentration"
@@ -4006,6 +4000,14 @@
     },
     {
       "className": "Priest",
+      "kind": "cooldown",
+      "talentId": 348,
+      "talent": "Inner Focus",
+      "spec": "Shadow",
+      "note": "A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Mind Blast with 25% more crit chance."
+    },
+    {
+      "className": "Priest",
       "kind": "utility",
       "talentId": 1777,
       "talent": "Focused Mind"
@@ -4144,6 +4146,14 @@
       "talentId": 1672,
       "talent": "Summon Felguard",
       "spec": "Demonology"
+    },
+    {
+      "className": "Warlock",
+      "kind": "cooldown",
+      "talentId": 1061,
+      "talent": "Amplify Curse",
+      "spec": "Affliction",
+      "note": "A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Curse of Agony at half again its damage."
     },
     {
       "className": "Warlock",

@@ -53,7 +53,7 @@ const SIMULATION_ROLES: ReadonlySet<CharacterRole> = new Set<CharacterRole>(['Ph
  * - **The estimate is now measured rather than asserted to be roughly right.** `dpsReference.ts`
  *   holds the logs' 95th percentile for all 20 DPS specs (Warcraft Logs, Phase 2; archon.gg's same
  *   figure until 2026-11-02, mislabelled "averages" here), and a test compares every spec at best case
- *   against them. The model reads **1.00x to 1.82x low**, Marksmanship aside (below), — a range this file has now got
+ *   against them. The model reads **1.00x to 1.81x low**, Marksmanship aside (below), — a range this file has now got
  *   wrong four times by not moving when the model improved, so the test brackets it on both sides
  *   and fails on an improvement, which is the only thing that has reliably forced this prose to keep
  *   up. The last two were Kill Command and Feral's bleeds, both on 2026-08-27. No spec may read

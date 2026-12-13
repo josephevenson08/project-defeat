@@ -115,7 +115,6 @@ export function talentEffectLines(talentId: number, rank: number): string[] {
  * (`talentEffects.json` `skipped`); these say the same for a player, keyed by the ingest's own label,
  * which can name several talents ("Seal Fate / Ruthlessness"). A test holds every key to a label.
  */
-const COOLDOWN = "It is a cooldown you press; how often it's up depends on the fight, which the simulator doesn't play out."
 const MOMENT_BY_MOMENT = "It procs or is a cooldown, and the simulator doesn't play the fight out moment by moment."
 const PARTICULAR_SPELLS = 'It changes or teaches particular spells, and the simulator only reads talents that change you as a whole, even for a spell it casts.'
 const PARTICULAR_ABILITIES = 'It changes or teaches particular abilities, and the simulator only reads talents that change you as a whole, even for an ability it uses.'
@@ -174,7 +173,7 @@ const PLAIN_SKIP: Record<string, string> = {
   'Shaman|Call of Flame / Improved Lightning Shield / Lightning Mastery / Lightning Overload / Improved Healing Wave / Healing Way / Improved Chain Heal / Earth Shield':
     PARTICULAR_SPELLS,
   'Shaman|Unrelenting Storm / Ancestral Knowledge / Tidal Focus': HEALER_MANA,
-  "Shaman|Elemental Devastation / Elemental Mastery / Nature's Swiftness": MOMENT_BY_MOMENT,
+  'Shaman|Elemental Devastation': "It procs, and the simulator doesn't play the fight out moment by moment.",
   "Shaman|Elemental Warding / Elemental Shields / Spirit Weapons / Nature's Guardian": SURVIVAL,
   'Shaman|Guardian Totems / Enhancing Totems / Improved Weapon Totems / Restorative Totems': 'It strengthens totems, and the Buffs tab uses the untalented ones.',
   'Shaman|Elemental Weapons': 'It strengthens weapon imbues, and the simulator uses the untalented Windfury Weapon.',
@@ -206,8 +205,7 @@ const PLAIN_SKIP: Record<string, string> = {
   "Paladin|Redoubt / Reckoning / One-Handed Weapon Specialization / Improved Holy Shield / Holy Shield / Ardent Defender / Avenger's Shield": TANK_NOT_READ,
   'Paladin|Improved Judgement / Fanaticism': "It changes Judgement, and the simulator uses the base Judgement.",
   'Paladin|Blessed Life / Pursuit of Justice / Eye for an Eye / Divine Purpose': SURVIVAL,
-  "Mage|Ignite / Combustion / Winter's Chill": "It changes particular spells or schools, and the simulator casts one generic spell for the spec.",
-  'Mage|Presence of Mind': "It makes one spell instant each time you press it, and the simulator doesn't price single empowered casts yet.",
+  "Mage|Ignite / Winter's Chill": "It changes particular spells or schools, and the simulator casts one generic spell for the spec.",
   'Mage|Empowered Fireball / Empowered Frostbolt': "It strengthens one spell, and the simulator casts one generic spell for the spec.",
   'Mage|Arcane Subtlety / Arcane Focus / Elemental Precision':
     'It changes hit or resistances for some schools of magic, and the simulator only reads hit that applies to all your spells.',
@@ -219,7 +217,7 @@ const PLAIN_SKIP: Record<string, string> = {
     "It works only for a while (while Clearcasting, while Scorch is kept up, below 20% health), and the simulator doesn't play the fight out moment by moment.",
   'Mage|Magic Absorption / Arcane Fortitude / Improved Mana Shield / Improved Blink / Prismatic Cloak / Frost Warding / Frozen Core / Ice Barrier': SURVIVAL,
   'Priest|Shadow Weaving / Misery': 'It is a debuff on the boss, which the Buffs tab carries: the simulator reads it from there, not from your talents.',
-  'Priest|Inner Focus / Power Infusion': "It is a cooldown you press; how often it's up depends on the fight, which the simulator doesn't play out.",
+  'Priest|Power Infusion': "It is a cooldown the simulator doesn't price yet.",
   'Priest|Improved Renew / Empowered Healing': 'It strengthens particular heals, and the simulator casts one generic heal.',
   'Priest|Improved Power Word: Shield / Focused Power / Divine Fury / Searing Light / Surge of Light / Improved Shadow Word: Pain / Improved Mind Blast / Shadow Power / Reflective Shield / Wand Specialization / Holy Nova / Lightwell':
     PARTICULAR_SPELLS,
@@ -235,7 +233,6 @@ const PLAIN_SKIP: Record<string, string> = {
   'Warlock|Improved Corruption / Empowered Corruption / Improved Curse of Agony / Contagion / Soul Siphon / Bane / Improved Immolate / Shadow and Flame / Improved Searing Pain / Shadowburn / Conflagrate / Shadowfury':
     PARTICULAR_SPELLS,
   'Warlock|Suppression / Shadow Mastery / Devastation': "It changes one school or tree of spells, and the simulator doesn't read those bonuses from Warlock talents yet.",
-  'Warlock|Amplify Curse': COOLDOWN,
   'Warlock|Improved Imp / Improved Sayaad / Improved Firebolt / Improved Lash of Pain / Demonic Knowledge':
     "It strengthens a demon other than the Felguard, or reads your demon's stats, and the simulator models only the Felguard's damage.",
   'Warlock|Demonic Aegis / Master Conjuror': "Its armor or stone bonus isn't read from talents yet.",

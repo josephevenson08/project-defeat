@@ -18,7 +18,7 @@ import { calculateStats } from '../src/features/stats/calculateStats'
  * hands-on check (`checks/sim-handson.mjs`) with its real numbers: the estimate is the engine's for
  * the character on screen; it is read against Fury's 95th percentile on Warcraft Logs, 2,069; the damage
  * sources add up to it; it leads with Strength and the best upgrade; the trust panel lists all 20 DPS
- * specs with Fury marked and reads 1.00× to 1.82× low, Marksmanship's thin reference aside.
+ * specs with Fury marked and reads 1.00× to 1.81× low, Marksmanship's thin reference aside.
  */
 
 const num = (text: string) => Number(text.replace(/[^\d.\-−]/g, '').replace('−', '-'))
@@ -61,7 +61,7 @@ async function engineScore(page: Page) {
   return result.score
 }
 
-test('the trust panel’s data: every DPS spec’s best case against the logs, 1.00× to 1.82× low', () => {
+test('the trust panel’s data: every DPS spec’s best case against the logs, 1.00× to 1.81× low', () => {
   const rows = specTrust()
   expect(rows, 'all 20 DPS specs').toHaveLength(20)
   const fury = rows.find((row) => row.className === 'Warrior' && row.spec === 'Fury')!
@@ -81,8 +81,9 @@ test('the trust panel’s data: every DPS spec’s best case against the logs, 1
   // day: Subtlety, 1,388.2 against 1,391, is lowest now, with Marksmanship's thin reference left out.
   expect(low.toFixed(2)).toBe('1.00')
   // 2.13 (Destruction) until the school debuffs (2026-11-01): Improved Scorch and Misery reach its Fire.
-  // 1.91 until the class cooldowns (2026-11-02): Arcane Power and Icy Veins.
-  expect(high.toFixed(2)).toBe('1.82')
+  // 1.91 until the class cooldowns (2026-11-02): Arcane Power and Icy Veins. 1.82 until the one-charge
+  // cooldowns (2026-12-12): Presence of Mind, 1,147.4 to 1,153.1.
+  expect(high.toFixed(2)).toBe('1.81')
   // Computed, so it follows the model. The prototype's hand-written panel still named Demonology.
   expect(`${worst.spec} ${worst.className}`).toBe('Arcane Mage')
   for (const row of rows) {
@@ -152,8 +153,8 @@ test('the trust panel lists all 20 DPS specs with yours marked, and the range is
   await expect(trust.locator('li')).toHaveCount(20)
   await expect(trust.locator('li[aria-current="true"]')).toHaveCount(1)
   await expect(trust.locator('li[aria-current="true"]')).toContainText('Fury Warrior')
-  await expect(trust).toContainText('it reads 1.00× to 1.82× low')
-  await expect(page.getByTestId('simulation-range')).toContainText('the model reads 1.00× to 1.82× low')
+  await expect(trust).toContainText('it reads 1.00× to 1.81× low')
+  await expect(page.getByTestId('simulation-range')).toContainText('the model reads 1.00× to 1.81× low')
   await expect(page.getByTestId('simulation-range')).toContainText('Lowest today: Arcane Mage')
 
   // The rotation count is the ability catalogue's, not a sentence written by hand.

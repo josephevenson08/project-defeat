@@ -1,3 +1,4 @@
+import type { SpellSchool } from '../abilities/abilityTypes'
 import type { TbcClass, TbcSpec } from '../character/characterTypes'
 import { effectUptime } from './combatConstants'
 
@@ -15,9 +16,11 @@ import { effectUptime } from './combatConstants'
  * Each figure is the tooltip's (nether.wowhead.com, the host the talent ingest reads), cross-checked
  * against wowsims/tbc @3301fca, sourced by the tbc-researcher on 2026-11-02. They agree on every value.
  *
- * **Timed buffs only.** The one-charge cooldowns (Combustion, Cold Blood, Elemental Mastery, Presence of
- * Mind, Inner Focus, Amplify Curse, Shadowstep) are worth one better cast per use, not an uptime, and
- * stay refused until they are priced that way. Pets whose damage is unread (Water Elemental, Fire
+ * **Timed buffs here; one-charge cooldowns below.** Combustion, Elemental Mastery, Nature's Swiftness,
+ * Presence of Mind, Inner Focus and Amplify Curse are worth one better cast per use, not an uptime, and are priced that way in
+ * `oneChargeCooldowns` (2026-12-12). Cold Blood and Shadowstep stay refused: the rogue estimate casts
+ * none of the finishers Cold Blood is spent on, and pricing either puts Assassination or Subtlety above
+ * its reference, a call for the owner. Pets whose damage is unread (Water Elemental, Fire
  * Elemental Totem, Force of Nature, Shadowfiend), Tiger's Fury (bound by energy, not its 1-second
  * cooldown) and Shamanistic Rage (no damage) are out.
  */
@@ -218,4 +221,226 @@ export function averagedCooldownEffect(className: TbcClass, spec: TbcSpec, point
     for (const key of Object.keys(total) as (keyof CooldownEffect)[]) total[key] += (cooldown.effect[key] ?? 0) * uptime
   }
   return total
+}
+
+/**
+ * **The one-charge cooldowns**: each empowers the next cast and is spent, so it is priced as what it adds
+ * to that one cast, once per cycle. The rule the handoff set for this batch ("one better cast per use"),
+ * the counterpart of duration ÷ cooldown above. Like that rule it is a steady state: each is pressed
+ * whenever it is ready, as wowsims presses them.
+ *
+ * Every mechanic is read off wowsims/tbc @3301fca, the commit the talent ingest pins: `sim/mage/talents.go`
+ * (Presence of Mind, Combustion), `sim/shaman/talents.go` (Elemental Mastery, Nature's Swiftness), `sim/priest/talents.go` and
+ * `sim/priest/shadow/rotation.go` (Inner Focus, pressed before Mind Blast), `sim/warlock/talents.go`,
+ * `curses.go` and `rotations.go` (Amplify Curse, pressed before Curse of Agony). The effects and the
+ * three-minute cooldowns are the Wowhead TBC tooltips (the talent data, and nether.wowhead.com read by the
+ * tbc-researcher on 2026-12-12). None of the six triggers the global cooldown (no `GCD` in its cast).
+ *
+ * **When the cooldown starts matters, and wowsims is specific.** Combustion, Elemental Mastery, Nature's
+ * Swiftness and Inner Focus start theirs when the charge is spent, not when pressed, so a cycle is the cooldown plus the time
+ * the charge waits; Presence of Mind and Amplify Curse start at the press.
+ *
+ * **A miss spends the charge** for Elemental Mastery, Inner Focus and Amplify Curse: their hooks run on
+ * any outcome (Combustion's checks `Landed()` explicitly, which is how the others are known not to).
+ * Combustion ignores a miss: no stack, no crit counted.
+ */
+export type OneChargeEffect =
+  /** Elemental Mastery: the next spell is a certain crit. */
+  | { kind: 'certainCrit' }
+  /** Inner Focus: the next spell's crit chance, raised by a fraction (0.25). */
+  | { kind: 'critChance'; amount: number }
+  /** Presence of Mind: the next cast is instant, so it takes a global instead of its cast time. */
+  | { kind: 'instantCast' }
+  /** Combustion: each landed hit adds crit chance (0.1 a stack, from 0) until that many crits (3). */
+  | { kind: 'stackingCrit'; perHit: number; crits: number }
+  /** Amplify Curse: the next curse's whole application, spell power included, multiplied (0.5 more). */
+  | { kind: 'damageMultiplier'; amount: number }
+
+export type OneChargeCooldown = {
+  id: string
+  name: string
+  /** The spell id the values were read from. */
+  spellId: number
+  className: TbcClass
+  /** Wowhead talent id: each is a talent, so it applies only to a build with the point. */
+  talentId: number
+  cooldownSeconds: number
+  /** The cooldown starts when the charge is spent (wowsims' `CD.Use` in the spend hook), not at the press. */
+  cooldownFromSpend: boolean
+  /** The rotation spell it is spent on, by name. Absent: the spec's own cast, on the single-ability path. */
+  spentOn?: string
+  /** The schools whose spells take the charge. Absent: any. */
+  schools?: readonly SpellSchool[]
+  effect: OneChargeEffect
+  notes: string
+}
+
+export const oneChargeCooldowns: readonly OneChargeCooldown[] = [
+  {
+    id: 'combustion',
+    name: 'Combustion',
+    spellId: 11129,
+    className: 'Mage',
+    talentId: 36,
+    cooldownSeconds: 180,
+    cooldownFromSpend: true,
+    schools: ['Fire'],
+    effect: { kind: 'stackingCrit', perHit: 0.1, crits: 3 },
+    notes:
+      'Tooltip: "each of your Fire damage spell hits to increase your critical strike chance with Fire damage spells by 10%. This effect lasts until you have caused 3 critical strikes". wowsims: `registerCombustionCD`, a stack on every landed Fire hit, crit or not, added after the hit is rolled; it ends on the third crit and the 3-minute cooldown starts then (`OnExpire` calls `cd.Use`). Ignite is excluded upstream and is not modelled here.',
+  },
+  {
+    id: 'presence-of-mind',
+    name: 'Presence of Mind',
+    spellId: 12043,
+    className: 'Mage',
+    talentId: 86,
+    cooldownSeconds: 180,
+    cooldownFromSpend: false,
+    effect: { kind: 'instantCast' },
+    notes:
+      'Tooltip: "your next Mage spell with a casting time less than 10 sec becomes an instant cast spell." wowsims: `registerPresenceOfMindCD` casts the rotation spell (Pyroblast when talented, else Fireball, Frostbolt or Arcane Blast) with its cast time zeroed, still on its global. Priced on the spec\'s own cast, which here is never Pyroblast. The Aldor Regalia 4-piece takes 24 seconds off; not priced, as set bonuses on abilities are not.',
+  },
+  {
+    id: 'elemental-mastery',
+    name: 'Elemental Mastery',
+    spellId: 16166,
+    className: 'Shaman',
+    talentId: 573,
+    cooldownSeconds: 180,
+    cooldownFromSpend: true,
+    schools: ['Fire', 'Frost', 'Nature'],
+    effect: { kind: 'certainCrit' },
+    notes:
+      'Tooltip: "gives your next Fire, Frost, or Nature damage spell a 100% critical strike chance and reduces the mana cost by 100%." wowsims: `registerElementalMasteryCD`, +100% spell crit until a Shock or Lightning spell hits, then the 3-minute timer is set. The mana half is not priced: the caster estimates track no mana pool.',
+  },
+  {
+    id: 'natures-swiftness',
+    name: "Nature's Swiftness",
+    spellId: 16188,
+    className: 'Shaman',
+    talentId: 591,
+    cooldownSeconds: 180,
+    cooldownFromSpend: true,
+    schools: ['Nature'],
+    effect: { kind: 'instantCast' },
+    notes:
+      'Tooltip: "your next Nature spell with a casting time less than 10 sec. becomes an instant cast spell." A Restoration talent an Elemental build can reach. wowsims: `registerNaturesSwiftnessCD`, a DPS cooldown spent on Lightning Bolt (the 3-minute timer is set when that cast completes), held while a temporary haste effect such as Bloodlust is up; that hold is not priced.',
+  },
+  {
+    id: 'inner-focus',
+    name: 'Inner Focus',
+    spellId: 14751,
+    className: 'Priest',
+    talentId: 348,
+    cooldownSeconds: 180,
+    cooldownFromSpend: true,
+    spentOn: 'Mind Blast',
+    effect: { kind: 'critChance', amount: 0.25 },
+    notes:
+      'Tooltip: "reduces the mana cost of your next spell by 100% and increases its critical effect chance by 25%". wowsims: `registerInnerFocus`, +25% spell crit until the next hit, then `CD.Use`; the Shadow rotation presses it just before Mind Blast (`sim/priest/shadow/rotation.go`). The mana half is not priced.',
+  },
+  {
+    id: 'amplify-curse',
+    name: 'Amplify Curse',
+    spellId: 18288,
+    className: 'Warlock',
+    talentId: 1061,
+    cooldownSeconds: 180,
+    cooldownFromSpend: false,
+    spentOn: 'Curse of Agony',
+    effect: { kind: 'damageMultiplier', amount: 0.5 },
+    notes:
+      'Tooltip: "Increases the effect of your next Curse of Doom or Curse of Agony by 50%". wowsims: `setupAmplifyCurse`, a 30-second aura; `curses.go` multiplies Curse of Agony\'s whole damage calculator (`BaseDamageConfigMagicNoRoll`, flat damage and spell power both) by 1.5 and the cast spends it, landed or not; `rotations.go` presses it just before Curse of Agony.',
+  },
+]
+
+/** The one-charge cooldowns a build has the talent for. */
+export function oneChargeCooldownsFor(className: TbcClass, points: Readonly<Record<number, number>>): readonly OneChargeCooldown[] {
+  return oneChargeCooldowns.filter((cooldown) => cooldown.className === className && (points[cooldown.talentId] ?? 0) > 0)
+}
+
+/**
+ * Combustion's window, worked out exactly rather than simulated: the expected casts from the press to the
+ * last crit, and the crits it brings beyond those the same casts would have brought anyway.
+ *
+ * A cast misses with `1 - hitChance` (nothing changes); lands and crits with `crit + perHit × stacks`,
+ * capped at 1; and either way adds a stack. The window ends on the `crits`-th crit, so it always brings
+ * exactly that many, against `hitChance × critChance` a cast without it.
+ */
+export function stackingCritWindow(
+  critChance: number,
+  hitChance: number,
+  perHit: number,
+  crits: number,
+): { casts: number; extraCrits: number } {
+  if (hitChance <= 0 || crits <= 0) return { casts: 0, extraCrits: 0 }
+  const memo = new Map<string, number>()
+  const castsFrom = (stacks: number, scored: number): number => {
+    if (scored >= crits) return 0
+    const chance = Math.min(1, Math.max(0, critChance + perHit * stacks))
+    // At a certain crit every landed cast scores, so the rest is plain arithmetic, and the recursion ends.
+    if (chance >= 1) return (crits - scored) / hitChance
+    const key = `${stacks}|${scored}`
+    const known = memo.get(key)
+    if (known !== undefined) return known
+    // 1 / hitChance casts to land one; then it crit or it did not, and a stack is added either way.
+    const value = 1 / hitChance + chance * castsFrom(stacks + 1, scored + 1) + (1 - chance) * castsFrom(stacks + 1, scored)
+    memo.set(key, value)
+    return value
+  }
+  const casts = castsFrom(0, 0)
+  return { casts, extraCrits: Math.max(0, crits - hitChance * critChance * casts) }
+}
+
+/** The cast a one-charge cooldown is spent on, as the estimate already prices it. */
+export type ChargedCast = {
+  /** One landed cast's damage before crit, every multiplier in. */
+  hitDamage: number
+  /** Its crit chance; 0 for a damage-over-time effect, which cannot crit in TBC. */
+  critChance: number
+  hitChance: number
+  critMultiplier: number
+  /** Its hasted cast time, or the global for an instant. */
+  castSeconds: number
+  /** The hasted global, floored at wowsims' one second (`GCDMin`). */
+  gcdSeconds: number
+  /** What the spec's stream of this spell deals a second, for the time Presence of Mind frees. */
+  streamDps: number
+}
+
+/** One use of a one-charge cooldown: the damage it adds and how long one cycle of it takes. */
+export function oneChargeGain(cooldown: OneChargeCooldown, cast: ChargedCast): { damage: number; cycleSeconds: number } {
+  const { hitDamage, critChance, hitChance, critMultiplier, castSeconds } = cast
+  const critBonus = critMultiplier - 1
+  // A charge spent on a cast waits for that cast; Combustion waits for its whole window instead (below).
+  const waits = cooldown.cooldownFromSpend ? castSeconds : 0
+  const effect = cooldown.effect
+  switch (effect.kind) {
+    case 'certainCrit':
+      return { damage: hitChance * (1 - critChance) * critBonus * hitDamage, cycleSeconds: cooldown.cooldownSeconds + waits }
+    case 'critChance':
+      return {
+        damage: hitChance * Math.min(effect.amount, 1 - critChance) * critBonus * hitDamage,
+        cycleSeconds: cooldown.cooldownSeconds + waits,
+      }
+    case 'stackingCrit': {
+      const window = stackingCritWindow(critChance, hitChance, effect.perHit, effect.crits)
+      return {
+        damage: window.extraCrits * critBonus * hitDamage,
+        cycleSeconds: cooldown.cooldownSeconds + (cooldown.cooldownFromSpend ? window.casts * castSeconds : 0),
+      }
+    }
+    case 'instantCast':
+      // The instant cast still takes its global, and a charge spent on it waits that long.
+      return {
+        damage: Math.max(0, castSeconds - cast.gcdSeconds) * cast.streamDps,
+        cycleSeconds: cooldown.cooldownSeconds + (cooldown.cooldownFromSpend ? cast.gcdSeconds : 0),
+      }
+    case 'damageMultiplier':
+      return {
+        damage: hitChance * effect.amount * hitDamage * (1 + critChance * critBonus),
+        cycleSeconds: cooldown.cooldownSeconds + waits,
+      }
+  }
 }

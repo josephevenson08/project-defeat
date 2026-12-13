@@ -38,7 +38,13 @@ import {
   estimateSliceAndDice,
 } from '../../domain/simulation/sliceAndDice'
 import { estimateRoguePoisons } from '../../domain/simulation/roguePoisons'
-import { averagedCooldownEffect, type CooldownEffect } from '../../domain/simulation/classCooldowns'
+import {
+  averagedCooldownEffect,
+  oneChargeCooldownsFor,
+  oneChargeGain,
+  type CooldownEffect,
+  type OneChargeCooldown,
+} from '../../domain/simulation/classCooldowns'
 import { estimateFeralBleeds } from '../../domain/simulation/feralBleeds'
 import {
   WARLOCK_PET_UNMODELLED,
@@ -1677,6 +1683,12 @@ function calculatePhysicalDps(
  * dividing it by anything shorter than its duration delivers it more often than the game does — the
  * bug that made Affliction the one spec reading above what players parse.
  */
+/** One application of a caster spell before crit: its direct part, its periodic total, and spell power on its coefficient. */
+function abilityDamagePerCast(ability: SignatureAbility, spellPower: number) {
+  const direct = ability.baseAmount ? (ability.baseAmount.min + ability.baseAmount.max) / 2 : 0
+  return direct + (ability.periodic?.totalBaseAmount ?? 0) + spellPower * (ability.scaling.spellPowerCoefficient ?? 0)
+}
+
 function resolveCasterRotation(
   abilities: readonly SignatureAbility[],
   spellPower: number,
@@ -1713,9 +1725,7 @@ function resolveCasterRotation(
      * over 15 seconds — so `baseAmount` counts alongside the periodic total. Reading only the
      * periodic half would drop a third of that spell on the floor.
      */
-    const direct = dot.baseAmount ? (dot.baseAmount.min + dot.baseAmount.max) / 2 : 0
-    const perApplication =
-      direct + (dot.periodic!.totalBaseAmount ?? 0) + spellPower * (dot.scaling.spellPowerCoefficient ?? 0)
+    const perApplication = abilityDamagePerCast(dot, spellPower)
 
     /*
      * The global a refresh costs, as a share of each second. An instant DoT costs its GCD; one with a
@@ -1792,6 +1802,7 @@ function calculateCasterDps(
   unmodelledTalentNote?: string,
   buffs: ReturnType<typeof aggregateBuffEffects> = { hastePercent: 0, damageMultiplier: 0 },
   cooldowns: Required<CooldownEffect> = NO_COOLDOWNS,
+  oneCharge: readonly OneChargeCooldown[] = [],
 ): SimulationResult {
   const cast = resolveCastProfile(character, GENERIC_NUKE_CAST_TIME)
   // Arcane Power and the like, averaged: the caster's own, multiplied on the whole of their spells.
@@ -1890,6 +1901,49 @@ function calculateCasterDps(
   let dps = singleAbilityDps * singleSchoolFactor
   let casterSources: { name: string; dps: number }[] = [{ name: cast.label, dps }]
 
+  /*
+   * **The one-charge cooldowns** (`oneChargeCooldowns`), each priced as one better cast per cycle and
+   * added to the spell it is spent on: Combustion, Elemental Mastery, Nature's Swiftness and Presence of Mind on the spec's
+   * own cast here, Inner Focus and Amplify Curse on a rotation spell below. The global a charge's cast
+   * takes is hasted and floored at one second, as wowsims floors it (`GCDMin`).
+   */
+  const gcdSeconds = Math.max(1, 1.5 / (1 + hastePercent))
+  const chargedNames: string[] = []
+  const chargeBreakdown: SimulationBreakdownEntry[] = []
+  const chargeOn = new Map<string, number>()
+  const addCharge = (cooldown: OneChargeCooldown, on: string, gain: { damage: number; cycleSeconds: number }) => {
+    const perSecond = gain.cycleSeconds > 0 ? gain.damage / gain.cycleSeconds : 0
+    chargeOn.set(on, (chargeOn.get(on) ?? 0) + perSecond)
+    chargedNames.push(cooldown.name)
+    chargeBreakdown.push({ label: `${cooldown.name} DPS, once per ${Math.round(gain.cycleSeconds)}s on ${on}`, value: round(perSecond) })
+  }
+  const takesCharge = (cooldown: OneChargeCooldown, school: SpellSchool | undefined) =>
+    !cooldown.schools || (school !== undefined && cooldown.schools.includes(school))
+
+  if (!rotation && cast.ability?.effectType === 'Direct Damage') {
+    for (const cooldown of oneCharge) {
+      if (cooldown.spentOn || !takesCharge(cooldown, singleSchool)) continue
+      // Presence of Mind takes a spell under ten seconds' cast, and an instant has nothing to save.
+      if (cooldown.effect.kind === 'instantCast' && !(cast.castTimeSeconds > 0 && cast.castTimeSeconds < 10)) continue
+      addCharge(
+        cooldown,
+        cast.label,
+        oneChargeGain(cooldown, {
+          hitDamage: damagePerCast * (1 + buffs.damageMultiplier) * cooldownDamage * singleSchoolFactor,
+          critChance: singleCritChance,
+          hitChance: spellHitChance,
+          critMultiplier: SPELL_CRIT_DAMAGE_MULTIPLIER,
+          castSeconds: effectiveCastTime,
+          gcdSeconds,
+          streamDps: singleAbilityDps * singleSchoolFactor,
+        }),
+      )
+    }
+    const charged = chargeOn.get(cast.label) ?? 0
+    dps += charged
+    casterSources = [{ name: cast.label, dps }]
+  }
+
   if (rotation) {
     const shared = talents.spellDamageMultiplier * (1 + buffs.damageMultiplier) * cooldownDamage
     /*
@@ -1907,7 +1961,28 @@ function calculateCasterDps(
       rotation.dots.reduce((sum, dot) => sum + dot.dps * schoolFactor(dot.name), 0) * spellHitChance * shared
     const fillerDps =
       (rotation.filler ? rotation.filler.dps * schoolFactor(rotation.filler.name) : 0) * spellHitChance * shared
-    dps = dotDps + fillerDps
+
+    // The charges spent on one spell of the rotation: Inner Focus before Mind Blast, Amplify Curse before Curse of Agony.
+    for (const cooldown of oneCharge) {
+      const ability = cooldown.spentOn ? rotationAbilities.find((entry) => entry.name === cooldown.spentOn) : undefined
+      if (!ability || !takesCharge(cooldown, ability.spellSchool)) continue
+      addCharge(
+        cooldown,
+        ability.name,
+        oneChargeGain(cooldown, {
+          hitDamage: abilityDamagePerCast(ability, stats.spellPower) * schoolFactor(ability.name) * shared,
+          // Periodic damage does not crit in TBC, so a charge on a DoT reads no crit.
+          critChance: ability.effectType === 'Direct Damage' ? spellCritChance : 0,
+          hitChance: spellHitChance,
+          critMultiplier: SPELL_CRIT_DAMAGE_MULTIPLIER,
+          castSeconds: Math.max(ability.gcdSeconds || 1.5, ability.castTimeSeconds) / (1 + hastePercent),
+          gcdSeconds,
+          streamDps: 0,
+        }),
+      )
+    }
+    const charged = (name: string) => chargeOn.get(name) ?? 0
+    dps = dotDps + fillerDps + [...chargeOn.values()].reduce((sum, value) => sum + value, 0)
 
     /*
      * Every spell in the rotation, itemised. The caster path is the easy half of this: the resolver
@@ -1917,23 +1992,24 @@ function calculateCasterDps(
     casterSources = [
       ...rotation.dots.map((dot) => ({
         name: dot.name,
-        dps: dot.dps * schoolFactor(dot.name) * spellHitChance * shared,
+        dps: dot.dps * schoolFactor(dot.name) * spellHitChance * shared + charged(dot.name),
       })),
-      ...(rotation.filler ? [{ name: rotation.filler.name, dps: fillerDps }] : []),
+      ...(rotation.filler ? [{ name: rotation.filler.name, dps: fillerDps + charged(rotation.filler.name) }] : []),
     ]
 
     for (const dot of rotation.dots) {
       breakdown.push({
         label: `${dot.name} DPS`,
-        value: round(dot.dps * schoolFactor(dot.name) * spellHitChance * shared),
+        value: round(dot.dps * schoolFactor(dot.name) * spellHitChance * shared + charged(dot.name)),
       })
     }
     if (rotation.filler) {
-      breakdown.push({ label: `${rotation.filler.name} DPS`, value: round(fillerDps) })
+      breakdown.push({ label: `${rotation.filler.name} DPS`, value: round(fillerDps + charged(rotation.filler.name)) })
       breakdown.push({ label: `${rotation.filler.name} casts per second`, value: round(rotation.filler.castsPerSecond) })
     }
     breakdown.push({ label: 'Globals spent refreshing DoTs', value: toPercent(rotation.gcdShare) })
   }
+  breakdown.push(...chargeBreakdown)
 
   /*
    * **The demon, and this is the plumbing the caster path did not have** — exactly as
@@ -1990,8 +2066,12 @@ function calculateCasterDps(
     ? ` ${rotation.dots.length} damage-over-time effects maintained on their own durations, costing ${toPercent(rotation.gcdShare)}% of the globals, with ${rotation.filler?.name ?? 'nothing'} filling the rest. **DoTs do not crit in TBC**, so the crit multiplier reaches the filler only.`
     : ''
 
+  const chargeSummary = chargedNames.length
+    ? ` ${inWords(chargedNames)} ${chargedNames.length > 1 ? 'are each' : 'is'} priced as one better cast each time ${chargedNames.length > 1 ? 'they come' : 'it comes'} off cooldown.`
+    : ''
+
   const summary = cast.ability
-    ? `Spell hit/crit table vs. a level ${target.level} target using TBC rating conversions, modeling ${cast.label} at its real ${cast.castTimeSeconds}s cast, ${round(cast.baseAmount)} base damage, and ${cast.coefficient} spell-power coefficient.${rotationSummary || " Single-ability approximation — cooldowns, procs, and multi-spell rotation priority aren't modeled."}${demonSummary}`
+    ? `Spell hit/crit table vs. a level ${target.level} target using TBC rating conversions, modeling ${cast.label} at its real ${cast.castTimeSeconds}s cast, ${round(cast.baseAmount)} base damage, and ${cast.coefficient} spell-power coefficient.${rotationSummary || " Single-ability approximation: procs and multi-spell rotation priority aren't modeled, and timed cooldowns are averaged over their cooldown."}${chargeSummary}${demonSummary}`
     : `Spell hit/crit table vs. a level ${target.level} target using TBC rating conversions, assuming a ${cast.label}. Scales from spell power only — this spec has no modeled signature cast.${demonSummary}`
 
 
@@ -2299,7 +2379,11 @@ export function calculateSimulation(
   // The character's own cooldowns, priced at duration ÷ cooldown (`classCooldowns.ts`). DPS paths only.
   const cooldowns = averagedCooldownEffect(character.className, character.spec, talentPoints)
 
-  if (role === 'Caster DPS') return calculateCasterDps(character, stats, target, debuffs, talents, talentNote, buffs, cooldowns)
+  // And the one-charge ones (Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind, Inner Focus, Amplify Curse).
+  const oneCharge = oneChargeCooldownsFor(character.className, talentPoints)
+
+  if (role === 'Caster DPS')
+    return calculateCasterDps(character, stats, target, debuffs, talents, talentNote, buffs, cooldowns, oneCharge)
   if (role === 'Healer') return calculateHealing(character, stats, talents, talentNote)
   if (role === 'Tank') return calculateTankSurvivability(character, gear, stats, target, talents, talentNote)
   return calculatePhysicalDps(character, gear, stats, target, debuffs, talents, talentNote, buffs, cooldowns)

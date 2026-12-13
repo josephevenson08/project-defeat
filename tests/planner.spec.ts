@@ -511,7 +511,15 @@ import {
   unmodelledTalents,
   unmodelledTalentsInBuild,
 } from '../src/domain/talents/talentModifiers'
-import { classCooldowns, cooldownUptime, cooldownsFor } from '../src/domain/simulation/classCooldowns'
+import {
+  classCooldowns,
+  cooldownUptime,
+  cooldownsFor,
+  oneChargeCooldowns,
+  oneChargeCooldownsFor,
+  oneChargeGain,
+  stackingCritWindow,
+} from '../src/domain/simulation/classCooldowns'
 import { sampleRaidBosses } from '../src/domain/raids/sampleRaidBosses'
 import { sampleRaids } from '../src/domain/raids/sampleRaids'
 import { formatRaidDate } from '../src/features/raidcomp/exportRosterImage'
@@ -2679,6 +2687,104 @@ test('class cooldowns are priced at duration over cooldown, only for the builds 
   const combatPoints = Object.fromEntries(Object.entries(combat).map(([id, rank]) => [Number(id), rank]))
   expect(unmodelledTalentsInBuild('Rogue', combatPoints)).not.toContain('Adrenaline Rush')
   expect(unmodelledTalentsInBuild('Rogue', combatPoints)).not.toContain('Blade Flurry')
+})
+
+test('one-charge cooldowns are priced as one better cast per use, on the spell each is spent on', () => {
+  const idOf = (className: string, name: string) =>
+    getTalentData(className)!.trees.flatMap((tree) => tree.talents).find((talent) => talent.name === name)!.id
+
+  /*
+   * Combustion's window, against an independent forward walk over the same states (stacks, crits so
+   * far): the recursion in `stackingCritWindow` and this walk must agree, and with a certain crit the
+   * window is exactly three casts that bring nothing extra.
+   */
+  const walkedCasts = (crit: number, hit: number) => {
+    let states = new Map<string, number>([['0|0', 1]])
+    let casts = 0
+    for (let step = 0; step < 3000 && states.size > 0; step++) {
+      const next = new Map<string, number>()
+      const add = (key: string, chance: number) => {
+        if (chance > 1e-15) next.set(key, (next.get(key) ?? 0) + chance)
+      }
+      for (const [key, chance] of states) {
+        casts += chance
+        const [stacks, crits] = key.split('|').map(Number)
+        const critChance = Math.min(1, crit + 0.1 * stacks)
+        add(key, chance * (1 - hit))
+        if (crits + 1 < 3) add(`${stacks + 1}|${crits + 1}`, chance * hit * critChance)
+        add(`${stacks + 1}|${crits}`, chance * hit * (1 - critChance))
+      }
+      states = next
+    }
+    return casts
+  }
+  for (const [crit, hit] of [[0.2, 1], [0.3, 0.96], [0.05, 0.83]]) {
+    expect(stackingCritWindow(crit, hit, 0.1, 3).casts).toBeCloseTo(walkedCasts(crit, hit), 9)
+  }
+  expect(stackingCritWindow(1, 1, 0.1, 3)).toEqual({ casts: 3, extraCrits: 0 })
+
+  // Each kind, on one made-up cast: 1,000 a hit, 20% crit, 90% hit, a 2.5 s cast, a 1.5 s global.
+  const cast = { hitDamage: 1000, critChance: 0.2, hitChance: 0.9, critMultiplier: 1.5, castSeconds: 2.5, gcdSeconds: 1.5, streamDps: 400 }
+  const byId = (id: string) => oneChargeCooldowns.find((cooldown) => cooldown.id === id)!
+  // A miss spends Elemental Mastery and Inner Focus, and their cooldowns start when the charge is spent.
+  expect(oneChargeGain(byId('elemental-mastery'), cast)).toEqual({ damage: 0.9 * 0.8 * 0.5 * 1000, cycleSeconds: 182.5 })
+  expect(oneChargeGain(byId('inner-focus'), cast).damage).toBeCloseTo(0.9 * 0.25 * 0.5 * 1000, 9)
+  expect(oneChargeGain(byId('inner-focus'), { ...cast, critChance: 0.9 }).damage, 'crit cannot pass 100%').toBeCloseTo(0.9 * 0.1 * 0.5 * 1000, 9)
+  // Amplify Curse on a DoT (no crit): half again one landed application; its cooldown starts at the press.
+  expect(oneChargeGain(byId('amplify-curse'), { ...cast, critChance: 0 })).toEqual({ damage: 0.9 * 0.5 * 1000, cycleSeconds: 180 })
+  // An instant cast frees its cast time less the global; Nature's Swiftness waits that global before its cooldown starts.
+  expect(oneChargeGain(byId('presence-of-mind'), cast)).toEqual({ damage: 400, cycleSeconds: 180 })
+  expect(oneChargeGain(byId('natures-swiftness'), cast)).toEqual({ damage: 400, cycleSeconds: 181.5 })
+  const window = stackingCritWindow(0.2, 0.9, 0.1, 3)
+  expect(oneChargeGain(byId('combustion'), cast).damage).toBeCloseTo(window.extraCrits * 0.5 * 1000, 9)
+  expect(oneChargeGain(byId('combustion'), cast).cycleSeconds).toBeCloseTo(180 + window.casts * 2.5, 9)
+
+  // Each is a talent: no point, no charge.
+  expect(oneChargeCooldownsFor('Mage', {})).toEqual([])
+  expect(
+    oneChargeCooldownsFor('Mage', { [idOf('Mage', 'Combustion')]: 1, [idOf('Mage', 'Presence of Mind')]: 1 }).map((cooldown) => cooldown.name),
+  ).toEqual(['Combustion', 'Presence of Mind'])
+
+  /*
+   * On the estimate, against each spec's stored preset with and without the talent: the gain lands on
+   * the one spell the charge is spent on, every other source is unchanged, and the breakdown line
+   * names it.
+   */
+  const presetPoints = (spec: TbcSpec) =>
+    Object.fromEntries(
+      Object.entries(talentBuilds.builds.find((build) => build.spec === spec)!.points as Record<string, number>).map(([id, rank]) => [Number(id), rank]),
+    ) as Record<number, number>
+  const cases: [TbcClass, TbcSpec, string, string][] = [
+    ['Shaman', 'Elemental', 'Elemental Mastery', 'Lightning Bolt'],
+    ['Priest', 'Shadow', 'Inner Focus', 'Mind Blast'],
+    ['Warlock', 'Affliction', 'Amplify Curse', 'Curse of Agony'],
+    ['Mage', 'Fire', 'Combustion', 'Fireball'],
+    ['Mage', 'Arcane', 'Presence of Mind', 'Arcane Blast'],
+  ]
+  for (const [className, spec, talent, spell] of cases) {
+    const character: CharacterProfile = { faction: 'Alliance', race: legalRaceFor(className), className, spec }
+    const gear = normalizeGearForCharacter(defaultGear, className, spec)
+    const stats = calculateStats(character, gear)
+    const withIt = presetPoints(spec)
+    expect(withIt[idOf(className, talent)], `the ${spec} preset takes ${talent}`).toBe(1)
+    const without = { ...withIt, [idOf(className, talent)]: 0 }
+    const run = (points: Record<number, number>) => calculateSimulation(character, gear, stats, 'Caster DPS', [], undefined, points)
+    const charged = run(withIt)
+    const plain = run(without)
+    const source = (result: ReturnType<typeof calculateSimulation>, name: string) => result.damageSources.find((entry) => entry.name.startsWith(name))?.dps ?? 0
+    const gain = charged.scoreExact - plain.scoreExact
+    expect(gain, `${talent} adds damage`).toBeGreaterThan(0)
+    expect(source(charged, spell) - source(plain, spell), `all of it on ${spell}`).toBeCloseTo(gain, 6)
+    for (const entry of plain.damageSources.filter((each) => !each.name.startsWith(spell))) {
+      expect(source(charged, entry.name), `${entry.name} is untouched by ${talent}`).toBeCloseTo(entry.dps, 6)
+    }
+    expect(breakdownValue(charged, new RegExp(`^${talent} DPS, once per \\d+s on ${spell}`))).toBeCloseTo(gain, 1)
+    expect(unmodelledTalentsInBuild(className, withIt), `the caveat stops naming ${talent}`).not.toContain(talent)
+  }
+
+  // The rogue's two stay refused, so the caveat still names Cold Blood for an Assassination build.
+  expect(oneChargeCooldownsFor('Rogue', presetPoints('Assassination'))).toEqual([])
+  expect(unmodelledTalentsInBuild('Rogue', presetPoints('Assassination'))).toContain('Cold Blood')
 })
 
 test('the armor debuffs subtract flat armor and stack with each other', async () => {
@@ -5913,7 +6019,7 @@ ${talentBuilds.buildCount - 2} of 20 specs use a wowsims raiding build, Subtlety
    */
   expect(best, 'featureFlags.ts claims the best spec is around 1.00x').toBeGreaterThan(1)
   expect(best).toBeLessThan(1.1)
-  expect(worst, 'featureFlags.ts claims the worst spec is around 1.82x').toBeGreaterThan(1.75)
+  expect(worst, 'featureFlags.ts claims the worst spec is around 1.81x').toBeGreaterThan(1.75)
   expect(worst).toBeLessThan(1.9)
 })
 

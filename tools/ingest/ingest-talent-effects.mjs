@@ -433,7 +433,7 @@ const ROGUE_SKIPPED = [
   [['Murder'], 'Gated on the target being a humanoid, beast, giant or dragonkin. Nothing here models a mob type.'],
   [['Serrated Blades'], 'Grants armor penetration, which the engine genuinely does not read — it is the one stat still legitimately on the "not modelled" list.'],
   [['Seal Fate', 'Ruthlessness'], 'Combo-point economy. Slice and Dice models a generation RATE now, but there is still no combo-point resource to add a point to, which is what both of these do.'],
-  [['Cold Blood'], 'A one-charge cooldown: the next ability is a certain crit. It is worth one better use per cooldown, not an uptime, and is not priced yet; Adrenaline Rush and Blade Flurry, the timed ones, are.'],
+  [['Cold Blood'], 'A one-charge cooldown: the next ability is a certain crit. The caster ones are priced as one better cast per use (`classCooldowns.ts`); this one waits, because the rogue estimate casts none of the finishers it is spent on and Assassination already reads within 1% of its reference. Adrenaline Rush and Blade Flurry, the timed ones, are priced.'],
   [['Improved Eviscerate', 'Puncturing Wounds', 'Lethality', 'Aggression', 'Surprise Attacks', 'Opportunity'], "Raise named abilities' damage, crit or crit damage. TalentModifiers has no per-ability field for them, so none applies, even where an estimate casts the ability: Combat's Sinister Strike, Assassination's Mutilate, Subtlety's Hemorrhage."],
   [['Riposte', 'Ghostly Strike', 'Improved Ambush'], 'Teach or strengthen attacks no Rogue estimate makes: Riposte, Ghostly Strike and Ambush.'],
   [['Dagger Specialization', 'Mace Specialization', 'Sword Specialization', 'Fist Weapon Specialization'], 'Weapon-type gated, and the mace one adds a stun. Would need per-weapon-type dispatch, the same reason the Warrior specializations are refused.'],
@@ -702,7 +702,7 @@ const SHAMAN_SKIPPED = [
   [['Shamanistic Rage', { talent: 'Stormstrike', part: 'Nature debuff' }], 'Shamanistic Rage is an activated cooldown needing a usage policy. Stormstrike\'s strike is in Enhancement\'s rotation as a special attack; what is not modelled is the debuff it leaves, the next two Nature hits on the target taking 20% more.'],
   [['Call of Flame', 'Improved Lightning Shield', 'Lightning Mastery', 'Lightning Overload', 'Improved Healing Wave', 'Healing Way', 'Improved Chain Heal', 'Earth Shield'], "Change particular spells (Fire totems, Lightning Shield, Lightning Bolt's cast time and its second bolt, Healing Wave, Chain Heal) or teach Earth Shield. TalentModifiers has no per-spell field for them, so none applies, even to Lightning Bolt and Chain Heal, which the Elemental and Restoration estimates cast."],
   [['Unrelenting Storm', 'Ancestral Knowledge', 'Tidal Focus'], "Mana the healer estimate tracks: regeneration from Intellect, maximum mana, and cheaper heals. Its mana figures price Chain Heal at base cost and read regeneration from MP5 and Spirit alone, and StatBlock has no Mana field. Upstream writes Unrelenting Storm and Ancestral Knowledge in talents.go."],
-  [['Elemental Devastation', 'Elemental Mastery', "Nature's Swiftness"], 'Procs and cooldowns: melee crit after a spell crit, a guaranteed crit, an instant cast. Each needs a timeline.'],
+  [['Elemental Devastation'], 'A proc: melee crit after a spell crit. It needs a timeline.'],
   [['Elemental Warding', 'Elemental Shields', 'Spirit Weapons', "Nature's Guardian"], 'Survival: damage taken, the chance to be crit, parry, and a heal at low health. A damage dealer or healer has no incoming-damage stream here.'],
   [['Guardian Totems', 'Enhancing Totems', 'Improved Weapon Totems', 'Restorative Totems'], 'Strengthen totems. The Buffs tab carries Strength of Earth, Grace of Air, Windfury and Mana Spring Totem at their untalented values, and has no Stoneskin or Windwall Totem.'],
   [['Elemental Weapons'], 'Strengthens weapon imbues. Windfury Weapon is in the Enhancement estimate at its untalented value.'],
@@ -712,6 +712,11 @@ const SHAMAN_SKIPPED = [
 
 const SHAMAN_NOT_READ = {
   ability: [{ talent: 'Stormstrike', spec: 'Enhancement' }, { talent: 'Dual Wield', spec: 'Enhancement', note: 'The Enhancement estimate swings both hands.' }],
+  // One-charge cooldowns, priced as one better cast per use in `classCooldowns.ts` (2026-12-12).
+  cooldown: [
+    { talent: 'Elemental Mastery', spec: 'Elemental', note: 'A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Lightning Bolt that is a certain crit.' },
+    { talent: "Nature's Swiftness", spec: 'Elemental', note: 'A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Lightning Bolt cast instantly.' },
+  ],
   buff: [{ talent: 'Totem of Wrath', buff: 'totem-of-wrath' }, { talent: 'Mana Tide Totem', buff: 'mana-tide-totem' }, { talent: 'Unleashed Rage', buff: 'unleashed-rage' }],
   utility: ['Convection', 'Elemental Focus', "Earth's Grasp", 'Reverberation', 'Improved Fire Totems', 'Eye of the Storm', 'Storm Reach', 'Improved Ghost Wolf', 'Shamanistic Focus', 'Improved Reincarnation', 'Ancestral Healing', 'Totemic Focus', 'Healing Focus', 'Totemic Mastery', 'Healing Grace', 'Focused Mind'],
 }
@@ -1059,8 +1064,7 @@ const MAGE_STAT_EXTRACTORS = [
 ]
 
 const MAGE_SKIPPED = [
-  [['Ignite', 'Combustion', "Winter's Chill"], 'Per-spell and school-scoped: Ignite is a burn left by Fire crits, Combustion a cooldown, and Winter\'s Chill a stacking debuff Frost spells keep up (the Buffs tab carries the debuff itself). Each needs a timeline or a per-spell field TalentModifiers does not have.'],
-  [['Presence of Mind'], 'A one-charge cooldown: one instant cast. It is worth one cast sooner per cooldown, not an uptime, and is not priced yet; Arcane Power and Icy Veins, the timed ones, are.'],
+  [['Ignite', "Winter's Chill"], 'Per-spell and school-scoped: Ignite is a burn left by Fire crits, and Winter\'s Chill a stacking debuff Frost spells keep up (the Buffs tab carries the debuff itself). Each needs a timeline or a per-spell field TalentModifiers does not have.'],
   [['Empowered Fireball', 'Empowered Frostbolt'], 'Raise one spell\'s coefficient; the generic cast profile has no per-spell coefficient to raise.'],
   [['Arcane Subtlety', 'Arcane Focus', 'Elemental Precision'], "Hit and resistance scoped to schools: Arcane Focus is Arcane hit, Elemental Precision Fire and Frost hit (and cheaper Fire and Frost spells), Arcane Subtlety lowers the target's resistances. The spell hit field is character-wide, so an Arcane Mage would collect Elemental Precision's hit, and target resistances are not modelled. Upstream does not write them in talents.go."],
   [['Critical Mass', 'Pyromaniac', 'Fire Power', 'Piercing Ice', 'Arctic Winds'], "Fire and Frost crit and damage. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write these in talents.go, which is all this ingest reads, and school-scoped crit has no field. Arctic Winds also lowers the chance to be hit."],
@@ -1072,7 +1076,13 @@ const MAGE_SKIPPED = [
 
 const MAGE_NOT_READ = {
   ability: [],
-  cooldown: [{ talent: 'Arcane Power', spec: 'Arcane' }, { talent: 'Icy Veins', spec: 'Frost' }],
+  cooldown: [
+    { talent: 'Arcane Power', spec: 'Arcane' },
+    { talent: 'Icy Veins', spec: 'Frost' },
+    // One-charge cooldowns, priced as one better cast per use (2026-12-12).
+    { talent: 'Combustion', spec: 'Fire', note: 'A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: Fireballs with rising crit chance until three crits, counted exactly.' },
+    { talent: 'Presence of Mind', spec: 'Arcane', note: 'A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one cast made instant, which frees its cast time less a global.' },
+  ],
   buff: [],
   utility: ['Arcane Concentration', 'Master of Elements', 'Frost Channeling', 'Improved Arcane Missiles', 'Magic Attunement', 'Improved Counterspell', 'Slow', 'Impact', 'Flame Throwing', 'Improved Fire Blast', 'Burning Soul', 'Molten Shields', 'Blazing Speed', 'Frostbite', 'Improved Frost Nova', 'Permafrost', 'Improved Blizzard', 'Arctic Reach', 'Shatter', 'Cold Snap', 'Ice Floes'],
 }
@@ -1147,7 +1157,7 @@ const PRIEST_STAT_EXTRACTORS = [
 
 const PRIEST_SKIPPED = [
   [['Shadow Weaving', 'Misery'], 'Target debuffs applied by casting. The Buffs tab carries both, Shadow Weaving at a full stack, and the estimate reads them from there rather than from the talent.'],
-  [['Inner Focus', 'Power Infusion'], 'Timed cooldowns, which a closed-form model has no timeline to place.'],
+  [['Power Infusion'], 'A timed cooldown, not priced yet: the class cooldowns priced at duration over cooldown (`classCooldowns.ts`) do not include it.'],
   [['Improved Renew', 'Empowered Healing'], 'Per-spell coefficients; the healer path models one generic cast.'],
   [['Improved Power Word: Shield', 'Focused Power', 'Divine Fury', 'Searing Light', 'Surge of Light', 'Improved Shadow Word: Pain', 'Improved Mind Blast', 'Shadow Power', 'Reflective Shield', 'Wand Specialization', 'Holy Nova', 'Lightwell'], "Change particular spells (Power Word: Shield, Smite and Mind Blast's hit, Smite, Holy Fire and the big heals' cast time, a free instant Smite after a crit, Shadow Word: Pain's duration, Mind Blast's cooldown and crit, wands) or teach Holy Nova or Lightwell. TalentModifiers has no per-spell field for them, so none applies, even to Shadow Word: Pain and Mind Blast, which the Shadow estimate casts."],
   [['Holy Specialization', 'Shadow Focus', 'Darkness', 'Shadowform'], "Scoped to a school: Holy crit, Shadow hit, Shadow damage. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write these in talents.go, which is all this ingest reads, and school-scoped hit and crit have no field. Shadowform also cuts physical damage taken."],
@@ -1159,6 +1169,8 @@ const PRIEST_SKIPPED = [
 
 const PRIEST_NOT_READ = {
   ability: [{ talent: 'Mind Flay', spec: 'Shadow' }, { talent: 'Vampiric Touch', spec: 'Shadow' }, { talent: 'Circle of Healing', spec: 'Holy' }],
+  // A one-charge cooldown, priced as one better cast per use in `classCooldowns.ts` (2026-12-12).
+  cooldown: [{ talent: 'Inner Focus', spec: 'Shadow', note: 'A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Mind Blast with 25% more crit chance.' }],
   buff: [{ talent: 'Divine Spirit', buff: 'prayer-of-spirit' }],
   utility: ['Focused Mind', 'Unbreakable Will', 'Silent Resolve', 'Martyrdom', 'Absolution', 'Improved Mana Burn', 'Healing Focus', 'Inspiration', 'Holy Reach', 'Improved Healing', 'Healing Prayers', 'Spirit Tap', 'Blackout', 'Shadow Affinity', 'Improved Psychic Scream', 'Improved Fade', 'Shadow Reach', 'Silence', 'Vampiric Embrace', 'Improved Vampiric Embrace'],
 }
@@ -1261,7 +1273,6 @@ const WARLOCK_SKIPPED = [
   [['Soul Leech', 'Nightfall'], 'Proc-driven, needing a timeline.'],
   [['Improved Corruption', 'Empowered Corruption', 'Improved Curse of Agony', 'Contagion', 'Soul Siphon', 'Bane', 'Improved Immolate', 'Shadow and Flame', 'Improved Searing Pain', 'Shadowburn', 'Conflagrate', 'Shadowfury'], "Change particular spells (Corruption's cast time and coefficient, Curse of Agony and Corruption damage, Drain Life, Shadow Bolt's and Immolate's cast time, Immolate's opening hit, Shadow Bolt's and Incinerate's coefficient, Searing Pain) or teach Shadowburn, Conflagrate or Shadowfury. TalentModifiers has no per-spell field for them, so none applies, even to the Corruption, Curse of Agony, Shadow Bolt, Incinerate and Immolate the estimates cast."],
   [['Suppression', 'Shadow Mastery', 'Devastation'], "Affliction hit, Shadow damage and Destruction crit. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write Shadow Mastery in talents.go, which is all this ingest reads, and hit and crit scoped to a tree have no field."],
-  [['Amplify Curse'], 'An activated cooldown for the next curse. Uptime needs a usage policy this model has none of.'],
   [['Improved Imp', 'Improved Sayaad', 'Improved Firebolt', 'Improved Lash of Pain', 'Demonic Knowledge'], "Strengthen demons other than the Felguard, the only demon modelled, or grant spell power from the active demon's Stamina and Intellect, which nothing here tracks. Improved Imp also raises Blood Pact, which the Buffs tab carries at its untalented value."],
   [['Demonic Aegis', 'Master Conjuror'], 'A stronger Fel Armor, and stronger Firestone and Spellstone, none of which is modelled.'],
   [['Malediction'], 'Raises Curse of the Elements to 13%, and the Buffs tab carries the untalented 10%.'],
@@ -1270,6 +1281,8 @@ const WARLOCK_SKIPPED = [
 
 const WARLOCK_NOT_READ = {
   ability: [{ talent: 'Siphon Life', spec: 'Affliction' }, { talent: 'Unstable Affliction', spec: 'Affliction' }, { talent: 'Summon Felguard', spec: 'Demonology' }],
+  // A one-charge cooldown, priced as one better cast per use in `classCooldowns.ts` (2026-12-12).
+  cooldown: [{ talent: 'Amplify Curse', spec: 'Affliction', note: 'A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Curse of Agony at half again its damage.' }],
   buff: [],
   utility: ['Improved Life Tap', 'Dark Pact', 'Cataclysm', 'Improved Curse of Weakness', 'Improved Drain Soul', 'Fel Concentration', 'Grim Reach', 'Shadow Embrace', 'Curse of Exhaustion', 'Improved Howl of Terror', 'Improved Healthstone', 'Improved Health Funnel', 'Improved Voidwalker', 'Fel Domination', 'Master Summoner', 'Improved Subjugate Demon', 'Mana Feed', 'Aftermath', 'Intensity', 'Destructive Reach', 'Pyroclasm'],
 }
