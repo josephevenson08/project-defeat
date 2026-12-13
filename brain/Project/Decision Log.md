@@ -46,6 +46,10 @@ The tank metric was `avoidance*2 + armor*1.5 + stamina*0.1`, where all three wei
 
 Trinkets are not stat sticks — a flat-stats model priced that entire item class at nearly zero. Procs and on-use effects contribute at `duration / cooldown`, ingested from wowsims rather than authored. Where the value is not a stat bonus at all — a damage proc, a heal, a buff on the healing target rather than the wearer — the entry records why it is unmodelled instead of approximating it into a stat. Procs with no internal cooldown use a procs-per-minute rate, which is what recovered the ones that would otherwise have been dropped.
 
+## Cooldowns are a steady state, priced two ways
+
+There is no fight clock, so a cooldown is averaged or left out, and leaving it out understates by all of it. **Timed** cooldowns (Arcane Power, Death Wish, Rapid Fire and the rest) are worth their effect for duration ÷ cooldown, the rule on-use trinkets use (the owner's call, 2026-11-02). **One-charge** cooldowns (Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind, Inner Focus, Amplify Curse) empower one cast, so each is priced as what it adds to that cast once per cycle, the cycle starting where wowsims starts it: at the press, or when the charge is spent (2026-12-12). Combustion's window is worked out exactly from its stacking crit, not simulated. Both understate a cooldown pressed at the pull of a short fight. Cold Blood and Shadowstep wait for the owner: the rogue estimate casts none of the finishers Cold Blood is spent on, and either puts Assassination or Subtlety above its reference.
+
 ## Inferred data is uniformly plausible, which is why it has to be replaced rather than audited
 
 The original catalogue was written by inferring what an item *should* look like for its role. Six sourcing batches audited 48 entries against real tooltips and **every single one was wrong** — stats invented, sockets fabricated in both directions, item level flat across a whole slot. When the whole catalogue was finally checked against an ingest, **87 of 98 overlapping entries disagreed** and all 119 verifiable conflicts resolved **curated 0, ingested 119**.
@@ -58,7 +62,7 @@ It has happened three times: 33 sourced raid buffs reaching no number because no
 
 ## Coverage is not completeness, and the refusal count goes next to it
 
-Talents reach 27 of 27 specs *and* 101 talent groups are refused by name, each with a reason. Quoting only the first figure would be true and misleading. Every ingest in this repo reports what it skipped, and the surfaces that quote a coverage number quote the refusal beside it — computed from the data, because the version of this note that wrote the number down was stale within a day of the ingest changing.
+Talents reach 27 of 27 specs *and* 99 talent groups are refused by name, each with a reason. Quoting only the first figure would be true and misleading. Every ingest in this repo reports what it skipped, and the surfaces that quote a coverage number quote the refusal beside it — computed from the data, because the version of this note that wrote the number down was stale within a day of the ingest changing.
 
 ## Verify before correcting, even when the data looks obviously wrong
 

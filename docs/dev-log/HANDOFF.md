@@ -27,6 +27,15 @@ Nothing moves until the first two are answered; the daily run adds questions but
 | 1, 2, 14, 17 | One phase or a switcher; which phase is "current"; Phase 3 and 4 rankings together or apart; what happens to the old attunement chains. | Scope. These set how much data Track B has to carry. |
 | 23 | A target date, or a smaller first release (Zul'Aman plus badge gear, say). | With Sunwell dated, a smaller first release may be the realistic shape. |
 
+**Apart from the plan, one simulator call:** price Cold Blood and Shadowstep, the two one-charge cooldowns left (see below)? Each puts a rogue spec above its 95th-percentile reference (Assassination reads 1,423 against 1,434, Subtlety 1,388 against 1,391), so it means arguing a second `thin` reference, modelling the finishers Cold Blood is spent on first, or leaving them refused.
+
+### Done on 2026-12-12: the one-charge cooldowns priced (simulator work that needs no go)
+
+- **Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind, Inner Focus and Amplify Curse are priced as one better cast per use** (`src/domain/simulation/classCooldowns.ts`, `oneChargeCooldowns`), the rule the handoff set for batch 2. Each lands on the spell wowsims spends it on: the spec's own cast for the first four, Mind Blast for Inner Focus, Curse of Agony for Amplify Curse. Every mechanic was read at the pinned wowsims commit (3301fca, the talent ingest's cache plus `curses.go`, `rotations.go` and `shadow/rotation.go` fetched for it) and the tooltips by the tbc-researcher.
+- **What wowsims settled:** Combustion stacks on every landed Fire hit, crit or not, from zero, and ends on the third crit; its window is worked out exactly (`stackingCritWindow`), not simulated. Combustion, Elemental Mastery, Nature's Swiftness and Inner Focus start their cooldown when the charge is spent, so a cycle is the cooldown plus that wait. A miss spends Elemental Mastery, Inner Focus and Amplify Curse (no `Landed()` check, where Combustion's has one). Amplify Curse multiplies Curse of Agony's whole damage, spell power included. None triggers the global; the instant cast Presence of Mind and Nature's Swiftness make still takes one, hasted and floored at 1 second.
+- **Best cases:** Affliction 1,254.1 → 1,264.2, Fire 1,103.8 → 1,111.8, Arcane 1,147.4 → 1,153.1, Elemental 854.1 → 856.7, Shadow 857.5 → 858.5; nothing else moves (the Elemental preset takes no Nature's Swiftness). The range is **1.00× to 1.81×** (Arcane was 1.82×).
+- **The talent ingest** lists the six as `cooldown` with their own notes, so the caveat stops naming them; 99 refused groups (was 101), effects unchanged. Cold Blood's refusal now says why it waits.
+
 ### What changed since this file was last current (2026-11-19)
 
 - **Sunwell has a date: 2027-01-14** (Day 34). Until then every daily run had reported "no Blizzard date"; the estimates in the earlier log entries are superseded.

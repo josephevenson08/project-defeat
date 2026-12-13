@@ -82,9 +82,12 @@
   Blade Flurry are each worth their effect for duration ÷ cooldown of the fight, the rule on-use
   trinkets use. That is a steady state: a real fight presses each at the pull, so long cooldowns
   (Recklessness's 30 minutes most) are worth a little more than this gives them. The one-charge
-  cooldowns (Combustion, Cold Blood, Elemental Mastery, Presence of Mind, Inner Focus, Amplify Curse,
-  Shadowstep) are still refused, and pets whose damage is unread (Water Elemental, Fire Elemental
-  Totem, Force of Nature, Shadowfiend) are out.
+  cooldowns (since 2026-12-12: Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind,
+  Inner Focus, Amplify Curse) are each priced as what they add to one cast, once per cooldown, on the
+  spell they are spent on. Cold Blood and Shadowstep are still refused: the rogue estimate casts none
+  of the finishers Cold Blood is spent on, and either would put Assassination (1,423 against 1,434) or
+  Subtlety (1,388 against 1,391) above its reference, which is the owner's call. Pets whose damage is
+  unread (Water Elemental, Fire Elemental Totem, Force of Nature, Shadowfiend) are out.
 - **The DPS references are each spec's 95th percentile** (Warcraft Logs, Phase 2, read 2026-11-02),
   not an average. archon.gg's figures used until then were the same measure, labelled "average"
   here by mistake; a best case is therefore compared with what the top 5% of a spec's parses reach.

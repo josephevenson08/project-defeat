@@ -30,7 +30,7 @@ Real TBC attack-table and spell-table mechanics, plus per-spec signature abiliti
 
 - Talent scaling — the real blocker on rage income, since Flurry's 30% attack speed after a crit is where a Fury warrior's swing rate actually comes from
 - Rage income beyond auto attacks: Bloodrage, Unbridled Wrath and damage taken are all unmodelled, so no rage dump can be afforded
-- Multi-ability rotation priority and cooldown usage
+- Multi-ability rotation priority, and cooldowns on a fight clock (they are averaged today, `classCooldowns.ts`)
 - Effects StatBlock cannot express: damage procs, mana returns and health-only buffs are skipped rather than approximated (48 of them)
 - Time to out of mana — needs a mana pool, and class base mana is not in the pinned wowsims source
 - Multi-iteration variance

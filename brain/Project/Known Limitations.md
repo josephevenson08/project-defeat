@@ -15,13 +15,13 @@ Kept deliberately blunt. A planner that overstates its accuracy is worse than on
 - **Retribution's seals and judgement are modelled, and are faction-split** — Seal of Blood is Horde-only in Phase 2, and its judgement deals 295-325 against Judgement of Command's 68-73. Their Holy damage is **not** reduced by armor, which makes it the only unmitigated damage on the physical path. Seal of the Martyr, the Alliance equivalent added in 2.4, is out of scope with the rest of that patch.
 - **Windfury Weapon is modelled for Enhancement as a proc, not an ability** — 20% per landed main-hand swing, capped by a 3s internal cooldown. The main hand is *assumed* to carry the imbue, because there is no weapon-imbue slot to read, and Elemental Weapons is not applied since it has no ingested talent effect. Flametongue on the off-hand is not modelled either.
 - **No mana-costed ability is capped by mana.** `StatBlock` has no mana field, so the estimate reports the mana per second the modelled rate spends rather than enforcing a pool it would have to invent. It reaches every mana-costed physical ability — the hunter shot that prompted it, and an Enhancement shaman's Stormstrike.
-- The caster and healer paths model one real ability per spec ([[Signature Abilities]]) — no cooldowns, procs, downranking, or multi-spell priority.
+- The caster and healer paths model one real ability per spec ([[Signature Abilities]]) — cooldowns priced (timed ones averaged, one-charge ones as one better cast per use), but no procs, downranking, or multi-spell priority beyond the five rotation specs.
 - No multi-iteration variance and no result charts, so every number is a point estimate with no error bar.
 - Spell school is not recorded anywhere, which is why school-scoped debuffs and per-spell caster talents cannot be applied.
 
 ## Talents
 
-- Talents reach all 27 specs, but **coverage is not completeness**: 101 talent groups are refused by name, each with a reason. A talented estimate reads low, especially for casters.
+- Talents reach all 27 specs, but **coverage is not completeness**: 99 talent groups are refused by name, each with a reason. A talented estimate reads low, especially for casters.
 - Every refusal carries its own reason (per-spell effects, procs, cooldowns, utility). Stat-pipeline talents such as Toughness and Vitality are modelled: talents reach `calculateStats`, and the tank note names what Effective Health reads.
 - **Two talents that raise healing are modelled for their damage half only.** Spiritual Guidance and Lunar Guidance raise spell damage *and* healing in game, but wowsims implements no healer for either class at the pinned commit, so only the sourced half is ingested. A healer estimate reads low by it.
 

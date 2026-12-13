@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/simulation/classCooldowns.ts
-lines: 222
+lines: 447
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.simulation.classCooldowns
 
-`src/domain/simulation/classCooldowns.ts` · **domain** layer · 222 lines
+`src/domain/simulation/classCooldowns.ts` · **domain** layer · 447 lines
 
 From the top of the file:
 
@@ -26,22 +26,25 @@ From the top of the file:
 > Each figure is the tooltip's (nether.wowhead.com, the host the talent ingest reads), cross-checked
 > against wowsims/tbc @3301fca, sourced by the tbc-researcher on 2026-11-02. They agree on every value.
 > 
-> **Timed buffs only.** The one-charge cooldowns (Combustion, Cold Blood, Elemental Mastery, Presence of
-> Mind, Inner Focus, Amplify Curse, Shadowstep) are worth one better cast per use, not an uptime, and
-> stay refused until they are priced that way. Pets whose damage is unread (Water Elemental, Fire
+> **Timed buffs here; one-charge cooldowns below.** Combustion, Elemental Mastery, Nature's Swiftness,
+> Presence of Mind, Inner Focus and Amplify Curse are worth one better cast per use, not an uptime, and are priced that way in
+> `oneChargeCooldowns` (2026-12-12). Cold Blood and Shadowstep stay refused: the rogue estimate casts
+> none of the finishers Cold Blood is spent on, and pricing either puts Assassination or Subtlety above
+> its reference, a call for the owner. Pets whose damage is unread (Water Elemental, Fire
 > Elemental Totem, Force of Nature, Shadowfiend), Tiger's Fury (bound by energy, not its 1-second
 > cooldown) and Shamanistic Rage (no damage) are out.
 
 ## Exports
 
-**function** — `averagedCooldownEffect`, `cooldownsFor`, `cooldownUptime`
+**function** — `averagedCooldownEffect`, `cooldownsFor`, `cooldownUptime`, `oneChargeCooldownsFor`, `oneChargeGain`, `stackingCritWindow`
 
-**const** — `classCooldowns`
+**const** — `classCooldowns`, `oneChargeCooldowns`
 
-**type** — `ClassCooldown`, `CooldownEffect`
+**type** — `ChargedCast`, `ClassCooldown`, `CooldownEffect`, `OneChargeCooldown`, `OneChargeEffect`
 
 ## Imports
 
+- [[domain.abilities.abilityTypes]] — `src/domain/abilities/abilityTypes.ts`
 - [[domain.character.characterTypes]] — `src/domain/character/characterTypes.ts`
 - [[domain.simulation.combatConstants]] — `src/domain/simulation/combatConstants.ts`
 

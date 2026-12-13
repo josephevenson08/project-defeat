@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/simulator/calculateSimulation.ts
-lines: 2307
+lines: 2391
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.simulator.calculateSimulation
 
-`src/features/simulator/calculateSimulation.ts` · **features** layer · 2307 lines
+`src/features/simulator/calculateSimulation.ts` · **features** layer · 2391 lines
 
 _No doc comment at the top of this file._
 

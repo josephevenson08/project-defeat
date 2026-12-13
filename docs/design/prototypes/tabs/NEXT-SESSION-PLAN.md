@@ -1,6 +1,10 @@
 # Next session plan: owner feedback on the tab prototypes
 
-## ▶ Where we left off (2026-11-19): housekeeping done; start here
+## ▶ Where we left off (2026-12-12): the one-charge cooldowns priced; start here
+
+Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind, Inner Focus and Amplify Curse are priced as one better cast per use (`classCooldowns.ts`, `oneChargeCooldowns`), each on the spell wowsims spends it on, with the cycle starting where wowsims starts it. Affliction +0.8%, Fire +0.7%, Arcane +0.5%, Elemental +0.3%, Shadow +0.1%; the range is 1.00× to 1.81×. **Next:** the owner's call on Cold Blood and Shadowstep (each crosses a rogue reference), and the owner's answers on `PLAN_FOR_CURRENT_ITERATION.md`. The full brief is at the top of [`docs/dev-log/HANDOFF.md`](../../../dev-log/HANDOFF.md).
+
+## Where we left off (2026-11-19): housekeeping done
 
 The README is rewritten to where the project is (`43c1a1f`, pushed). Every DPS spec has a talent preset now: wowsims' UI files gave Marksmanship, Affliction and Demonology theirs (`8346fa4`, committed, not pushed). The owner kept no Run button and the missing-weapon note first. **Next:** the owner's answer on the big fork (move to the current game content, `PLAN_FOR_CURRENT_ITERATION.md`, or keep improving Phase 2 first); the simulator's gaps either way (one-charge cooldowns, caster mana). The full brief is at the top of [`docs/dev-log/HANDOFF.md`](../../../dev-log/HANDOFF.md).
 
