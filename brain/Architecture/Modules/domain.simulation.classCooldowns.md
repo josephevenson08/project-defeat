@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/simulation/classCooldowns.ts
-lines: 447
+lines: 512
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.simulation.classCooldowns
 
-`src/domain/simulation/classCooldowns.ts` · **domain** layer · 447 lines
+`src/domain/simulation/classCooldowns.ts` · **domain** layer · 512 lines
 
 From the top of the file:
 
@@ -36,11 +36,11 @@ From the top of the file:
 
 ## Exports
 
-**function** — `averagedCooldownEffect`, `cooldownsFor`, `cooldownUptime`, `oneChargeCooldownsFor`, `oneChargeGain`, `stackingCritWindow`
+**function** — `averagedCooldownEffect`, `cooldownsFor`, `cooldownUptime`, `oneChargeCooldownsFor`, `oneChargeGain`, `racialCooldownsFor`, `stackingCritWindow`
 
-**const** — `classCooldowns`, `oneChargeCooldowns`
+**const** — `classCooldowns`, `oneChargeCooldowns`, `racialCooldowns`
 
-**type** — `ChargedCast`, `ClassCooldown`, `CooldownEffect`, `OneChargeCooldown`, `OneChargeEffect`
+**type** — `ChargedCast`, `ClassCooldown`, `CooldownEffect`, `OneChargeCooldown`, `OneChargeEffect`, `RacialCooldown`
 
 ## Imports
 

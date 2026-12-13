@@ -186,7 +186,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.builds.buildSerialization]] · 5 importers
 - [[domain.builds.buildTypes]] · 8 importers
 - [[domain.builds.shareLink]] · 3 importers
-- [[domain.character.applyRacialTraits]] · 2 importers
+- [[domain.character.applyRacialTraits]] · 3 importers
 - [[domain.character.attributeConversions]] · 1 importers
 - [[domain.character.baseStats]] · 1 importers
 - [[domain.character.characterTypes]] · 59 importers
@@ -266,7 +266,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.raids.tempestKeepBosses]] · 1 importers
 - [[domain.simulation.attackTable]] · 2 importers
 - [[domain.simulation.classCooldowns]] · 1 importers
-- [[domain.simulation.combatConstants]] · 11 importers
+- [[domain.simulation.combatConstants]] · 12 importers
 - [[domain.simulation.damageFormulas]] · 1 importers
 - [[domain.simulation.dpsReference]] · 7 importers
 - [[domain.simulation.encounterTypes]] · 9 importers

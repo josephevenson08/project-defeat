@@ -2,7 +2,7 @@
 
 ## ▶ Where we left off (2026-12-12): the one-charge cooldowns priced; start here
 
-Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind, Inner Focus and Amplify Curse are priced as one better cast per use (`classCooldowns.ts`, `oneChargeCooldowns`), each on the spell wowsims spends it on, with the cycle starting where wowsims starts it. Affliction +0.8%, Fire +0.7%, Arcane +0.5%, Elemental +0.3%, Shadow +0.1%; the range is 1.00× to 1.81×. **Next:** the owner's call on Cold Blood and Shadowstep (each crosses a rogue reference), and the owner's answers on `PLAN_FOR_CURRENT_ITERATION.md`. The full brief is at the top of [`docs/dev-log/HANDOFF.md`](../../../dev-log/HANDOFF.md).
+Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind, Inner Focus and Amplify Curse are priced as one better cast per use (`classCooldowns.ts`, `oneChargeCooldowns`), each on the spell wowsims spends it on, with the cycle starting where wowsims starts it. Affliction +0.8%, Fire +0.7%, Arcane +0.5%, Elemental +0.3%, Shadow +0.1%; the range is 1.00× to 1.81×. Then the racials by the same rules: Blood Fury, Berserking and Orc Command. **Next:** the owner's call on Cold Blood and Shadowstep (each crosses a rogue reference), and the owner's answers on `PLAN_FOR_CURRENT_ITERATION.md`. The full brief is at the top of [`docs/dev-log/HANDOFF.md`](../../../dev-log/HANDOFF.md).
 
 ## Where we left off (2026-11-19): housekeeping done
 

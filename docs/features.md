@@ -20,7 +20,7 @@ behind every claim of its that quotes a number.
 
 - TBC class/spec selection for all nine TBC classes
 - Faction-aware race selection with real TBC race/class legality (e.g. Human can't be a Shaman, Blood Elf can't be a Warrior), every row checked against sources and pinned in a test. That check found the app refusing **Draenei Mage**, which TBC allowed from launch
-- 28 racial traits applied to your stats, including the weapon-conditional ones and the Draenei hit aura, which is melee hit for Warriors, Paladins and Hunters and spell hit for Mages, Priests and Shamans
+- 28 racial traits applied to your stats, including the weapon-conditional ones and the Draenei hit aura, which is melee hit for Warriors, Paladins and Hunters and spell hit for Mages, Priests and Shamans. Blood Fury and Berserking count at their average over the cooldown, like the class cooldowns, and Orc Command adds 5% to a Hunter's pet and a Felguard
 - Full TBC-style gear slot model
 - **The look is the Step 2 prototypes'** (brought in from 2026-10-12, `docs/design/PORT-PLAN.md`):
   dark glass panels over a still backdrop, Marcellus headings and Figtree text, and a colour per

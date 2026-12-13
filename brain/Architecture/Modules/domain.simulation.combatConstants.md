@@ -32,6 +32,7 @@ _None._
 ## Imported by
 
 - [[domain.buffs.sampleBuffs]] — `src/domain/buffs/sampleBuffs.ts`
+- [[domain.character.applyRacialTraits]] — `src/domain/character/applyRacialTraits.ts`
 - [[domain.character.sampleRacialTraits]] — `src/domain/character/sampleRacialTraits.ts`
 - [[domain.gear.gearStats]] — `src/domain/gear/gearStats.ts`
 - [[domain.simulation.attackTable]] — `src/domain/simulation/attackTable.ts`

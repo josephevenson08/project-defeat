@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/character/applyRacialTraits.ts
-lines: 57
+lines: 69
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.character.applyRacialTraits
 
-`src/domain/character/applyRacialTraits.ts` · **domain** layer · 57 lines
+`src/domain/character/applyRacialTraits.ts` · **domain** layer · 69 lines
 
 From the top of the file:
 
@@ -19,7 +19,7 @@ From the top of the file:
 
 ## Exports
 
-**function** — `applyRacialTraits`, `getActiveRacialTraits`, `isRacialTraitActive`
+**function** — `applyRacialTraits`, `getActiveRacialTraits`, `isRacialTraitActive`, `racialPetDamageMultiplier`
 
 ## Imports
 
@@ -27,12 +27,14 @@ From the top of the file:
 - [[domain.character.racialTypes]] — `src/domain/character/racialTypes.ts`
 - [[domain.character.sampleRacialTraits]] — `src/domain/character/sampleRacialTraits.ts`
 - [[domain.gear.itemTypes]] — `src/domain/gear/itemTypes.ts`
+- [[domain.simulation.combatConstants]] — `src/domain/simulation/combatConstants.ts`
 - [[domain.stats.statTypes]] — `src/domain/stats/statTypes.ts`
 - [[domain.stats.statUtils]] — `src/domain/stats/statUtils.ts`
 
 ## Imported by
 
 - [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`
+- [[features.simulator.calculateSimulation]] — `src/features/simulator/calculateSimulation.ts`
 - [[features.stats.calculateStats]] — `src/features/stats/calculateStats.ts`
 
 ## Concepts & phases

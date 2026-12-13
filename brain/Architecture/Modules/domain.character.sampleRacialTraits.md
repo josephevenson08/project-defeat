@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/character/sampleRacialTraits.ts
-lines: 296
+lines: 309
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.character.sampleRacialTraits
 
-`src/domain/character/sampleRacialTraits.ts` · **domain** layer · 296 lines
+`src/domain/character/sampleRacialTraits.ts` · **domain** layer · 309 lines
 
 From the top of the file:
 
