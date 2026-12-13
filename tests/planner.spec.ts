@@ -511,10 +511,14 @@ import {
   unmodelledTalents,
   unmodelledTalentsInBuild,
 } from '../src/domain/talents/talentModifiers'
+import { applyRacialTraits, racialPetDamageMultiplier } from '../src/domain/character/applyRacialTraits'
+import { createEmptyStats } from '../src/domain/stats/statUtils'
 import {
+  averagedCooldownEffect,
   classCooldowns,
   cooldownUptime,
   cooldownsFor,
+  racialCooldownsFor,
   oneChargeCooldowns,
   oneChargeCooldownsFor,
   oneChargeGain,
@@ -2785,6 +2789,59 @@ test('one-charge cooldowns are priced as one better cast per use, on the spell e
   // The rogue's two stay refused, so the caveat still names Cold Blood for an Assassination build.
   expect(oneChargeCooldownsFor('Rogue', presetPoints('Assassination'))).toEqual([])
   expect(unmodelledTalentsInBuild('Rogue', presetPoints('Assassination'))).toContain('Cold Blood')
+})
+
+test('the racial cooldowns are priced like the class ones, and Command reaches both simulated pets', () => {
+  // Blood Fury is three spells in TBC, one per class group; 15 s of every 120 is an eighth of each figure.
+  const bloodFury = (className: TbcClass) => applyRacialTraits(createEmptyStats(), 'Orc', className, undefined)
+  expect(bloodFury('Warrior')).toMatchObject({ attackPower: 282 / 8, rangedAttackPower: 282 / 8, spellPower: 0 })
+  expect(bloodFury('Hunter')).toMatchObject({ attackPower: 282 / 8, rangedAttackPower: 282 / 8, spellPower: 0 })
+  expect(bloodFury('Warlock'), "the Warlock's is spell damage only").toMatchObject({ attackPower: 0, spellPower: 143 / 8 })
+  expect(bloodFury('Shaman'), "the Shaman's is melee attack power and spell damage").toMatchObject({
+    attackPower: 282 / 8,
+    rangedAttackPower: 0,
+    spellPower: 143 / 8,
+  })
+  expect(applyRacialTraits(createEmptyStats(), 'Tauren', 'Warrior', undefined).attackPower, 'no other race has it').toBe(0)
+
+  // Berserking: 10% for 10 s of every 180, attack speed for a Rogue or Warrior, casting speed too for the rest.
+  expect(racialCooldownsFor('Troll', 'Warrior').map((cooldown) => cooldown.spellId)).toEqual([26297])
+  expect(racialCooldownsFor('Troll', 'Priest').map((cooldown) => cooldown.spellId)).toEqual([20554])
+  expect(racialCooldownsFor('Orc', 'Warrior')).toEqual([])
+  const rogue = averagedCooldownEffect('Rogue', 'Combat', {}, 'Troll')
+  expect(rogue.meleeAttackSpeed).toBeCloseTo(0.1 * (10 / 180), 12)
+  expect(rogue.castSpeed).toBe(0)
+  expect(averagedCooldownEffect('Mage', 'Frost', {}, 'Troll').castSpeed).toBeCloseTo(0.1 * (10 / 180), 12)
+  expect(averagedCooldownEffect('Rogue', 'Combat', {}).meleeAttackSpeed, 'no race, no racial').toBe(0)
+
+  /*
+   * On the estimate, with the stats held fixed so only the race differs: Command multiplies the pet's
+   * sources by exactly 1.05 and touches nothing the player deals, for a Hunter and for a Felguard.
+   */
+  expect(racialPetDamageMultiplier('Orc')).toBe(1.05)
+  expect(racialPetDamageMultiplier('Troll')).toBe(1)
+  const sourcesFor = (race: TbcRace, other: TbcRace, className: TbcClass, spec: TbcSpec) => {
+    const gear = normalizeGearForCharacter(defaultGear, className, spec)
+    const stats = calculateStats({ faction: 'Horde', race: other, className, spec }, gear)
+    const run = (each: TbcRace) =>
+      calculateSimulation({ faction: 'Horde', race: each, className, spec }, gear, stats, getRoleForSpec(className, spec)).damageSources
+    const mine = run(race)
+    return run(other).map((source) => ({ name: source.name, ratio: mine.find((each) => each.name === source.name)!.dps / source.dps }))
+  }
+  for (const [className, spec, other] of [['Hunter', 'Beast Mastery', 'Tauren'], ['Warlock', 'Demonology', 'Undead']] as const) {
+    const ratios = sourcesFor('Orc', other, className, spec)
+    expect(ratios.some((source) => Math.abs(source.ratio - 1.05) < 1e-9), `an Orc ${spec} pet deals 5% more`).toBe(true)
+    for (const source of ratios) {
+      expect([1, 1.05].some((factor) => Math.abs(source.ratio - factor) < 1e-9), `${source.name} moves by Command or not at all`).toBe(true)
+    }
+  }
+
+  // And Berserking reaches a Troll Rogue's swings, where an Orc Rogue with the same stats has nothing like it.
+  const combatGear = normalizeGearForCharacter(defaultGear, 'Rogue', 'Combat')
+  const combatStats = calculateStats({ faction: 'Horde', race: 'Orc', className: 'Rogue', spec: 'Combat' }, combatGear)
+  const combatScore = (race: TbcRace) =>
+    calculateSimulation({ faction: 'Horde', race, className: 'Rogue', spec: 'Combat' }, combatGear, combatStats, 'Physical DPS').scoreExact
+  expect(combatScore('Troll')).toBeGreaterThan(combatScore('Orc'))
 })
 
 test('the armor debuffs subtract flat armor and stack with each other', async () => {

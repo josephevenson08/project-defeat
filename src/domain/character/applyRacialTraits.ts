@@ -1,5 +1,6 @@
 import type { EquippedGear, WeaponType } from '../gear/itemTypes'
-import { addStats, applyStatMultipliers } from '../stats/statUtils'
+import { effectUptime } from '../simulation/combatConstants'
+import { addStats, applyStatMultipliers, scaleStats } from '../stats/statUtils'
 import type { StatBlock } from '../stats/statTypes'
 import type { TbcClass, TbcRace } from './characterTypes'
 import type { RacialTrait } from './racialTypes'
@@ -47,10 +48,21 @@ export function applyRacialTraits(total: StatBlock, race: TbcRace, className: Tb
   let next = total
 
   for (const trait of getRacialTraitsForRace(race)) {
+    // An on-use stat racial (Blood Fury), averaged over its cooldown like an on-use trinket.
+    if (trait.kind === 'on-use' && trait.onUse) {
+      const bonus = trait.onUse.statBonusByClass[className]
+      if (bonus) next = addStats(next, scaleStats(bonus, effectUptime(trait.onUse.durationSeconds, trait.onUse.cooldownSeconds)))
+      continue
+    }
     if (!isRacialTraitActive(trait, className, gear)) continue
     next = addStats(next, trait.stats)
     next = applyStatMultipliers(next, trait.statMultipliers)
   }
 
   return next
+}
+
+/** What a race's passives do to a pet's damage, as a factor: Orc Command's 1.05, 1 for every other race. */
+export function racialPetDamageMultiplier(race: TbcRace): number {
+  return getRacialTraitsForRace(race).reduce((factor, trait) => factor * (1 + (trait.petDamageMultiplier ?? 0)), 1)
 }

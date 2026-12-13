@@ -1,5 +1,5 @@
 import type { SpellSchool } from '../abilities/abilityTypes'
-import type { TbcClass, TbcSpec } from '../character/characterTypes'
+import type { TbcClass, TbcRace, TbcSpec } from '../character/characterTypes'
 import { effectUptime } from './combatConstants'
 
 /**
@@ -203,8 +203,69 @@ export function cooldownsFor(className: TbcClass, spec: TbcSpec, points: Readonl
   )
 }
 
+/**
+ * **Racial cooldowns, by the same rule** (2026-12-12). Berserking is the one with a speed effect; Blood
+ * Fury grants stats, so it is averaged where stats are (`onUse` in `sampleRacialTraits.ts`).
+ *
+ * Wowhead's TBC tooltips: 26297 (Rogue) and 26296 (Warrior) raise attack speed, 20554 (every other
+ * class) casting and attack speed, "10% to 30%", 10 seconds, 3 minutes. wowsims (`sim/core/racials.go`
+ * @3301fca) offers a 10% and a 30% Troll; this takes 10%, the full-health figure, since a damage dealer
+ * at low health is not the steady state. Its cost (energy, rage or mana) is not priced.
+ */
+export type RacialCooldown = {
+  id: string
+  name: string
+  spellId: number
+  race: TbcRace
+  /** The classes this version is for; absent, every class no other version of the same name names. */
+  classes?: readonly TbcClass[]
+  durationSeconds: number
+  cooldownSeconds: number
+  effect: CooldownEffect
+  notes: string
+}
+
+export const racialCooldowns: readonly RacialCooldown[] = [
+  {
+    id: 'berserking-attack',
+    name: 'Berserking',
+    spellId: 26297,
+    race: 'Troll',
+    classes: ['Rogue', 'Warrior'],
+    durationSeconds: 10,
+    cooldownSeconds: 180,
+    effect: { meleeAttackSpeed: 0.1, rangedAttackSpeed: 0.1 },
+    notes: 'Tooltip (26297 Rogue, 26296 Warrior): "Increases your attack speed by 10% to 30%." wowsims: `MultiplyAttackSpeed`, melee and ranged.',
+  },
+  {
+    id: 'berserking',
+    name: 'Berserking',
+    spellId: 20554,
+    race: 'Troll',
+    durationSeconds: 10,
+    cooldownSeconds: 180,
+    effect: { castSpeed: 0.1, meleeAttackSpeed: 0.1, rangedAttackSpeed: 0.1 },
+    notes: 'Tooltip (20554): "Increases your casting and attack speed by 10% to 30%." wowsims: `MultiplyCastSpeed` and `MultiplyAttackSpeed`.',
+  },
+]
+
+/** The racial cooldowns a character presses: for each one its race has, the version for its class. */
+export function racialCooldownsFor(race: TbcRace, className: TbcClass): readonly RacialCooldown[] {
+  const ofRace = racialCooldowns.filter((cooldown) => cooldown.race === race)
+  const named = ofRace.filter((cooldown) => cooldown.classes?.includes(className))
+  return ofRace.filter(
+    (cooldown) => named.includes(cooldown) || (!cooldown.classes && !named.some((each) => each.name === cooldown.name)),
+  )
+}
+
 /** Every effect a character's cooldowns add, each weighted by its uptime. Fractions, summed. */
-export function averagedCooldownEffect(className: TbcClass, spec: TbcSpec, points: Readonly<Record<number, number>>): Required<CooldownEffect> {
+export function averagedCooldownEffect(
+  className: TbcClass,
+  spec: TbcSpec,
+  points: Readonly<Record<number, number>>,
+  /** The character's race, for Berserking. Absent, no racial cooldown. */
+  race?: TbcRace,
+): Required<CooldownEffect> {
   const total: Required<CooldownEffect> = {
     damageMultiplier: 0,
     spellDamageMultiplier: 0,
@@ -218,6 +279,10 @@ export function averagedCooldownEffect(className: TbcClass, spec: TbcSpec, point
   }
   for (const cooldown of cooldownsFor(className, spec, points)) {
     const uptime = cooldownUptime(cooldown, points)
+    for (const key of Object.keys(total) as (keyof CooldownEffect)[]) total[key] += (cooldown.effect[key] ?? 0) * uptime
+  }
+  for (const cooldown of race ? racialCooldownsFor(race, className) : []) {
+    const uptime = effectUptime(cooldown.durationSeconds, cooldown.cooldownSeconds)
     for (const key of Object.keys(total) as (keyof CooldownEffect)[]) total[key] += (cooldown.effect[key] ?? 0) * uptime
   }
   return total

@@ -167,9 +167,21 @@ export const sampleRacialTraits: readonly RacialTrait[] = [
     name: 'Blood Fury',
     race: 'Orc',
     kind: 'on-use',
-    description: '+282 melee and ranged attack power for 15s, on a 2 minute cooldown. Also halves healing received for the duration.',
+    description:
+      'For 15s on a 2 minute cooldown: +282 attack power (Warrior, Hunter, Rogue), +143 spell damage (Warlock), or both, melee attack power only (Shaman). Also halves healing received.',
+    onUse: {
+      durationSeconds: 15,
+      cooldownSeconds: 120,
+      statBonusByClass: {
+        Warrior: { attackPower: 282, rangedAttackPower: 282 },
+        Hunter: { attackPower: 282, rangedAttackPower: 282 },
+        Rogue: { attackPower: 282, rangedAttackPower: 282 },
+        Warlock: { spellPower: 143 },
+        Shaman: { attackPower: 282, spellPower: 143 },
+      },
+    },
     notes:
-      "Wowhead TBC spell 20572, the attack-power version. TBC also has a spell-power version (33702) and one with both (33697), and wowsims grants a caster Orc 143 spell power at 70 (`level × 2 + 3`, beside `level × 4 + 2` attack power); this note said until 2026-11-02 that the spell-power version came later, which Wowhead's TBC data contradicts. Not priced yet: the class cooldowns are (`classCooldowns.ts`, duration ÷ cooldown), and a racial would be the same rule, but the best case's races have none, so it was left for a later pass. Orcs are understated here, not equal to a race with no combat racial.",
+      "Three spells in TBC, read from Wowhead's TBC tooltips on 2026-12-12: 20572 (\"Increases attack power\", no class named; Warrior, Hunter and Rogue), 33702 (\"Requires Warlock\", spell damage and healing only) and 33697 (\"Requires Shaman\", melee attack power and spell damage and healing). The tooltips scale with level and read 6 and 5 at level 1; the level-70 figures are wowsims' (`sim/core/racials.go` @3301fca: `level × 4 + 2` attack power, `level × 2 + 3` spell power, 15 s, 2 minutes), which grants all three stats to every Orc where the game splits them by class. Priced since 2026-12-12 at duration ÷ cooldown, the rule on-use trinkets and the class cooldowns use: 12.5% of each figure, always on. The healing half and the healing penalty are not priced (DPS only).",
   },
   {
     id: 'orc-command',
@@ -177,8 +189,9 @@ export const sampleRacialTraits: readonly RacialTrait[] = [
     race: 'Orc',
     kind: 'passive',
     description: '+5% pet damage.',
+    petDamageMultiplier: 0.05,
     notes:
-      'Wowhead TBC spell 20575. Not modelled: pets are not simulated at all, so this is missing for Hunters and Warlocks. (It drops to 1% in a much later expansion; 5% is the TBC value.)',
+      'Wowhead TBC spell 20575: "Damage dealt by Hunter and Warlock pets increased by 5%." wowsims (`sim/core/racials.go` @3301fca) multiplies every pet\'s damage by 1.05. Modelled since 2026-12-12 on the two pets the estimates simulate, the hunter pet and the Felguard; until then this note said no pet was simulated, which had stopped being true. (It drops to 1% in a much later expansion; 5% is the TBC value.)',
   },
   {
     id: 'orc-hardiness',
@@ -249,7 +262,7 @@ export const sampleRacialTraits: readonly RacialTrait[] = [
     kind: 'on-use',
     description: 'Melee, ranged and casting speed increased for 10s on a 3 minute cooldown, scaling from +10% at full health to +30% at low health.',
     notes:
-      'Wowhead TBC spell 26297; the health-scaling formula is 10 + (100 − health%)/3, capping at 30%. Real throughput this simulator cannot price, for the same reason as Blood Fury — Trolls are understated here rather than neutral.',
+      'Wowhead TBC spells 26297 (Rogue, 10 energy) and 26296 (Warrior, 5 rage): attack speed; 20554 (every other class, 6% of base mana): casting and attack speed. "At full health the speed increase is 10% with a greater effect up to 30% if you are badly hurt." wowsims (`sim/core/racials.go` @3301fca) offers a 10% and a 30% Troll. Priced since 2026-12-12 with the class cooldowns (`racialCooldowns` in `classCooldowns.ts`) at 10%, the full-health figure, for 10 s of every 180; its cost is not priced.',
   },
   {
     id: 'troll-regeneration',

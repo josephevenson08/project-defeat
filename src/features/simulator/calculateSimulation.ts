@@ -84,6 +84,7 @@ import {
   type TalentModifiers,
 } from '../../domain/talents/talentModifiers'
 import type { TalentPoints } from '../../domain/talents/talentTypes'
+import { racialPetDamageMultiplier } from '../../domain/character/applyRacialTraits'
 import type { TbcClass } from '../../domain/character/characterTypes'
 import type { CharacterProfile, CharacterRole } from '../character/characterTypes'
 import { twoHanderOccupiesOffHand } from '../../domain/gear/slotCompatibility'
@@ -1447,7 +1448,8 @@ function calculatePhysicalDps(
    */
   const ownMultiplier = damageMultiplier * (1 + cooldowns.damageMultiplier)
   const physicalCooldown = 1 + cooldowns.physicalDamageMultiplier
-  const petMultiplier = damageMultiplier * (1 + cooldowns.petDamageMultiplier)
+  // Orc Command multiplies the pet's damage on its own, as wowsims does (racialPetDamageMultiplier).
+  const petMultiplier = damageMultiplier * (1 + cooldowns.petDamageMultiplier) * racialPetDamageMultiplier(character.race)
   const mitigatedDps =
     ((rawDps + specialRawDps) * (1 - armorMitigation) * physicalTaken * physicalCooldown +
       unmitigatedDps +
@@ -2050,7 +2052,8 @@ function calculateCasterDps(
 
     if (warlockPet.dps > 0) {
       // The Felguard's axe is physical, so Blood Frenzy reaches it as it reaches a Warrior's.
-      const felguardDps = warlockPet.dps * debuffs.schoolDamageTaken.Physical * (1 + buffs.damageMultiplier)
+      const felguardDps =
+        warlockPet.dps * debuffs.schoolDamageTaken.Physical * (1 + buffs.damageMultiplier) * racialPetDamageMultiplier(character.race)
       dps += felguardDps
       casterSources = [...casterSources, { name: 'Felguard', dps: felguardDps }]
       breakdown.push({ label: 'Felguard DPS', value: round(felguardDps) })
@@ -2377,7 +2380,7 @@ export function calculateSimulation(
    */
   const buffs = aggregateBuffEffects(activeBuffIds)
   // The character's own cooldowns, priced at duration ÷ cooldown (`classCooldowns.ts`). DPS paths only.
-  const cooldowns = averagedCooldownEffect(character.className, character.spec, talentPoints)
+  const cooldowns = averagedCooldownEffect(character.className, character.spec, talentPoints, character.race)
 
   // And the one-charge ones (Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind, Inner Focus, Amplify Curse).
   const oneCharge = oneChargeCooldownsFor(character.className, talentPoints)

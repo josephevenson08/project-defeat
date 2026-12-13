@@ -8,8 +8,10 @@ import type { TbcClass, TbcRace } from './characterTypes'
  * `passive` traits are always-on stat effects and are the only kind folded into stats.
  * `conditional` traits are passive but only apply with a specific weapon type equipped (Human Sword
  * Specialization, Orc Axe Specialization, Dwarf Gun Specialization...).
- * `on-use` traits are cooldown abilities (Blood Fury, Berserking, Arcane Torrent). Their throughput
- * depends on when they're pressed and what they're lined up with, which this simulator doesn't model.
+ * `on-use` traits are cooldown abilities (Blood Fury, Berserking, Arcane Torrent). Since 2026-12-12 the
+ * ones with throughput are priced as a steady state, pressed whenever ready: Blood Fury's stats through
+ * `onUse` at duration ÷ cooldown, as an on-use trinket's are, and Berserking's haste with the class
+ * cooldowns (`racialCooldowns` in `classCooldowns.ts`). What they're lined up with is not modelled.
  * `utility` traits have no throughput effect at all (Shadowmeld, Escape Artist, profession bonuses).
  *
  * On-use and utility traits are still listed rather than omitted: a race's page showing nothing is
@@ -38,6 +40,18 @@ export type RacialTrait = {
    * trait granting both would hand every Draenei twice the hit they actually get.
    */
   requiresClasses?: readonly TbcClass[]
+  /**
+   * For an `on-use` trait that grants stats while it lasts: folded in at duration ÷ cooldown, the
+   * approximation on-use trinkets make (`effectUptime`). By class, because Blood Fury is three spells
+   * in TBC, one per class group; a class with no entry gets nothing.
+   */
+  onUse?: {
+    durationSeconds: number
+    cooldownSeconds: number
+    statBonusByClass: Partial<Record<TbcClass, Partial<StatBlock>>>
+  }
+  /** A pet's damage, as a fraction: Orc Command's 0.05. The hunter pet and the Felguard read it. */
+  petDamageMultiplier?: number
   needsVerification?: boolean
   notes?: string
 }
