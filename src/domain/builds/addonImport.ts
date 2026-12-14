@@ -1,3 +1,4 @@
+import { CURRENT_PHASE } from '../phase'
 import type { CharacterProfile, Faction, TbcClass, TbcRace, TbcSpec } from '../character/characterTypes'
 import { racesByFaction } from '../character/races'
 import { getClassDefinition } from '../character/tbcClasses'
@@ -123,8 +124,8 @@ const PROFESSION_BY_SKILL_LINE: Record<number, Profession> = {
   755: 'Jewelcrafting',
 }
 
-/** The highest phase the planner ranks for. Items past it are worn but never ranked. */
-const RANKED_THROUGH_PHASE = 2
+/** The highest phase the planner ranks for, the app's own (`phase.ts`). Items past it are worn but never ranked. */
+const RANKED_THROUGH_PHASE: number = CURRENT_PHASE
 
 const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
 

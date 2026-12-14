@@ -8,7 +8,7 @@ import { getBuffIcon, getSpecIcon } from '../../domain/raidcomp'
 import { sampleRaidBosses } from '../../domain/raids/sampleRaidBosses'
 import { sampleRaids } from '../../domain/raids/sampleRaids'
 import { dpsReference } from '../../domain/simulation/dpsReference'
-import { PHASE_LABEL } from '../../domain/phase'
+import { CURRENT_PHASE, PHASE_LABEL } from '../../domain/phase'
 import { getTierList } from '../../domain/tierlists'
 
 export type SectionId = 'planner' | 'simulation' | 'raidcomp' | 'tierlists' | 'raids' | 'professions'
@@ -52,7 +52,7 @@ const SECTIONS: readonly SectionDefinition[] = [
     id: 'planner',
     label: 'Character Planner',
     tagline: 'Gear, gems and talents',
-    blurb: 'Build a character from faction to spec, fill every slot against real Phase 2 rankings, and see what the stats come to.',
+    blurb: `Build a character from faction to spec, fill every slot against real Phase ${CURRENT_PHASE} rankings, and see what the stats come to.`,
     goal: 'Gear my character',
     accent: 'var(--tab-planner)',
   },
@@ -76,7 +76,7 @@ const SECTIONS: readonly SectionDefinition[] = [
     id: 'tierlists',
     label: 'Spec Tier Lists',
     tagline: 'Where specs stand',
-    blurb: 'Wowhead’s Phase 2 rankings for damage, healing and tanking — all three lists on one page.',
+    blurb: `Wowhead’s Phase ${CURRENT_PHASE} rankings for damage, healing and tanking — all three lists on one page.`,
     goal: 'See where my spec stands',
     accent: 'var(--tab-tierlists)',
   },

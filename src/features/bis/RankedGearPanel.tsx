@@ -10,6 +10,7 @@ import type { EquippedGear, EquippedSlot, GearItem, GearSlot } from '../gear/gea
 import type { RankedSession, RankedView } from './rankedSession'
 import { SlotBySlot } from './SlotBySlot'
 import { WhereItDrops } from './WhereItDrops'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type RankedGearPanelProps = {
   character: CharacterProfile
@@ -34,10 +35,10 @@ export function RankedGearPanel({ character, gear, onEquip, session, onSession }
 
   if (!bisList) {
     return (
-      <Panel title="Ranked Gear" eyebrow="Wowhead's Phase 2 lists" className="ranked-panel-shell" accentColor={accent}>
+      <Panel title="Ranked Gear" eyebrow={`Wowhead's Phase ${CURRENT_PHASE} lists`} className="ranked-panel-shell" accentColor={accent}>
         <div className="bis-empty" data-testid="bis-empty-state">
           <strong>No ranked list yet for {character.spec} {character.className}.</strong>
-          <p>Every class and spec has a Phase 2 ranked list. Later phases plug into this same tab as they are audited.</p>
+          <p>Every class and spec has a Phase {CURRENT_PHASE} ranked list. Later phases plug into this same tab as they are audited.</p>
         </div>
       </Panel>
     )

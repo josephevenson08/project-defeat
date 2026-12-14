@@ -1,5 +1,6 @@
 import { getQualityColor } from '../../domain/gear/qualityColors'
 import type { ItemTipModel } from './itemTipModel'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 /**
  * A game-style item tooltip: our own markup and wording in the game's layout and colours (quality
@@ -77,11 +78,11 @@ export function ItemTooltip({ tip }: { tip: ItemTipModel }) {
               <br />
             </>
           )}
-          On {tip.ranks.total} Wowhead Phase 2 {tip.ranks.total === 1 ? 'list' : 'lists'}
+          On {tip.ranks.total} Wowhead Phase {CURRENT_PHASE} {tip.ranks.total === 1 ? 'list' : 'lists'}
           {tip.ranks.others.length > 0 && `: ${tip.ranks.others.join(', ')}${tip.ranks.more > 0 ? `, and ${tip.ranks.more} more` : ''}`}
         </span>
       )}
-      {tip.unranked && <span className="item-tip-grey">On no spec's Wowhead Phase 2 list.</span>}
+      {tip.unranked && <span className="item-tip-grey">On no spec's Wowhead Phase {CURRENT_PHASE} list.</span>}
     </span>
   )
 }

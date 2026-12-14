@@ -1,6 +1,7 @@
 // The `with { type: 'json' }` attribute is required, not decorative: Vite is fine without it, but the
 // Playwright tests import this module through Node's ESM loader, which refuses a JSON import that
 // does not declare its type.
+import { CURRENT_PHASE } from '../phase'
 import rawCatalogue from './itemCatalogue.json' with { type: 'json' }
 import rawSupplement from './itemSupplement.json' with { type: 'json' }
 import rawItemEffects from './itemEffects.json' with { type: 'json' }
@@ -222,11 +223,11 @@ export const catalogueMeta = {
 export const catalogueConflicts: readonly CatalogueConflict[] = conflicts
 
 /**
- * Highest content phase offered by default. The project targets Phase 2 (SSC/TK), and showing gear
- * that cannot be obtained yet is misleading — but the later-phase items are ingested and present, so
- * raising this is the only change needed to open them up.
+ * Highest content phase offered by default: the app's phase (`CURRENT_PHASE` in `phase.ts`). Showing
+ * gear that cannot be obtained yet is misleading, but the later-phase items are ingested and present,
+ * so raising the phase there is what opens them up.
  */
-export const defaultMaxPhase = 2
+export const defaultMaxPhase: number = CURRENT_PHASE
 
 export type ItemQueryOptions = {
   /** Defaults to `defaultMaxPhase`. Pass `Infinity` for every phase. */

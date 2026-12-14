@@ -7,6 +7,7 @@ import { isItemCompatibleWithGearSlot } from '../gear/slotCompatibility'
 import { getVisibleGearSlotsForSpec } from '../gear/slotVisibility'
 import type { BisList, RankedGearEntry } from './bisTypes'
 import { parseRankedSource } from './rankedSource'
+import { CURRENT_PHASE } from '../phase'
 
 /**
  * Phase 2 BiS rankings, generated from the Wowhead class guides by `tools/ingest/ingest-bis.mjs`.
@@ -258,6 +259,6 @@ export function getBisListForSpec(className: TbcClass, spec: TbcSpec) {
 /** Throws rather than returning undefined, so a missing spec fails at import instead of rendering empty. */
 export function requireBisList(className: TbcClass, spec: TbcSpec): BisList {
   const list = getBisListForSpec(className, spec)
-  if (!list) throw new Error(`No Phase 2 BiS list for ${className} ${spec}`)
+  if (!list) throw new Error(`No Phase ${CURRENT_PHASE} BiS list for ${className} ${spec}`)
   return list
 }

@@ -2,6 +2,7 @@ import type { ProvenanceSource } from '../../components/ui/Provenance'
 import { bisRankingsFetchedAt, type BisList } from '../../domain/bis'
 import type { GearSlot } from '../../domain/gear/gearSlots'
 import { raidLootFetchedAt } from '../../domain/raids'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 export type RankedView = 'slot' | 'where'
 
@@ -19,7 +20,8 @@ export const initialRankedSession: RankedSession = { view: 'slot', slot: 'Head',
 export function rankedSources(list: BisList | undefined): readonly ProvenanceSource[] {
   return [
     {
-      name: list ? `Wowhead's ${list.spec} ${list.className} Phase 2 list` : "Wowhead's Phase 2 lists",
+      // The list's own phase, which is the data's; with no list, the app's.
+      name: list ? `Wowhead's ${list.spec} ${list.className} Phase ${list.phase} list` : `Wowhead's Phase ${CURRENT_PHASE} lists`,
       href: list?.sourceUrl,
       readOn: bisRankingsFetchedAt,
       verb: 'ingested',
