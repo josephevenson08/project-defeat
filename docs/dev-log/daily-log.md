@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**580 commits across 133 days**, from 2026-06-25 to 2026-12-14.
+**583 commits across 133 days**, from 2026-06-25 to 2026-12-14.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,13 +13,16 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_23 commits_
+_26 commits_
 
-### Monday 14 December — 3 commits
+### Monday 14 December — 6 commits
 
 - Plan: Day 42 re-verify (healer/tank rankings, hotfixes, summary tidy) \[skip ci\] — [`1a79eff`](https://github.com/josephevenson08/project-defeat/commit/1a79eff91cf1291c544500502d4c9c9d178e59d4)
 - Price the warlock's spell talents, cast Shadow Bolt for Destruction, charge Life Tap — [`0da90c2`](https://github.com/josephevenson08/project-defeat/commit/0da90c28ed255e1dbf7215c392a81e8d5bc084bb)
 - Docs for the warlock spell talents and Life Tap: limitations, handoff, brain — [`45d8007`](https://github.com/josephevenson08/project-defeat/commit/45d80079ccc8833683a2905b21a68ab31f366aa7)
+- Track A, package 1: one phase module — [`414301a`](https://github.com/josephevenson08/project-defeat/commit/414301a9c37e01771c8e9040c97ef9454be2173a)
+- Track A, package 2: lists and raids keyed by phase — [`3556809`](https://github.com/josephevenson08/project-defeat/commit/3556809685b1e488a3221983ad5f387c93c4b6d7)
+- Track A, package 3: the catalogue against Wowhead's tooltips, and docs — [`ea3af58`](https://github.com/josephevenson08/project-defeat/commit/ea3af581e09b557cb8eb92b85d5cb1cf6a7ad0d3)
 
 ### Sunday 13 December — 1 commit
 
