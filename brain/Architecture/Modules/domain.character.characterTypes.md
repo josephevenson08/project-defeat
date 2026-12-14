@@ -62,6 +62,7 @@ _No doc comment at the top of this file._
 - [[domain.simulation.dpsReference]] — `src/domain/simulation/dpsReference.ts`
 - [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`
 - [[domain.simulation.paladinSeals]] — `src/domain/simulation/paladinSeals.ts`
+- [[domain.simulation.spellTalents]] — `src/domain/simulation/spellTalents.ts`
 - [[domain.stats.statRelevance]] — `src/domain/stats/statRelevance.ts`
 - [[domain.tierlists.specStanding]] — `src/domain/tierlists/specStanding.ts`
 - [[domain.tierlists.tierLists]] — `src/domain/tierlists/tierLists.ts`

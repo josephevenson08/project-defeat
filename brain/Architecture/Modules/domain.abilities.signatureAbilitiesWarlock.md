@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/abilities/signatureAbilitiesWarlock.ts
-lines: 228
+lines: 256
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.abilities.signatureAbilitiesWarlock
 
-`src/domain/abilities/signatureAbilitiesWarlock.ts` · **domain** layer · 228 lines
+`src/domain/abilities/signatureAbilitiesWarlock.ts` · **domain** layer · 256 lines
 
 _No doc comment at the top of this file._
 

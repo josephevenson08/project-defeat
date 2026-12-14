@@ -30,7 +30,7 @@ Everything the app knows about The Burning Crusade, as notes. Generated from the
 - **33** buffs
 - **19** debuffs
 - **31** consumables
-- **39** abilities
+- **40** abilities
 - **18** slots
 
 ## Roles

@@ -6,7 +6,7 @@ tags: [brain/architecture, moc]
 
 # Architecture Map
 
-251 modules across 5 layers. Every module note lists its real imports and importers, so Obsidian's graph view of this folder *is* the dependency graph.
+253 modules across 5 layers. Every module note lists its real imports and importers, so Obsidian's graph view of this folder *is* the dependency graph.
 
 ## Dependency rule
 
@@ -16,7 +16,7 @@ The one architectural invariant worth protecting: **`domain/` never imports from
 
 The modules everything else leans on — change these carefully.
 
-- [[domain.character.characterTypes]] — 59 importers
+- [[domain.character.characterTypes]] — 60 importers
 - [[domain.gear.itemTypes]] — 35 importers
 - [[features.character.characterTypes]] — 27 importers
 - [[features.gear.gearTypes]] — 23 importers
@@ -25,8 +25,8 @@ The modules everything else leans on — change these carefully.
 - [[domain.raidcomp.index]] — 18 importers
 - [[domain.bis.index]] — 17 importers
 - [[domain.raids.index]] — 17 importers
+- [[domain.abilities.abilityTypes]] — 16 importers
 - [[domain.professions.professionTypes]] — 16 importers
-- [[domain.abilities.abilityTypes]] — 15 importers
 - [[features.gear.gearData]] — 15 importers
 
 ## By layer
@@ -150,11 +150,11 @@ Per-feature panels plus the calculation functions that drive them. This is where
 - [[features.tierlists.tierFormat]] · 6 importers
 - [[features.tierlists.TierListsPanel]] · 1 importers
 
-### domain (144)
+### domain (146)
 
 Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `features` or `components`, which is what keeps the domain reusable.
 
-- [[domain.abilities.abilityTypes]] · 15 importers
+- [[domain.abilities.abilityTypes]] · 16 importers
 - [[domain.abilities.index]] · 4 importers
 - [[domain.abilities.sampleSignatureAbilities]] · 2 importers
 - [[domain.abilities.signatureAbilitiesDruid]] · 1 importers
@@ -189,7 +189,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.character.applyRacialTraits]] · 3 importers
 - [[domain.character.attributeConversions]] · 1 importers
 - [[domain.character.baseStats]] · 1 importers
-- [[domain.character.characterTypes]] · 59 importers
+- [[domain.character.characterTypes]] · 60 importers
 - [[domain.character.classColors]] · 10 importers
 - [[domain.character.factionColors]] · 1 importers
 - [[domain.character.races]] · 5 importers
@@ -273,6 +273,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.simulation.feralBleeds]] · 1 importers
 - [[domain.simulation.hitCap]] · 5 importers
 - [[domain.simulation.hunterPet]] · 1 importers
+- [[domain.simulation.lifeTap]] · 1 importers
 - [[domain.simulation.manaModel]] · 1 importers
 - [[domain.simulation.paladinSeals]] · 1 importers
 - [[domain.simulation.rageModel]] · 1 importers
@@ -281,6 +282,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.simulation.sliceAndDice]] · 1 importers
 - [[domain.simulation.specialAttacks]] · 1 importers
 - [[domain.simulation.spellTable]] · 2 importers
+- [[domain.simulation.spellTalents]] · 1 importers
 - [[domain.simulation.warlockPet]] · 1 importers
 - [[domain.simulation.weaponImbues]] · 1 importers
 - [[domain.stats.describeStats]] · 5 importers

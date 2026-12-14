@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/simulator/calculateSimulation.ts
-lines: 2394
+lines: 2466
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.simulator.calculateSimulation
 
-`src/features/simulator/calculateSimulation.ts` · **features** layer · 2394 lines
+`src/features/simulator/calculateSimulation.ts` · **features** layer · 2466 lines
 
 _No doc comment at the top of this file._
 
@@ -33,6 +33,7 @@ _No doc comment at the top of this file._
 - [[domain.simulation.encounterTypes]] — `src/domain/simulation/encounterTypes.ts`
 - [[domain.simulation.feralBleeds]] — `src/domain/simulation/feralBleeds.ts`
 - [[domain.simulation.hunterPet]] — `src/domain/simulation/hunterPet.ts`
+- [[domain.simulation.lifeTap]] — `src/domain/simulation/lifeTap.ts`
 - [[domain.simulation.manaModel]] — `src/domain/simulation/manaModel.ts`
 - [[domain.simulation.paladinSeals]] — `src/domain/simulation/paladinSeals.ts`
 - [[domain.simulation.rageModel]] — `src/domain/simulation/rageModel.ts`
@@ -41,6 +42,7 @@ _No doc comment at the top of this file._
 - [[domain.simulation.sliceAndDice]] — `src/domain/simulation/sliceAndDice.ts`
 - [[domain.simulation.specialAttacks]] — `src/domain/simulation/specialAttacks.ts`
 - [[domain.simulation.spellTable]] — `src/domain/simulation/spellTable.ts`
+- [[domain.simulation.spellTalents]] — `src/domain/simulation/spellTalents.ts`
 - [[domain.simulation.warlockPet]] — `src/domain/simulation/warlockPet.ts`
 - [[domain.simulation.weaponImbues]] — `src/domain/simulation/weaponImbues.ts`
 - [[domain.talents.talentModifiers]] — `src/domain/talents/talentModifiers.ts`

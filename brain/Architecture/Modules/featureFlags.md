@@ -2,14 +2,14 @@
 type: module
 layer: app
 source: src/featureFlags.ts
-lines: 217
+lines: 219
 generated: true
 tags: [brain/architecture, layer/app]
 ---
 
 # featureFlags
 
-`src/featureFlags.ts` · **app** layer · 217 lines
+`src/featureFlags.ts` · **app** layer · 219 lines
 
 From the top of the file:
 

@@ -47,7 +47,7 @@ const SIMULATION_ROLES: ReadonlySet<CharacterRole> = new Set<CharacterRole>(['Ph
  * - **Rotations cover 5 specs of 27.** Warrior Arms and Fury press three buttons each; Affliction
  *   maintains four damage-over-time effects with a Shadow Bolt filler; Shadow keeps two DoTs up,
  *   presses Mind Blast on cooldown and channels Mind Flay in the gaps; Destruction maintains Immolate
- *   and fills with Incinerate. The other 22 are a single-ability approximation, which understates any
+ *   and fills with Shadow Bolt (Incinerate until 2026-12-14). The other 22 are a single-ability approximation, which understates any
  *   spec whose damage is spread across several buttons. Still the largest remaining gap. See
  *   ROTATION-SCOPE.md.
  * - **The estimate is now measured rather than asserted to be roughly right.** `dpsReference.ts`
@@ -165,7 +165,8 @@ const SIMULATION_ROLES: ReadonlySet<CharacterRole> = new Set<CharacterRole>(['Ph
  *   a pool it would have to invent. It reaches every mana-costed physical ability, not just the
  *   hunter shot that prompted it — an Enhancement shaman sees it for Stormstrike, which is the spec
  *   where TBC mana pressure actually bites. Aspect of the Viper, Judgement of Wisdom, Shamanistic
- *   Rage and potions are all unmodelled.
+ *   Rage and potions are all unmodelled. The warlock is the exception since 2026-12-14: its spend
+ *   above MP5 is bought back with Life Tap, a global each (`lifeTap.ts`).
  * - **Talents reach all 27 specs.** All nine classes are ingested and every one of the four role paths
  *   takes them as of 2026-08-19. The effect count is deliberately not written here: this sentence
  *   said "49" while the file held 63, and then 68, which is this file's own recurring failure in
@@ -176,8 +177,9 @@ const SIMULATION_ROLES: ReadonlySet<CharacterRole> = new Set<CharacterRole>(['Ph
  *   than the coverage figure. Talent groups are still refused by name, each with a reason — but the
  *   **count is asserted from the data rather than written here**, because the figure that used to sit
  *   in this sentence went stale the moment the ingest changed, which is this file's own recurring
- *   failure. The **per-spell** ones — Ignite, Ruin, every "Improved &lt;nuke&gt;" — need a per-spell
- *   coefficient, and most specs cast one spell here. A school is no longer what they wait on: every
+ *   failure. The **per-spell** ones — Ignite, every "Improved &lt;nuke&gt;" — need a per-spell
+ *   coefficient, and most specs cast one spell here. The warlock's have one since 2026-12-14
+ *   (`spellTalents.ts`), and the other classes' can use the same table. A school is no longer what they wait on: every
  *   damaging ability records one, and the school-scoped talents and target debuffs reach it.
  * - **The stat-pipeline group is no longer among them** (2026-08-20). Toughness, Vitality, Divine
  *   Strength, Sinister Calling, Arcane Mind and the Intellect- and Spirit-to-spell-power talents now

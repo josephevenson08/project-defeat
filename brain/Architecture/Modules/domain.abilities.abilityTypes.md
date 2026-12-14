@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/abilities/abilityTypes.ts
-lines: 211
+lines: 217
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.abilities.abilityTypes
 
-`src/domain/abilities/abilityTypes.ts` · **domain** layer · 211 lines
+`src/domain/abilities/abilityTypes.ts` · **domain** layer · 217 lines
 
 From the top of the file:
 
@@ -47,6 +47,7 @@ From the top of the file:
 - [[domain.abilities.signatureAbilitiesWarrior]] — `src/domain/abilities/signatureAbilitiesWarrior.ts`
 - [[domain.buffs.buffTypes]] — `src/domain/buffs/buffTypes.ts`
 - [[domain.simulation.classCooldowns]] — `src/domain/simulation/classCooldowns.ts`
+- [[domain.simulation.spellTalents]] — `src/domain/simulation/spellTalents.ts`
 - [[domain.talents.talentModifiers]] — `src/domain/talents/talentModifiers.ts`
 - [[features.simulator.calculateSimulation]] — `src/features/simulator/calculateSimulation.ts`
 

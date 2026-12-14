@@ -9,7 +9,8 @@
   which is that exclusion doing its job. **Multi-ability rotations cover 5 specs of 27**: Warrior Arms
   and Fury press three buttons each, Affliction maintains four damage-over-time effects under a Shadow
   Bolt filler, Shadow keeps two dots up with Mind Blast on cooldown and Mind Flay in the gaps, and
-  Destruction maintains Immolate and fills with Incinerate. **The other 22 are a single-ability
+  Destruction maintains Immolate and fills with Shadow Bolt (Incinerate until 2026-12-14; wowsims'
+  Destruction build, which this app's Destruction talents copy, casts Shadow Bolt). **The other 22 are a single-ability
   approximation**, which understates any spec whose damage is spread across several buttons.
 
   Several specs nonetheless show more than one damage source — a hunter's pet, a rogue's poison, a
@@ -35,7 +36,10 @@
   reports the mana per second the modelled rate spends rather than enforcing a pool it would have to
   invent. This applies to every mana-costed physical ability, not just the hunter shot that prompted
   it: an Enhancement shaman sees it for Stormstrike. Aspect of the Viper, Judgement of Wisdom,
-  Shamanistic Rage and potions are all unmodelled.
+  Shamanistic Rage and potions are all unmodelled. **A warlock is the exception** (2026-12-14): what
+  its rotation spends above its MP5 comes back through Life Tap, 582 mana plus 0.8 of spell power,
+  and each tap is a global the filler loses (`lifeTap.ts`), 11 to 13% of the time in the best
+  cases. The opening mana pool and potions are left out, which understates a short fight.
 - Feral Druid is modelled in cat form, which in TBC swings a fixed internal weapon rather than the
   equipped one — so weapon damage and speed genuinely don't matter for Feral. What matters is Feral
   Attack Power, an explicit stat TBC prints on druid weapons, which is now modelled and adds 1:1 into
@@ -54,8 +58,11 @@
   rail, the gear rankings and the upgrade finder as well as the estimate. **A named list of talent
   groups is still refused**, each with a reason — the count is asserted from the data rather than
   written here, because the figure that used to sit in this sentence went stale the moment the ingest
-  changed. **One kind dominates now**: per-spell effects (Ignite, Shadow Weaving, Ruin, every
-  "Improved &lt;nuke&gt;") need a spell school this simulator does not record. The stat-pipeline
+  changed. **One kind dominates now**: per-spell effects (Ignite, Shadow Weaving, every
+  "Improved &lt;nuke&gt;"). The warlock's are priced since 2026-12-14 (`spellTalents.ts`: Bane,
+  Shadow and Flame, Devastation, Ruin, Improved Immolate, Emberstorm, Shadow Mastery, Contagion,
+  Empowered Corruption), read from wowsims' spell files and the tooltips; where the two disagree
+  the tooltip wins, and the entry says so. The other classes' are next. The stat-pipeline
   effects this sentence used to name alongside them — Toughness, Vitality, Divine Strength — stopped
   being refused on 2026-08-21 when talents reached `calculateStats`, and a test now fails if any
   refusal still claims otherwise. **Expect a talented estimate to read low**, especially for casters.
