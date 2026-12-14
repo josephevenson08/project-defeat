@@ -15,7 +15,7 @@ _No doc comment at the top of this file._
 
 ## Exports
 
-**re-export** — `getPlacementsForSpec`, `getTierList`, `SpecPlacement`, `SpecTierList`, `specTierLists`, `SpecTierPlacement`, `TierListRole`, `tierListRoles`, `tierListsFetchedAt`, `TierRow`
+**re-export** — `allSpecTierLists`, `getPlacementsForSpec`, `getTierList`, `SpecPlacement`, `SpecTierList`, `specTierLists`, `SpecTierPlacement`, `TierListRole`, `tierListRoles`, `tierListsFetchedAt`, `TierRow`
 
 ## Imports
 

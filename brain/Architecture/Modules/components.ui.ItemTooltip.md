@@ -2,14 +2,14 @@
 type: module
 layer: components
 source: src/components/ui/ItemTooltip.tsx
-lines: 88
+lines: 89
 generated: true
 tags: [brain/architecture, layer/components]
 ---
 
 # components.ui.ItemTooltip
 
-`src/components/ui/ItemTooltip.tsx` · **components** layer · 88 lines
+`src/components/ui/ItemTooltip.tsx` · **components** layer · 89 lines
 
 From the top of the file:
 
@@ -27,6 +27,7 @@ From the top of the file:
 
 - [[components.ui.itemTipModel]] — `src/components/ui/itemTipModel.ts`
 - [[domain.gear.qualityColors]] — `src/domain/gear/qualityColors.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 
 ## Imported by
 

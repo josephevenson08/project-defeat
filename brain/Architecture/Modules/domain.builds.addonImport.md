@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/builds/addonImport.ts
-lines: 341
+lines: 342
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.builds.addonImport
 
-`src/domain/builds/addonImport.ts` · **domain** layer · 341 lines
+`src/domain/builds/addonImport.ts` · **domain** layer · 342 lines
 
 From the top of the file:
 
@@ -44,6 +44,7 @@ From the top of the file:
 - [[domain.gear.itemCatalogue]] — `src/domain/gear/itemCatalogue.ts`
 - [[domain.gear.slotCompatibility]] — `src/domain/gear/slotCompatibility.ts`
 - [[domain.gems.sampleGems]] — `src/domain/gems/sampleGems.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.professions.professionTypes]] — `src/domain/professions/professionTypes.ts`
 - [[domain.simulation.sampleEncounters]] — `src/domain/simulation/sampleEncounters.ts`
 - [[domain.talents.sampleTalents]] — `src/domain/talents/sampleTalents.ts`

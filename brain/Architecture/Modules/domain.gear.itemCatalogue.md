@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/gear/itemCatalogue.ts
-lines: 274
+lines: 275
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.gear.itemCatalogue
 
-`src/domain/gear/itemCatalogue.ts` · **domain** layer · 274 lines
+`src/domain/gear/itemCatalogue.ts` · **domain** layer · 275 lines
 
 From the top of the file:
 
@@ -45,6 +45,7 @@ From the top of the file:
 - [[domain.gear.itemTypes]] — `src/domain/gear/itemTypes.ts`
 - [[domain.gear.sampleItems]] — `src/domain/gear/sampleItems.ts`
 - [[domain.gear.slotCompatibility]] — `src/domain/gear/slotCompatibility.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 
 ## Imported by
 

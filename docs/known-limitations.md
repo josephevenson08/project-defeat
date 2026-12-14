@@ -128,3 +128,9 @@
   not follow you to another browser or machine — use export/import for that.
 - Recipe/material crafting detail exists on a handful of items as a proof of concept; most crafted items still need it filled in as each class's gear gets audited.
 - Tank/healer/caster meta gems and Shoulder/Back/Leg enchants are now covered for every role that had real Phase 1/2 TBC options (casters/healers historically had no cloak or leg armor enchant this early, so those are intentionally absent rather than missing); exact values are still `needsVerification` pending final tooltip audits.
+- **Healing on healing gear reads high** (found 2026-12-14, [`docs/research/track-a-catalogue-check.md`](research/track-a-catalogue-check.md)).
+  Where an item's tooltip says "healing up to *X* and damage up to *Y*", the catalogue holds healing
+  *X* + *Y*, as wowsims' own item data does. Every healing item in a 39-item check against Wowhead's
+  tooltips had it, two Phase 2 rings included, and 895 catalogue items have the shape. No DPS number
+  reads healing, so the simulator is untouched; item tooltips and stat totals show the higher figure.
+  Correcting it is a data edit the owner has not yet decided on (the plan's question 8).

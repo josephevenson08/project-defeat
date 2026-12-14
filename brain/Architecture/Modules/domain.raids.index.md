@@ -15,7 +15,7 @@ _No doc comment at the top of this file._
 
 ## Exports
 
-**re-export** — `AttunementChain`, `AttunementDifficulty`, `AttunementStep`, `exampleRaid`, `firstPicks`, `getAttunementChainById`, `getAttunementChainForRaid`, `getBossesDroppingItem`, `getBossesForRaid`, `getRaidBossById`, `getRaidById`, `getRaidByInstanceName`, `getWowheadList`, `isContested`, `listKey`, `lootItem`, `lootKind`, `LootKind`, `lootKindLabel`, `LootRank`, `lootRankFor`, `lootRanks`, `LootSearchResult`, `LootSource`, `lootSources`, `lootWowItemId`, `Raid`, `RaidBoss`, `RaidBossRoleNote`, `raidDropCount`, `RaidDropType`, `Raider`, `raidersFrom`, `RaidLootEntry`, `raidLootFetchedAt`, `RaidPlayerSize`, `RaidTier`, `sampleAttunements`, `sampleRaidBosses`, `sampleRaids`, `searchRaidLoot`, `setPiecesFor`, `sortLoot`, `SpecRef`, `Want`, `whereItDrops`, `whereItDropsText`, `whoWants`, `WowheadList`, `wowheadLists`
+**re-export** — `allRaids`, `AttunementChain`, `AttunementDifficulty`, `AttunementStep`, `exampleRaid`, `firstPicks`, `getAttunementChainById`, `getAttunementChainForRaid`, `getBossesDroppingItem`, `getBossesForRaid`, `getRaidBossById`, `getRaidById`, `getRaidByInstanceName`, `getWowheadList`, `isContested`, `listKey`, `lootItem`, `lootKind`, `LootKind`, `lootKindLabel`, `LootRank`, `lootRankFor`, `lootRanks`, `LootSearchResult`, `LootSource`, `lootSources`, `lootWowItemId`, `Raid`, `RaidBoss`, `RaidBossRoleNote`, `raidDropCount`, `RaidDropType`, `Raider`, `raidersFrom`, `RaidLootEntry`, `raidLootFetchedAt`, `RaidPlayerSize`, `RaidTier`, `sampleAttunements`, `sampleRaidBosses`, `sampleRaids`, `searchRaidLoot`, `setPiecesFor`, `sortLoot`, `SpecRef`, `Want`, `whereItDrops`, `whereItDropsText`, `whoWants`, `WowheadList`, `wowheadLists`
 
 ## Imports
 

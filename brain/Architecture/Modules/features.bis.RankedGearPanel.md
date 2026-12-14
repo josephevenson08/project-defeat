@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/bis/RankedGearPanel.tsx
-lines: 98
+lines: 99
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.bis.RankedGearPanel
 
-`src/features/bis/RankedGearPanel.tsx` · **features** layer · 98 lines
+`src/features/bis/RankedGearPanel.tsx` · **features** layer · 99 lines
 
 _No doc comment at the top of this file._
 
@@ -23,6 +23,7 @@ _No doc comment at the top of this file._
 - [[components.ui.ViewSwitch]] — `src/components/ui/ViewSwitch.tsx`
 - [[domain.bis.index]] — `src/domain/bis/index.ts`
 - [[domain.character.roleTheme]] — `src/domain/character/roleTheme.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[features.bis.rankedSession]] — `src/features/bis/rankedSession.ts`
 - [[features.bis.SlotBySlot]] — `src/features/bis/SlotBySlot.tsx`
 - [[features.bis.WhereItDrops]] — `src/features/bis/WhereItDrops.tsx`

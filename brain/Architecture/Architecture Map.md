@@ -227,7 +227,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.gems.sampleGems]] · 8 importers
 - [[domain.icons.icons]] · 5 importers
 - [[domain.icons.iconsJson.d]] · 0 importers
-- [[domain.phase]] · 2 importers
+- [[domain.phase]] · 10 importers
 - [[domain.professions.characterProfessions]] · 2 importers
 - [[domain.professions.craftingPaths]] · 2 importers
 - [[domain.professions.farmingRoutes]] · 3 importers

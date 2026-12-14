@@ -22,12 +22,23 @@ Nothing moves until the first two are answered; the daily run adds questions but
 
 | Order | Question | Why it is first |
 | --- | --- | --- |
-| **21, 22** | Does Track A run on `main` or a branch, and does it start now while the data question is open? | Track A is the only part with a GO. Answering these is what lets any code be written at all. |
+| ~~21, 22~~ | **Answered 2026-12-14: on a branch, started now.** Track A (packages 1 to 3) is built on `track-a-phase-foundations`, not merged; see the section below. | — |
 | **10, 19** | How does the data get in — hand-saved Wowhead pages for the ingest, a different source, or something else? (10 is loot, 19 is the tier letters.) | **The biggest unlock.** Tracks B and C are blocked on this alone, and no amount of further reading moves it. |
 | 1, 2, 14, 17 | One phase or a switcher; which phase is "current"; Phase 3 and 4 rankings together or apart; what happens to the old attunement chains. | Scope. These set how much data Track B has to carry. |
 | 23 | A target date, or a smaller first release (Zul'Aman plus badge gear, say). | With Sunwell dated, a smaller first release may be the realistic shape. |
 
 **Apart from the plan, one simulator call:** price Cold Blood and Shadowstep, the two one-charge cooldowns left (see below)? Each puts a rogue spec above its 95th-percentile reference (Assassination reads 1,423 against 1,434, Subtlety 1,388 against 1,391), so it means arguing a second `thin` reference, modelling the finishers Cold Blood is spent on first, or leaving them refused.
+
+### Track A is built, on the branch `track-a-phase-foundations` (2026-12-14)
+
+**The owner answered questions 21 and 22 on 2026-12-14: Track A on a branch, started now.** Packages 1 to 3 are done there and the branch is pushed; **it is not merged into `main`**, and nothing a player sees changes on it (the phase is still 2). The plan's own advice after package 3 is to stop and report, and not to start Track B until questions 10 and 19 are answered.
+
+- **Package 1, one phase module** (`src/domain/phase.ts`): the one place the phase is stored. Lists the five phases by the catalogue's numbering with each update's Blizzard title, raids and Anniversary date; `defaultMaxPhase`, the addon import's warning and the on-screen "Phase 2" wording all read `CURRENT_PHASE`. A test fails if any other file in `src/` stores a phase number. It also lists what reads the ceiling and what does not (gems, enchants, consumables, buffs: questions 27 to 29). Full suite 438/438 with no expected value edited.
+- **Package 2, room for new content:** ranked lists and tier lists are looked up by phase (`allBisLists`/`bisLists`, `allSpecTierLists`/`specTierLists`, a `phase` argument typed `PhaseId`, so `.map(getTierList)` no longer compiles; that exact call had broken the tier board). Raids sit in `allRaids` and `sampleRaids` shows those up to the phase. `RaidTier` takes `T6`. Badge of Justice prices already worked (21 G'eras items).
+- **Decisions taken on the way, each reversible:** Zul'Aman, which drops no tier set, has no `tier` rather than a made-up one; **builds record no phase** (question 9 at its default, written at `BUILD_FORMAT_VERSION`); phases are keyed 1 to 5 by the catalogue's numbering and nothing displays a number for the Zul'Aman and Sunwell updates (question 6).
+- **Package 3, the catalogue check** ([`docs/research/track-a-catalogue-check.md`](../research/track-a-catalogue-check.md)): 39 phase 3, 4 and 5 items against Wowhead's TBC tooltips. **Every name, slot, item level and phase tag matches.** Two findings for the owner:
+  - **The badge-gear phase dispute is inside Wowhead**, not the catalogue: its tooltips tag 14 level-128 G'eras items phase 3 and its Phase 4 guide says they are sold in the Zul'Aman update. A ceiling of 3 shows them early; 4 hides three the guide sells. A choice, not an error.
+  - **Healing is overstated on healing gear, today's included.** Where a tooltip says "healing up to *X* and damage up to *Y*", the catalogue holds *X* + *Y* (wowsims' own data does). 12 of 12 healing items in the sample, two of them Phase 2; 895 catalogue items have the shape, 604 in phases 0 to 2. No DPS number reads healing. Fixing it is a data edit (question 8).
 
 ### Done on 2026-12-14: the warlock's spell talents, Shadow Bolt for Destruction, and Life Tap
 

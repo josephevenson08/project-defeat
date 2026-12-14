@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/raids/BossJournal.tsx
-lines: 434
+lines: 435
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.raids.BossJournal
 
-`src/features/raids/BossJournal.tsx` · **features** layer · 434 lines
+`src/features/raids/BossJournal.tsx` · **features** layer · 435 lines
 
 _No doc comment at the top of this file._
 

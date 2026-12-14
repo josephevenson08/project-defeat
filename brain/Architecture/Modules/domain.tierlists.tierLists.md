@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/tierlists/tierLists.ts
-lines: 55
+lines: 62
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.tierlists.tierLists
 
-`src/domain/tierlists/tierLists.ts` · **domain** layer · 55 lines
+`src/domain/tierlists/tierLists.ts` · **domain** layer · 62 lines
 
 From the top of the file:
 
@@ -28,11 +28,12 @@ From the top of the file:
 
 **function** — `getPlacementsForSpec`, `getTierList`
 
-**const** — `specTierLists`, `tierListRoles`, `tierListsFetchedAt`
+**const** — `allSpecTierLists`, `specTierLists`, `tierListRoles`, `tierListsFetchedAt`
 
 ## Imports
 
 - [[domain.character.characterTypes]] — `src/domain/character/characterTypes.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.tierlists.tierListTypes]] — `src/domain/tierlists/tierListTypes.ts`
 
 ## Imported by

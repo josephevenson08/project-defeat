@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/raids/sampleRaids.ts
-lines: 137
+lines: 144
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.raids.sampleRaids
 
-`src/domain/raids/sampleRaids.ts` · **domain** layer · 137 lines
+`src/domain/raids/sampleRaids.ts` · **domain** layer · 144 lines
 
 From the top of the file:
 
@@ -21,10 +21,11 @@ From the top of the file:
 
 **function** — `getRaidById`, `getRaidByInstanceName`
 
-**const** — `sampleRaids`
+**const** — `allRaids`, `sampleRaids`
 
 ## Imports
 
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raids.raidTypes]] — `src/domain/raids/raidTypes.ts`
 
 ## Imported by
