@@ -195,7 +195,7 @@ export function whereFrom(entry: RankedGearEntry | undefined, item: GearItem | u
     const byToken = item ? tokenBoss(raid, item) : undefined
     const token = (id !== undefined && tokenPieces.has(id)) || byToken !== undefined
     const boss = listed ?? byToken
-    return { kind: 'raid', raid, ...(boss ? { boss } : {}), ...(token ? { token: `${raid.tier} token` } : {}) }
+    return { kind: 'raid', raid, ...(boss ? { boss } : {}), ...(token && raid.tier ? { token: `${raid.tier} token` } : {}) }
   }
   if (acquired.instance === 'World Boss' || /world boss/i.test(entry?.label ?? '')) {
     return { kind: 'world', text: acquired.boss ? `World boss: ${acquired.boss}` : 'World boss' }

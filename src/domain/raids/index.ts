@@ -10,7 +10,7 @@ export type {
   AttunementStep,
   AttunementChain,
 } from './raidTypes'
-export { sampleRaids, getRaidById, getRaidByInstanceName } from './sampleRaids'
+export { allRaids, sampleRaids, getRaidById, getRaidByInstanceName } from './sampleRaids'
 export { sampleRaidBosses, getBossesForRaid, getRaidBossById, getBossesDroppingItem } from './sampleRaidBosses'
 export { sampleAttunements, getAttunementChainById, getAttunementChainForRaid } from './sampleAttunements'
 export type { LootKind, LootRank, LootSearchResult, LootSource, Raider, SpecRef, Want, WowheadList } from './raidLoot'

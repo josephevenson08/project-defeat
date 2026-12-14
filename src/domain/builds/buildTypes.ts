@@ -5,6 +5,12 @@ import type { SimulationTarget } from '../simulation/encounterTypes'
 /**
  * Bumped whenever the shape below changes incompatibly. Import refuses anything it doesn't
  * recognise rather than silently half-loading a build from a future or ancient version.
+ *
+ * **A build records no phase** (the plan's question 9, taken at its default by Track A, package 2,
+ * 2026-12-14). A build is item ids, and an item carries its own phase, so a build made today still
+ * loads when the app's phase moves: gear past the ceiling is worn and noted, never dropped. Adding a
+ * phase would mean bumping this version for nothing a build cannot already say. The owner can
+ * still choose otherwise.
  */
 export const BUILD_FORMAT_VERSION = 1
 

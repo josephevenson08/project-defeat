@@ -1,2 +1,2 @@
 export type { TierListRole, SpecPlacement, TierRow, SpecTierList, SpecTierPlacement } from './tierListTypes'
-export { specTierLists, tierListRoles, getTierList, getPlacementsForSpec, tierListsFetchedAt } from './tierLists'
+export { allSpecTierLists, specTierLists, tierListRoles, getTierList, getPlacementsForSpec, tierListsFetchedAt } from './tierLists'

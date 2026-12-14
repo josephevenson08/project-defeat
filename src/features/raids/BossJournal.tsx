@@ -122,7 +122,7 @@ export function BossJournal({ raid, page, onPage, lootFor, onLootFor, bindTip }:
     banner = {
       art: asset(`raids/${raid.id}.jpg`),
       withArt: false,
-      number: `${raid.tier} · ${raid.playerSize} players`,
+      number: `${raid.tier ? `${raid.tier} · ` : ''}${raid.playerSize} players`,
       title: `About ${raid.name}`,
       line: `${plural(bosses.length, 'boss', 'bosses')} · ${plural(lootSources(raid).reduce((n, s) => n + s.entries.length, 0), 'drop')} · ${chain ? `attunement: ${chain.name}` : 'no attunement'}`,
     }
@@ -153,7 +153,8 @@ export function BossJournal({ raid, page, onPage, lootFor, onLootFor, bindTip }:
           <span>
             <b>{raid.name}</b>
             <small>
-              {raid.tier} · {raid.playerSize} players · Phase {raid.phase}
+              {raid.tier ? `${raid.tier} · ` : ''}
+              {raid.playerSize} players · Phase {raid.phase}
             </small>
           </span>
         </div>

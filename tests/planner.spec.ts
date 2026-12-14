@@ -545,7 +545,10 @@ import {
 import type { Profession } from '../src/domain/professions'
 import { getBossesForRaid } from '../src/domain/raids/sampleRaidBosses'
 import { getAttunementChainForRaid, sampleAttunements } from '../src/domain/raids/sampleAttunements'
-import { getPlacementsForSpec, specTierLists } from '../src/domain/tierlists'
+import { allSpecTierLists, getPlacementsForSpec, getTierList, specTierLists } from '../src/domain/tierlists'
+import { CURRENT_PHASE, getPhase, PHASE_LABEL, PHASES } from '../src/domain/phase'
+import { allRaids, type RaidTier } from '../src/domain/raids'
+import { allBisLists, requireBisList } from '../src/domain/bis/bisLists'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { distinctIconCount, getIconName, mappedIconCount } from '../src/domain/icons/icons'
@@ -13689,4 +13692,41 @@ test('the planner points at the rest of the stats in words a visitor knows', asy
 
   await toggle.click()
   await expect(page.getByTestId('stat-strength'), 'and the stats it promised are there').toBeVisible()
+})
+
+test('the phase is stored once, and rankings, tier lists and raids are keyed by it', () => {
+  /*
+   * Track A of `PLAN_FOR_CURRENT_ITERATION.md` (2026-12-14), packages 1 and 2. Nothing a player sees
+   * changes: the phase is still 2. What changes is that moving it is one edit, and that a later
+   * phase's data can sit beside today's without showing until it does.
+   */
+  expect(PHASES.map((phase) => phase.id), "the catalogue's numbering, one to five").toEqual([1, 2, 3, 4, 5])
+  expect(CURRENT_PHASE).toBe(2)
+  expect(getPhase(CURRENT_PHASE).raids).toEqual(['Serpentshrine Cavern', 'Tempest Keep: The Eye'])
+  expect(PHASE_LABEL).toBe('TBC Classic · Phase 2')
+  expect(defaultMaxPhase, 'the gear ceiling reads it').toBe(CURRENT_PHASE)
+
+  // Package 1's check (d): no second place in src/ stores the phase as a number.
+  const stored = readdirSync(resolve(process.cwd(), 'src'), { recursive: true, encoding: 'utf8' })
+    .filter((file) => /\.(ts|tsx)$/.test(file))
+    .filter((file) => /^\s*(export\s+)?const\s+\w*PHASE\w*\s*(:\s*\w+\s*)?=\s*\d/im.test(readFileSync(resolve(process.cwd(), 'src', file), 'utf8')))
+    .map((file) => file.replaceAll('\\', '/'))
+  expect(stored, 'only phase.ts stores a phase number').toEqual(['domain/phase.ts'])
+
+  // Package 2: every list carries its phase, and the lookups pick by it.
+  expect(allBisLists.every((list) => list.phase === 2), 'every ranked list today is Phase 2').toBe(true)
+  expect(bisLists).toHaveLength(allBisLists.length)
+  expect(getBisListForSpec('Warrior', 'Arms')?.phase).toBe(2)
+  expect(getBisListForSpec('Warrior', 'Arms', 3), 'no Phase 3 list exists yet').toBeUndefined()
+  expect(() => requireBisList('Warrior', 'Arms', 3)).toThrow('No Phase 3 BiS list for Warrior Arms')
+  expect(allSpecTierLists.every((list) => list.phase === 2)).toBe(true)
+  expect(getTierList('DPS')?.phase).toBe(2)
+  expect(getTierList('DPS', 4)).toBeUndefined()
+
+  // Raids: a later raid would sit in `allRaids` and stay off every screen until the phase reaches it.
+  expect(sampleRaids.map((raid) => raid.id)).toEqual(allRaids.filter((raid) => raid.phase <= CURRENT_PHASE).map((raid) => raid.id))
+  expect(sampleRaids).toHaveLength(5)
+  const t6: RaidTier = 'T6'
+  expect(t6, 'room for Hyjal and Black Temple').toBe('T6')
+  expect(sampleRaids.every((raid) => raid.tier !== undefined), "every raid today has a tier set; Zul'Aman will not").toBe(true)
 })

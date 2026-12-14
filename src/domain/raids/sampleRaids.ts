@@ -1,11 +1,12 @@
 import type { Raid } from './raidTypes'
+import { CURRENT_PHASE } from '../phase'
 
 /**
  * The five raids a Phase 2 player actually runs. Karazhan, Gruul's Lair, and Magtheridon's Lair are
  * Phase 1 content but stay in the weekly rotation because they gate the SSC attunement, hand out T4
  * for fresh raiders, and still hold a handful of Phase 2 best-in-slot items.
  */
-export const sampleRaids: readonly Raid[] = [
+export const allRaids: readonly Raid[] = [
   {
     id: 'karazhan',
     name: 'Karazhan',
@@ -125,6 +126,12 @@ export const sampleRaids: readonly Raid[] = [
     ],
   },
 ]
+
+/**
+ * The raids the app shows: every raid up to its phase (`phase.ts`). Content is tagged, not copied
+ * (Track A, package 2): a later raid's data can sit in `allRaids` and appear when the phase moves.
+ */
+export const sampleRaids: readonly Raid[] = allRaids.filter((raid) => raid.phase <= CURRENT_PHASE)
 
 export function getRaidById(id: string): Raid | undefined {
   return sampleRaids.find((raid) => raid.id === id)

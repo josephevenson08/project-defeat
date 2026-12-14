@@ -64,7 +64,8 @@ export function LootSearchResults({ query, selectedRaidId, annotate, onOpen, onC
           <h2>
             {raid.name}{' '}
             <small>
-              Phase {raid.phase} · {raid.tier} · {plural(count, 'match', 'matches')}
+              Phase {raid.phase} · {raid.tier ? `${raid.tier} · ` : ''}
+              {plural(count, 'match', 'matches')}
               {raid.id === selectedRaidId ? ' · selected raid' : ''}
             </small>
           </h2>

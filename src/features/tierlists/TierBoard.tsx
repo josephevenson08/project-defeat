@@ -33,7 +33,7 @@ type TierBoardProps = {
 export function TierBoard({ yours, selected, onSelect, raidCount }: TierBoardProps) {
   const [classFilter, setClassFilter] = useState<TbcClass>()
   const tip = useHoverTip<SpecRef>()
-  const [dps, healer, tank] = (['DPS', 'Healer', 'Tank'] as const).map(getTierList)
+  const [dps, healer, tank] = (['DPS', 'Healer', 'Tank'] as const).map((role) => getTierList(role))
   const standing = selected ? getSpecStanding(selected) : undefined
 
   // The prototype's tiles land row by row when the board opens (port step 7's motion layer).

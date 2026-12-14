@@ -7,7 +7,7 @@ import { isItemCompatibleWithGearSlot } from '../gear/slotCompatibility'
 import { getVisibleGearSlotsForSpec } from '../gear/slotVisibility'
 import type { BisList, RankedGearEntry } from './bisTypes'
 import { parseRankedSource } from './rankedSource'
-import { CURRENT_PHASE } from '../phase'
+import { CURRENT_PHASE, type PhaseId } from '../phase'
 
 /**
  * Phase 2 BiS rankings, generated from the Wowhead class guides by `tools/ingest/ingest-bis.mjs`.
@@ -237,7 +237,13 @@ function buildLists(): BisList[] {
   return lists.sort((a, b) => a.className.localeCompare(b.className) || a.spec.localeCompare(b.spec))
 }
 
-export const bisLists: readonly BisList[] = buildLists()
+/**
+ * Every phase's ranked lists, and the app's phase's. Each list carries the phase its guide was for,
+ * so a later phase's lists can sit beside today's and the lookups pick by phase (Track A, package 2,
+ * 2026-12-14). Every list today is Phase 2, so the two are the same.
+ */
+export const allBisLists: readonly BisList[] = buildLists()
+export const bisLists: readonly BisList[] = allBisLists.filter((list) => list.phase === CURRENT_PHASE)
 
 /** When Wowhead's 27 Phase 2 guides were fetched, as an ISO date, for the source lines under the top bar. */
 export const bisRankingsFetchedAt: string | undefined = rawRankings.fetchedAt
@@ -252,13 +258,13 @@ export function getGuideRecommendation(className: TbcClass, spec: TbcSpec): RawR
   return recommendationsBySpec[`${className}|${spec}`]
 }
 
-export function getBisListForSpec(className: TbcClass, spec: TbcSpec) {
-  return bisLists.find((list) => list.className === className && list.spec === spec)
+export function getBisListForSpec(className: TbcClass, spec: TbcSpec, phase: PhaseId = CURRENT_PHASE) {
+  return allBisLists.find((list) => list.className === className && list.spec === spec && list.phase === phase)
 }
 
 /** Throws rather than returning undefined, so a missing spec fails at import instead of rendering empty. */
-export function requireBisList(className: TbcClass, spec: TbcSpec): BisList {
-  const list = getBisListForSpec(className, spec)
-  if (!list) throw new Error(`No Phase ${CURRENT_PHASE} BiS list for ${className} ${spec}`)
+export function requireBisList(className: TbcClass, spec: TbcSpec, phase: PhaseId = CURRENT_PHASE): BisList {
+  const list = getBisListForSpec(className, spec, phase)
+  if (!list) throw new Error(`No Phase ${phase} BiS list for ${className} ${spec}`)
   return list
 }

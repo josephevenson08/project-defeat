@@ -2,7 +2,12 @@ import type { CharacterRole } from '../character/characterTypes'
 import type { BuildRole } from '../gear/itemTypes'
 
 /** Armour tier a raid rewards. Phase 2 only spans T4 (Karazhan/Gruul/Magtheridon) and T5 (SSC/TK). */
-export type RaidTier = 'T4' | 'T5'
+/**
+ * The tier set a raid drops tokens for. T6 is Hyjal and Black Temple (room made by Track A, package 2,
+ * 2026-12-14). Zul'Aman drops no tier set, so a raid like it has no `tier` at all rather than a
+ * made-up one, and everything that prints the tier prints nothing for it.
+ */
+export type RaidTier = 'T4' | 'T5' | 'T6'
 
 export type RaidPlayerSize = 10 | 25
 
@@ -58,9 +63,13 @@ export type Raid = {
    * matches against this list rather than against `name`.
    */
   instanceNames: readonly string[]
-  tier: RaidTier
+  /** Absent for a raid with no tier set (Zul'Aman). */
+  tier?: RaidTier
   playerSize: RaidPlayerSize
-  /** Phase the raid was current content for, not the phase it is still worth running in. */
+  /**
+   * Phase the raid was current content for, not the phase it is still worth running in. A raid past
+   * the app's phase (`CURRENT_PHASE`) is held in `allRaids` and hidden from `sampleRaids`.
+   */
   phase: number
   zone: string
   /** Where the entrance physically is, for someone who has never walked there. */

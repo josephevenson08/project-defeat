@@ -1,5 +1,5 @@
 export type { BisList, RankedGearEntry, RankedGearSource } from './bisTypes'
-export { bisLists, bisRankingsFetchedAt, excludedByPhase, getBisListForSpec, getGuideRecommendation, requireBisList } from './bisLists'
+export { allBisLists, bisLists, bisRankingsFetchedAt, excludedByPhase, getBisListForSpec, getGuideRecommendation, requireBisList } from './bisLists'
 export type { ItemAcquisition } from './acquisition'
 export { findRaidDrop, raidDropIndexSize, resolveAcquisition } from './acquisition'
 export { parseRankedSource, UNCLASSIFIED_INSTANCES } from './rankedSource'
