@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**576 commits across 131 days**, from 2026-06-25 to 2026-12-12.
+**580 commits across 133 days**, from 2026-06-25 to 2026-12-14.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,7 +13,17 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_19 commits_
+_23 commits_
+
+### Monday 14 December — 3 commits
+
+- Plan: Day 42 re-verify (healer/tank rankings, hotfixes, summary tidy) \[skip ci\] — [`1a79eff`](https://github.com/josephevenson08/project-defeat/commit/1a79eff91cf1291c544500502d4c9c9d178e59d4)
+- Price the warlock's spell talents, cast Shadow Bolt for Destruction, charge Life Tap — [`0da90c2`](https://github.com/josephevenson08/project-defeat/commit/0da90c28ed255e1dbf7215c392a81e8d5bc084bb)
+- Docs for the warlock spell talents and Life Tap: limitations, handoff, brain — [`45d8007`](https://github.com/josephevenson08/project-defeat/commit/45d80079ccc8833683a2905b21a68ab31f366aa7)
+
+### Sunday 13 December — 1 commit
+
+- Plan: Day 41 re-verify (Phase 4 logs ranking, event check) \[skip ci\] — [`9ba6e5d`](https://github.com/josephevenson08/project-defeat/commit/9ba6e5d7bce7579988f622ac947c2a3b4e9bfb43)
 
 ### Saturday 12 December — 7 commits
 
