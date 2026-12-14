@@ -55,7 +55,7 @@ declare module "*/talentEffects.json" {
        * Buffs-tab entry `buff`, or the target debuff `debuff`. `cooldown`: a timed cooldown the estimate
        * prices at its duration over its cooldown (`classCooldowns.ts`). `utility`: nothing an estimate computes.
        */
-      kind: 'ability' | 'buff' | 'cooldown' | 'utility'
+      kind: 'ability' | 'buff' | 'cooldown' | 'spell' | 'utility'
       talentId: number
       talent: string
       spec?: string

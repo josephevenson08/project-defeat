@@ -52,7 +52,9 @@ export function getSignatureAbility(
  * or `getSignatureAbility` starts returning something different.
  */
 export function getRotationAbilities(className: TbcClass, spec: TbcSpec): readonly SignatureAbility[] {
-  return sampleSignatureAbilities.filter((ability) => ability.className === className && ability.spec === spec)
+  return sampleSignatureAbilities.filter(
+    (ability) => ability.className === className && ability.spec === spec && ability.inRotation !== false,
+  )
 }
 
 /** Every signature ability belonging to a class, in spec order. */

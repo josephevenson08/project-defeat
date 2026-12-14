@@ -85,6 +85,8 @@ import {
 } from '../../domain/talents/talentModifiers'
 import type { TalentPoints } from '../../domain/talents/talentTypes'
 import { racialPetDamageMultiplier } from '../../domain/character/applyRacialTraits'
+import { fillerCastsWithTaps, lifeTapMana, LIFE_TAP, type ManaFromTaps } from '../../domain/simulation/lifeTap'
+import { impactCoefficient, spellCritMultiplierWith, talentedSpell } from '../../domain/simulation/spellTalents'
 import type { TbcClass } from '../../domain/character/characterTypes'
 import type { CharacterProfile, CharacterRole } from '../character/characterTypes'
 import { twoHanderOccupiesOffHand } from '../../domain/gear/slotCompatibility'
@@ -138,8 +140,13 @@ function isSpellCast(ability: SignatureAbility) {
   )
 }
 
-function resolveCastProfile(character: CharacterProfile, fallbackCastTime: number): CastProfile {
-  const ability = getSignatureAbility(character.className, character.spec)
+function resolveCastProfile(
+  character: CharacterProfile,
+  fallbackCastTime: number,
+  /** The signature ability as the build casts it, talents applied (`talentedSpell`). */
+  talentedAbility?: SignatureAbility,
+): CastProfile {
+  const ability = talentedAbility ?? getSignatureAbility(character.className, character.spec)
 
   if (!ability || !isSpellCast(ability)) {
     return {
@@ -1691,12 +1698,31 @@ function abilityDamagePerCast(ability: SignatureAbility, spellPower: number) {
   return direct + (ability.periodic?.totalBaseAmount ?? 0) + spellPower * (ability.scaling.spellPowerCoefficient ?? 0)
 }
 
+/**
+ * The impact of a spell with one, which crits where its ticks do not (2026-12-14): Immolate's 332
+ * and its 0.2 of the coefficient. Before, a hybrid DoT never crit at all, which wowsims does not do:
+ * its impact takes `OutcomeFuncMagicHitAndCrit`. Only a spell that records its per-tick coefficient
+ * can be split, so one that does not keeps reading no crit.
+ */
+function impactDamage(ability: SignatureAbility, spellPower: number) {
+  if (!ability.baseAmount || !ability.periodic || ability.scaling.spellPowerCoefficientPerTick === undefined) return 0
+  return (ability.baseAmount.min + ability.baseAmount.max) / 2 + spellPower * impactCoefficient(ability)
+}
+
 function resolveCasterRotation(
   abilities: readonly SignatureAbility[],
   spellPower: number,
-  spellCritMultiplier: number,
+  /** Each spell's expected crit factor, 1 + crit chance × (crit multiplier - 1): talents make it per spell. */
+  critFactor: (ability: SignatureAbility) => number,
   hastePercent: number,
-): { dots: { name: string; dps: number }[]; filler?: { name: string; dps: number; castsPerSecond: number }; gcdShare: number } {
+  /** A warlock's mana, bought back with Life Tap (`lifeTap.ts`). Absent, mana is free. */
+  mana?: ManaFromTaps,
+): {
+  dots: { name: string; dps: number }[]
+  filler?: { name: string; dps: number; castsPerSecond: number }
+  gcdShare: number
+  tapShare: number
+} {
   /*
    * **A channel is a filler, not a maintained DoT**, and `channeled` is what separates them. You
    * re-channel Mind Flay continuously in whatever globals are spare; you do not "keep it up" the way
@@ -1727,7 +1753,8 @@ function resolveCasterRotation(
      * over 15 seconds — so `baseAmount` counts alongside the periodic total. Reading only the
      * periodic half would drop a third of that spell on the floor.
      */
-    const perApplication = abilityDamagePerCast(dot, spellPower)
+    const perApplication =
+      abilityDamagePerCast(dot, spellPower) + impactDamage(dot, spellPower) * (critFactor(dot) - 1)
 
     /*
      * The global a refresh costs, as a share of each second. An instant DoT costs its GCD; one with a
@@ -1754,11 +1781,11 @@ function resolveCasterRotation(
 
     const base = ability.baseAmount ? (ability.baseAmount.min + ability.baseAmount.max) / 2 : 0
     // Direct damage, so this one *does* crit — it is the only critable spell a Shadow priest has.
-    const perCast = (base + spellPower * (ability.scaling.spellPowerCoefficient ?? 0)) * spellCritMultiplier
+    const perCast = (base + spellPower * (ability.scaling.spellPowerCoefficient ?? 0)) * critFactor(ability)
     onCooldown.push({ name: ability.name, dps: perCast / cooldown })
   }
 
-  if (!filler) return { dots: [...resolved, ...onCooldown], gcdShare }
+  if (!filler) return { dots: [...resolved, ...onCooldown], gcdShare, tapShare: 0 }
 
   /*
    * The filler gets whatever is left of the second. Clamped at zero because a spec whose DoTs alone
@@ -1767,7 +1794,13 @@ function resolveCasterRotation(
    */
   const freeShare = Math.max(0, 1 - gcdShare)
   const castTime = Math.max(filler.castTimeSeconds, filler.gcdSeconds || 1.5) / (1 + hastePercent)
-  const castsPerSecond = castTime > 0 ? freeShare / castTime : 0
+  // The mana the maintained spells spend each second, which the taps pay for along with the filler's.
+  const fixedSpend =
+    dots.reduce((sum, dot) => sum + manaCost(dot) / dot.periodic!.durationSeconds, 0) +
+    cooldowns.reduce((sum, ability) => sum + (ability.cooldownSeconds ? manaCost(ability) / ability.cooldownSeconds : 0), 0)
+  const { castsPerSecond, tapsPerSecond } = mana
+    ? fillerCastsWithTaps(freeShare, castTime, manaCost(filler), fixedSpend, mana)
+    : { castsPerSecond: castTime > 0 ? freeShare / castTime : 0, tapsPerSecond: 0 }
 
   /*
    * A channel delivers its `periodic` total over the channel; a hard cast delivers its `baseAmount`
@@ -1785,14 +1818,19 @@ function resolveCasterRotation(
    * priest's filler is uncritable where an Affliction warlock's Shadow Bolt is not, and applying one
    * spec's rule to the other would have been wrong in whichever direction it was copied.
    */
-  const critMultiplier = filler.effectType === 'Direct Damage' ? spellCritMultiplier : 1
+  const critMultiplier = filler.effectType === 'Direct Damage' ? critFactor(filler) : 1
   const perCast = (base + spellPower * (filler.scaling.spellPowerCoefficient ?? 0)) * critMultiplier
 
   return {
     dots: [...resolved, ...onCooldown],
     filler: { name: filler.name, dps: perCast * castsPerSecond, castsPerSecond },
     gcdShare,
+    tapShare: mana ? tapsPerSecond * mana.tapSeconds : 0,
   }
+}
+
+function manaCost(ability: SignatureAbility) {
+  return ability.resource?.type === 'Mana' ? ability.resource.cost : 0
 }
 
 function calculateCasterDps(
@@ -1805,8 +1843,14 @@ function calculateCasterDps(
   buffs: ReturnType<typeof aggregateBuffEffects> = { hastePercent: 0, damageMultiplier: 0 },
   cooldowns: Required<CooldownEffect> = NO_COOLDOWNS,
   oneCharge: readonly OneChargeCooldown[] = [],
+  /** The build's talents by id, for the ones that change particular spells (`spellTalents.ts`). */
+  talentPoints: Readonly<Record<number, number>> = {},
 ): SimulationResult {
-  const cast = resolveCastProfile(character, GENERIC_NUKE_CAST_TIME)
+  // Bane, Shadow and Flame, Ruin and the rest: each spell as this build casts it.
+  const talented = (ability: SignatureAbility) => talentedSpell(ability, character.className, talentPoints)
+  const signature = getSignatureAbility(character.className, character.spec)
+  const singleTalents = signature && isSpellCast(signature) ? talented(signature) : undefined
+  const cast = resolveCastProfile(character, GENERIC_NUKE_CAST_TIME, singleTalents?.ability)
   // Arcane Power and the like, averaged: the caster's own, multiplied on the whole of their spells.
   const cooldownDamage = (1 + cooldowns.damageMultiplier) * (1 + cooldowns.spellDamageMultiplier)
   const levelDiff = target.level - PLAYER_LEVEL
@@ -1828,15 +1872,30 @@ function calculateCasterDps(
    * rotation casts Frost, so nothing is lost today.
    */
   const singleSchool = cast.ability?.spellSchool
-  const singleCritChance = spellCritChance + (singleSchool ? debuffs.schoolCritTaken[singleSchool] : 0)
+  const singleCritChance = Math.min(
+    1,
+    spellCritChance + (singleSchool ? debuffs.schoolCritTaken[singleSchool] : 0) + (singleTalents?.critChance ?? 0),
+  )
+  const singleCritMultiplier = spellCritMultiplierWith(SPELL_CRIT_DAMAGE_MULTIPLIER, singleTalents?.critBonus ?? 0)
   // Percentage haste from buffs is not rating and does not pass through the conversion: Bloodlust is
   // 30% of cast speed whatever the gear says, exactly as it is 30% of swing speed for a melee spec.
   // Icy Veins joins it the same way, averaged over its cooldown.
   const hastePercent = ratingToFraction(stats.spellHasteRating, RATING_PER_PERCENT.spellHaste) + buffs.hastePercent + cooldowns.castSpeed
   const effectiveCastTime = cast.castTimeSeconds / (1 + hastePercent)
-  const castsPerSecond = 1 / effectiveCastTime
+  // A warlock buys its mana back with Life Tap, a global each (`lifeTap.ts`); every other caster's is free.
+  const mana: ManaFromTaps | undefined =
+    character.className === 'Warlock'
+      ? {
+          manaPerTap: lifeTapMana(stats.spellPower, talentPoints[LIFE_TAP.improvedLifeTapTalentId] ?? 0),
+          tapSeconds: Math.max(1, 1.5 / (1 + hastePercent)),
+          regenPerSecond: stats.mp5 / 5,
+        }
+      : undefined
+  const singleTaps =
+    mana && cast.ability ? fillerCastsWithTaps(1, effectiveCastTime, manaCost(cast.ability), 0, mana) : undefined
+  const castsPerSecond = singleTaps ? singleTaps.castsPerSecond : 1 / effectiveCastTime
   const damagePerCast = (cast.baseAmount + stats.spellPower * cast.coefficient) * talents.spellDamageMultiplier
-  const expectedDamagePerCast = damagePerCast * (1 + singleCritChance * (SPELL_CRIT_DAMAGE_MULTIPLIER - 1))
+  const expectedDamagePerCast = damagePerCast * (1 + singleCritChance * (singleCritMultiplier - 1))
   /*
    * A buff damage multiplier scales the finished figure. School-scoped ones are still refused —
    * Sanctity Aura is Holy only and a buff has no school field — so what lands is the school-agnostic
@@ -1877,7 +1936,9 @@ function calculateCasterDps(
    */
   const schoolMultiplier = (school: SpellSchool) => talentSchoolMultiplier(school) * debuffs.schoolDamageTaken[school]
 
-  const rotationAbilities = getRotationAbilities(character.className, character.spec)
+  const talentedRotation = getRotationAbilities(character.className, character.spec).map(talented)
+  const rotationAbilities = talentedRotation.map((spell) => spell.ability)
+  const talentsOn = (name: string) => talentedRotation.find((spell) => spell.ability.name === name)
   /*
    * A rotation is "one or more maintained DoTs plus something else", not "two or more DoTs" — the
    * first version required two and quietly left Destruction on the single-ability path, where its one
@@ -1889,8 +1950,13 @@ function calculateCasterDps(
     ? resolveCasterRotation(
         rotationAbilities,
         stats.spellPower,
-        1 + spellCritChance * (SPELL_CRIT_DAMAGE_MULTIPLIER - 1),
+        (ability) => {
+          const spell = talentsOn(ability.name)
+          const multiplier = spellCritMultiplierWith(SPELL_CRIT_DAMAGE_MULTIPLIER, spell?.critBonus ?? 0)
+          return 1 + Math.min(1, spellCritChance + (spell?.critChance ?? 0)) * (multiplier - 1)
+        },
         hastePercent,
+        mana,
       )
     : undefined
 
@@ -1899,7 +1965,7 @@ function calculateCasterDps(
    * still casts something with a school. Applied here rather than inside `damagePerCast` so the two
    * paths read the multiplier from one place.
    */
-  const singleSchoolFactor = singleSchool ? schoolMultiplier(singleSchool) : 1
+  const singleSchoolFactor = (singleSchool ? schoolMultiplier(singleSchool) : 1) * (singleTalents?.damageMultiplier ?? 1)
   let dps = singleAbilityDps * singleSchoolFactor
   let casterSources: { name: string; dps: number }[] = [{ name: cast.label, dps }]
 
@@ -1934,7 +2000,7 @@ function calculateCasterDps(
           hitDamage: damagePerCast * (1 + buffs.damageMultiplier) * cooldownDamage * singleSchoolFactor,
           critChance: singleCritChance,
           hitChance: spellHitChance,
-          critMultiplier: SPELL_CRIT_DAMAGE_MULTIPLIER,
+          critMultiplier: singleCritMultiplier,
           castSeconds: effectiveCastTime,
           gcdSeconds,
           streamDps: singleAbilityDps * singleSchoolFactor,
@@ -1957,7 +2023,8 @@ function calculateCasterDps(
      */
     const schoolFactor = (name: string) => {
       const school = rotationAbilities.find((ability) => ability.name === name)?.spellSchool
-      return school ? schoolMultiplier(school) : 1
+      // And the spell's own talents: Shadow Mastery, Contagion, Emberstorm.
+      return (school ? schoolMultiplier(school) : 1) * (talentsOn(name)?.damageMultiplier ?? 1)
     }
     const dotDps =
       rotation.dots.reduce((sum, dot) => sum + dot.dps * schoolFactor(dot.name), 0) * spellHitChance * shared
@@ -1974,9 +2041,10 @@ function calculateCasterDps(
         oneChargeGain(cooldown, {
           hitDamage: abilityDamagePerCast(ability, stats.spellPower) * schoolFactor(ability.name) * shared,
           // Periodic damage does not crit in TBC, so a charge on a DoT reads no crit.
-          critChance: ability.effectType === 'Direct Damage' ? spellCritChance : 0,
+          critChance:
+            ability.effectType === 'Direct Damage' ? Math.min(1, spellCritChance + (talentsOn(ability.name)?.critChance ?? 0)) : 0,
           hitChance: spellHitChance,
-          critMultiplier: SPELL_CRIT_DAMAGE_MULTIPLIER,
+          critMultiplier: spellCritMultiplierWith(SPELL_CRIT_DAMAGE_MULTIPLIER, talentsOn(ability.name)?.critBonus ?? 0),
           castSeconds: Math.max(ability.gcdSeconds || 1.5, ability.castTimeSeconds) / (1 + hastePercent),
           gcdSeconds,
           streamDps: 0,
@@ -2010,6 +2078,10 @@ function calculateCasterDps(
       breakdown.push({ label: `${rotation.filler.name} casts per second`, value: round(rotation.filler.castsPerSecond) })
     }
     breakdown.push({ label: 'Globals spent refreshing DoTs', value: toPercent(rotation.gcdShare) })
+    if (rotation.tapShare > 0) breakdown.push({ label: 'Time spent on Life Tap', value: toPercent(rotation.tapShare) })
+  }
+  if (!rotation && mana && singleTaps && singleTaps.tapsPerSecond > 0) {
+    breakdown.push({ label: 'Time spent on Life Tap', value: toPercent(singleTaps.tapsPerSecond * mana.tapSeconds) })
   }
   breakdown.push(...chargeBreakdown)
 
@@ -2386,7 +2458,7 @@ export function calculateSimulation(
   const oneCharge = oneChargeCooldownsFor(character.className, talentPoints)
 
   if (role === 'Caster DPS')
-    return calculateCasterDps(character, stats, target, debuffs, talents, talentNote, buffs, cooldowns, oneCharge)
+    return calculateCasterDps(character, stats, target, debuffs, talents, talentNote, buffs, cooldowns, oneCharge, talentPoints)
   if (role === 'Healer') return calculateHealing(character, stats, talents, talentNote)
   if (role === 'Tank') return calculateTankSurvivability(character, gear, stats, target, talents, talentNote)
   return calculatePhysicalDps(character, gear, stats, target, debuffs, talents, talentNote, buffs, cooldowns)

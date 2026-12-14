@@ -177,6 +177,14 @@ export const warlockSignatureAbilities: readonly SignatureAbility[] = [
     effectType: 'Direct Damage',
     castTimeSeconds: 2.5,
     gcdSeconds: 1.5,
+    /*
+     * Not cast by the estimate since 2026-12-14. The Destruction talents here are wowsims'
+     * `defaultDestroTalents`, which sacrifice the Succubus for +15% Shadow, and wowsims' rotation for
+     * them is `PrimarySpell: Shadowbolt` with Immolate (`sim/warlock/presets.go` @3301fca). Casting
+     * Incinerate under that build left the sacrifice reaching nothing. Kept as the signature, and as
+     * the spell a Fire build would cast.
+     */
+    inRotation: false,
     resource: { type: 'Mana', cost: 355 },
     baseAmount: { min: 444, max: 514 },
     scaling: {
@@ -221,7 +229,27 @@ export const warlockSignatureAbilities: readonly SignatureAbility[] = [
         'Two coefficients summed, because the spell has two halves: upstream is `BaseDamageConfigMagic(332, 332, 0.2)` for the impact and `BaseDamageConfigMagicNoRoll(615/5, 0.13)` for the DoT. 0.13 across five ticks is 0.65, plus 0.2 direct, so 0.85 for the whole cast. Shadow and Flame adds up to a further 0.04 per rank to the direct half only; it is not ingested, so this is the untalented figure.',
     },
     notes:
-      'The DoT Destruction maintains, and the reason Incinerate is the filler rather than Shadow Bolt: Incinerate deals an extra 111-128 against a target that has Immolate on it. **That bonus is not modelled**, which understates Incinerate by roughly a tenth of a cast — worth stating because in this rotation the condition is always true, so it is a known one-directional gap rather than a conditional the model correctly skips. Voidheart 4-piece adds a sixth tick and is not modelled either.',
+      'The DoT Destruction maintains. Shadow Bolt is the filler since 2026-12-14 (see Incinerate). The rest of this note is from when Incinerate was: Incinerate deals an extra 111-128 against a target that has Immolate on it. **That bonus is not modelled**, which understates Incinerate by roughly a tenth of a cast — worth stating because in this rotation the condition is always true, so it is a known one-directional gap rather than a conditional the model correctly skips. Voidheart 4-piece adds a sixth tick and is not modelled either.',
   },
-
+  {
+    className: 'Warlock',
+    spec: 'Destruction',
+    name: 'Shadow Bolt',
+    spellSchool: 'Shadow',
+    spellId: 27209,
+    rank: 11,
+    requiredLevel: 69,
+    effectType: 'Direct Damage',
+    castTimeSeconds: 3.0,
+    gcdSeconds: 1.5,
+    resource: { type: 'Mana', cost: 420 },
+    baseAmount: { min: 544, max: 607 },
+    scaling: {
+      basis: 'castTime/3.5',
+      spellPowerCoefficient: 0.8571,
+      coefficientNotes: '3.0s cast / 3.5 = 0.8571, as for the Affliction and Demonology entries. Bane and Shadow and Flame are applied per build in `spellTalents.ts`.',
+    },
+    notes:
+      "Destruction's filler since 2026-12-14, after wowsims' own Destruction rotation: `PrimarySpell: Shadowbolt`, Immolate kept up (`sim/warlock/presets.go` @3301fca), for the talents this app's Destruction preset copies exactly. Listed after Incinerate so Incinerate stays the spec's signature.",
+  },
 ]

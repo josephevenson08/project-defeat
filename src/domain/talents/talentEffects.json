@@ -1121,7 +1121,7 @@
       "unit": "multiplier (flat, not per rank)",
       "flatValue": 1.15,
       "school": "Shadow",
-      "caveat": "The Succubus branch. Assigned to Shadow because Affliction, the spec that takes this, casts nothing else here.",
+      "caveat": "The Succubus branch, the one wowsims' Destruction preset takes (`Summon: Succubus, SacrificeSummon: true`). Destruction's Shadow Bolt takes it and its Immolate does not.",
       "source": "sim/warlock/warlock.go"
     },
     {
@@ -2900,22 +2900,14 @@
     },
     {
       "className": "Warlock",
-      "talent": "Improved Shadow Bolt / Ruin / Emberstorm",
+      "talent": "Improved Shadow Bolt",
       "talents": [
         {
           "talentId": 944,
           "talent": "Improved Shadow Bolt"
-        },
-        {
-          "talentId": 967,
-          "talent": "Ruin"
-        },
-        {
-          "talentId": 966,
-          "talent": "Emberstorm"
         }
       ],
-      "reason": "Per-spell and school-scoped: Improved Shadow Bolt is a Shadow vulnerability its crits leave, Ruin raises Destruction crit damage, Emberstorm Fire damage. None is in upstream talents.go, which is all this ingest reads. (This used to say no spell school was recorded anywhere; abilities record one now, and Demonic Sacrifice reads it.)"
+      "reason": "A proc: a Shadow Bolt crit leaves 20% Shadow vulnerability on the target for four hits. It needs a timeline."
     },
     {
       "className": "Warlock",
@@ -2934,39 +2926,19 @@
     },
     {
       "className": "Warlock",
-      "talent": "Improved Corruption / Empowered Corruption / Improved Curse of Agony / Contagion / Soul Siphon / Bane / Improved Immolate / Shadow and Flame / Improved Searing Pain / Shadowburn / Conflagrate / Shadowfury",
+      "talent": "Improved Corruption / Improved Curse of Agony / Soul Siphon / Improved Searing Pain / Shadowburn / Conflagrate / Shadowfury",
       "talents": [
         {
           "talentId": 1003,
           "talent": "Improved Corruption"
         },
         {
-          "talentId": 1764,
-          "talent": "Empowered Corruption"
-        },
-        {
           "talentId": 1284,
           "talent": "Improved Curse of Agony"
         },
         {
-          "talentId": 1669,
-          "talent": "Contagion"
-        },
-        {
           "talentId": 1004,
           "talent": "Soul Siphon"
-        },
-        {
-          "talentId": 943,
-          "talent": "Bane"
-        },
-        {
-          "talentId": 961,
-          "talent": "Improved Immolate"
-        },
-        {
-          "talentId": 1677,
-          "talent": "Shadow and Flame"
         },
         {
           "talentId": 965,
@@ -2985,26 +2957,18 @@
           "talent": "Shadowfury"
         }
       ],
-      "reason": "Change particular spells (Corruption's cast time and coefficient, Curse of Agony and Corruption damage, Drain Life, Shadow Bolt's and Immolate's cast time, Immolate's opening hit, Shadow Bolt's and Incinerate's coefficient, Searing Pain) or teach Shadowburn, Conflagrate or Shadowfury. TalentModifiers has no per-spell field for them, so none applies, even to the Corruption, Curse of Agony, Shadow Bolt, Incinerate and Immolate the estimates cast."
+      "reason": "Change spells no estimate prices this way, or teach ones none casts: Improved Corruption is already in Corruption's recorded instant cast (every Affliction build takes it), Improved Curse of Agony's tooltip (10% at 2) and upstream's (2% a rank, on the base damage only) disagree and no preset takes it, Soul Siphon is Drain Life, Improved Searing Pain is Searing Pain, and Shadowburn, Conflagrate and Shadowfury are spells no rotation casts. The rest of this group's talents are priced per spell in `spellTalents.ts` (2026-12-14)."
     },
     {
       "className": "Warlock",
-      "talent": "Suppression / Shadow Mastery / Devastation",
+      "talent": "Suppression",
       "talents": [
         {
           "talentId": 1005,
           "talent": "Suppression"
-        },
-        {
-          "talentId": 1042,
-          "talent": "Shadow Mastery"
-        },
-        {
-          "talentId": 981,
-          "talent": "Devastation"
         }
       ],
-      "reason": "Affliction hit, Shadow damage and Destruction crit. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write Shadow Mastery in talents.go, which is all this ingest reads, and hit and crit scoped to a tree have no field."
+      "reason": "Affliction spell hit. Hit scoped to one tree has no field."
     },
     {
       "className": "Warlock",
@@ -4157,9 +4121,73 @@
     },
     {
       "className": "Warlock",
-      "kind": "utility",
+      "kind": "spell",
+      "talentId": 943,
+      "talent": "Bane",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
+      "talentId": 1677,
+      "talent": "Shadow and Flame",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
+      "talentId": 981,
+      "talent": "Devastation",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
+      "talentId": 967,
+      "talent": "Ruin",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
+      "talentId": 961,
+      "talent": "Improved Immolate",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
+      "talentId": 966,
+      "talent": "Emberstorm",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
+      "talentId": 1042,
+      "talent": "Shadow Mastery",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
+      "talentId": 1669,
+      "talent": "Contagion",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
+      "talentId": 1764,
+      "talent": "Empowered Corruption",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Warlock",
+      "kind": "spell",
       "talentId": 1007,
-      "talent": "Improved Life Tap"
+      "talent": "Improved Life Tap",
+      "note": "It raises the mana each Life Tap returns, so the estimate spends fewer globals tapping (`lifeTap.ts`)."
     },
     {
       "className": "Warlock",

@@ -172,6 +172,12 @@ export type SignatureAbility = {
    */
   replacesMainHandSwing?: boolean
   cooldownSeconds?: number
+  /**
+   * False for a spell listed under a spec, and shown as its signature, that the spec's simulated
+   * rotation does not cast. Incinerate is the case: Destruction's best-known spell, while the
+   * Destruction build the estimate uses is wowsims' Shadow Bolt one (2026-12-14).
+   */
+  inRotation?: false
   resource?: AbilityResourceCost
   /**
    * Combo points the ability grants per use, for the three rogue fillers that build them.

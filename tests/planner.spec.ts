@@ -74,7 +74,7 @@ import { hasBossArt } from '../src/domain/raids/bossArt'
 import { parseAddonExport } from '../src/domain/builds/addonImport'
 import realExport from '../addon/verify/real-export.json' with { type: 'json' }
 import bossArtManifest from '../src/domain/raids/bossArt.json' with { type: 'json' }
-import { RATING_PER_PERCENT, effectUptime } from '../src/domain/simulation/combatConstants'
+import { RATING_PER_PERCENT, SPELL_CRIT_DAMAGE_MULTIPLIER, effectUptime } from '../src/domain/simulation/combatConstants'
 import { getBuffById, modelledBuffs, sampleBuffs, unmodelledBuffs } from '../src/domain/buffs/sampleBuffs'
 import {
   getTargetDebuffById,
@@ -512,6 +512,8 @@ import {
   unmodelledTalentsInBuild,
 } from '../src/domain/talents/talentModifiers'
 import { applyRacialTraits, racialPetDamageMultiplier } from '../src/domain/character/applyRacialTraits'
+import { fillerCastsWithTaps, lifeTapMana, LIFE_TAP } from '../src/domain/simulation/lifeTap'
+import { impactCoefficient, spellCritMultiplierWith, spellTalents, talentedSpell } from '../src/domain/simulation/spellTalents'
 import { createEmptyStats } from '../src/domain/stats/statUtils'
 import {
   averagedCooldownEffect,
@@ -6896,6 +6898,85 @@ test('Kill Command is gated on the owner’s crits, not on its own cooldown', ()
   ).toBe(false)
 })
 
+test('warlock spell talents change the spells they name, and a warlock pays for mana in Life Tap globals', () => {
+  /*
+   * The talents the ingest cannot read, because they live in wowsims' spell files rather than
+   * talents.go, priced by hand in `spellTalents.ts` (2026-12-14). Each is listed in the ingest as a
+   * `spell` talent so the caveat stops naming it, and the two lists must name the same talents.
+   */
+  const warlockTalents = getTalentData('Warlock')!.trees.flatMap((tree) => tree.talents)
+  for (const entry of spellTalents) {
+    expect(warlockTalents.find((talent) => talent.id === entry.talentId)?.name, `${entry.talent} is that talent`).toBe(entry.talent)
+  }
+  const listed = rawTalentEffects.notRead.filter((each) => each.kind === 'spell').map((each) => each.talentId)
+  expect(new Set(listed), 'the ingest lists exactly these, plus Improved Life Tap').toEqual(
+    new Set([...spellTalents.map((entry) => entry.talentId), LIFE_TAP.improvedLifeTapTalentId]),
+  )
+
+  const pointsOf = (spec: TbcSpec) => talentBuilds.builds.find((build) => build.className === 'Warlock' && build.spec === spec)!.points
+  const spell = (spec: TbcSpec, name: string, from: TbcSpec = spec) =>
+    talentedSpell(
+      sampleSignatureAbilities.find((ability) => ability.className === 'Warlock' && ability.spec === from && ability.name === name)!,
+      'Warlock',
+      pointsOf(spec),
+    )
+
+  // Destruction's Shadow Bolt: Bane's half second, Shadow and Flame's 0.2, Devastation's 5%, Ruin's doubled bonus.
+  const bolt = spell('Destruction', 'Shadow Bolt')
+  expect(bolt.ability.castTimeSeconds).toBeCloseTo(2.5, 10)
+  expect(bolt.ability.scaling.spellPowerCoefficient).toBeCloseTo(0.8571 + 0.2, 10)
+  expect(bolt.critChance).toBeCloseTo(0.05, 10)
+  expect(spellCritMultiplierWith(SPELL_CRIT_DAMAGE_MULTIPLIER, bolt.critBonus), 'Ruin: a 100% crit bonus').toBeCloseTo(2, 10)
+  expect(bolt.damageMultiplier, 'no Shadow Mastery in this build').toBe(1)
+
+  // Its Immolate: Improved Immolate on the impact only, Emberstorm on all of it, and no Shadow and Flame (the tooltip names Shadow Bolt and Incinerate).
+  const immolate = spell('Destruction', 'Immolate')
+  expect(immolate.ability.castTimeSeconds).toBeCloseTo(1.5, 10)
+  expect(impactCoefficient(immolate.ability), 'the impact carries 0.2, raised a quarter').toBeCloseTo(0.25, 10)
+  expect(immolate.ability.scaling.spellPowerCoefficient).toBeCloseTo(0.85 + 0.05, 10)
+  expect(immolate.ability.baseAmount).toEqual({ min: 415, max: 415 })
+  expect(immolate.ability.periodic, 'the DoT is untouched').toEqual(
+    sampleSignatureAbilities.find((ability) => ability.spec === 'Destruction' && ability.name === 'Immolate')!.periodic,
+  )
+  expect(immolate.damageMultiplier).toBeCloseTo(1.1, 10)
+
+  // Affliction's Corruption: Empowered Corruption's 0.36 across the six ticks, Shadow Mastery and Contagion multiplied.
+  const corruption = spell('Affliction', 'Corruption')
+  expect(corruption.ability.scaling.spellPowerCoefficient).toBeCloseTo(0.936 + 0.36, 10)
+  expect(corruption.ability.scaling.spellPowerCoefficientPerTick).toBeCloseTo(0.156 + 0.06, 10)
+  expect(corruption.damageMultiplier).toBeCloseTo(1.1 * 1.05, 10)
+  expect(spell('Affliction', 'Siphon Life').damageMultiplier, 'Contagion does not name Siphon Life').toBeCloseTo(1.1, 10)
+  expect(spell('Destruction', 'Incinerate').ability.castTimeSeconds, "Emberstorm's tenth off Incinerate").toBeCloseTo(2.25, 10)
+  expect(talentedSpell(bolt.ability, 'Mage', pointsOf('Destruction')).talents, 'another class takes none').toEqual([])
+
+  // Incinerate stays Destruction's signature, but the rotation casts wowsims' Shadow Bolt.
+  expect(getSignatureAbility('Warlock', 'Destruction')?.name).toBe('Incinerate')
+  expect(getRotationAbilities('Warlock', 'Destruction').map((ability) => ability.name).sort()).toEqual(['Immolate', 'Shadow Bolt'])
+
+  /*
+   * Life Tap: 582 and 0.8 of spell power, raised 20% by Improved Life Tap 2/2, and the filler
+   * rate that leaves. The two equations it must satisfy, checked as equations: the time adds up
+   * to the share there was, and the taps return exactly the mana spent above regeneration.
+   */
+  expect(lifeTapMana(1000, 2)).toBeCloseTo((582 + 800) * 1.2, 10)
+  const mana = { manaPerTap: 1658.4, tapSeconds: 1.5, regenPerSecond: 20 }
+  const paced = fillerCastsWithTaps(0.9, 2.5, 420, 60, mana)
+  expect(paced.castsPerSecond * 2.5 + paced.tapsPerSecond * 1.5, 'the time adds up').toBeCloseTo(0.9, 10)
+  expect(paced.tapsPerSecond * 1658.4, 'and so does the mana').toBeCloseTo(60 + paced.castsPerSecond * 420 - 20, 10)
+  expect(fillerCastsWithTaps(1, 2.5, 420, 0, { ...mana, regenPerSecond: 500 }), 'regeneration that covers it changes nothing').toEqual({
+    castsPerSecond: 0.4,
+    tapsPerSecond: 0,
+  })
+
+  // On the estimate: every warlock spec spends globals tapping, and no other caster does.
+  for (const spec of ['Affliction', 'Demonology', 'Destruction'] as const) {
+    const tapping = bestCaseSimulation('Warlock', spec, 'Caster DPS').result.breakdown.find((row) => row.label === 'Time spent on Life Tap')
+    expect(Number(tapping?.value), `${spec} taps for a tenth of the fight or so`).toBeGreaterThan(5)
+    expect(Number(tapping?.value)).toBeLessThan(20)
+  }
+  expect(bestCaseSimulation('Mage', 'Fire', 'Caster DPS').result.breakdown.some((row) => row.label === 'Time spent on Life Tap')).toBe(false)
+})
+
 test('a school multiplier reaches the spells of that school and no others', () => {
   /*
    * **The field four features were waiting on.** A school-scoped multiplier cannot be applied without
@@ -6911,7 +6992,8 @@ test('a school multiplier reaches the spells of that school and no others', () =
 
   expect(schoolOf('Druid', 'Balance', 'Starfire'), 'Starfire is Arcane, not Nature').toBe('Arcane')
   expect(schoolOf('Shaman', 'Elemental', 'Lightning Bolt'), 'Lightning Bolt is Nature').toBe('Nature')
-  expect(schoolOf('Warlock', 'Destruction', 'Incinerate')).toBe('Fire')
+  expect(schoolOf('Warlock', 'Destruction', 'Immolate')).toBe('Fire')
+  expect(schoolOf('Warlock', 'Destruction', 'Shadow Bolt'), "Destruction's filler since 2026-12-14").toBe('Shadow')
   expect(schoolOf('Warlock', 'Affliction', 'Corruption')).toBe('Shadow')
   expect(schoolOf('Mage', 'Frost', 'Frostbolt')).toBe('Frost')
   expect(schoolOf('Paladin', 'Protection', 'Consecration'), 'Holy, and on the tank spec').toBe('Holy')
@@ -6929,22 +7011,27 @@ test('a school multiplier reaches the spells of that school and no others', () =
   /*
    * **Applied per spell, not to the total**, which is the point of having the school at all. An
    * Affliction warlock casts nothing but Shadow, so every row moves; a Destruction warlock casts
-   * nothing but Fire, so a Shadow multiplier moves none of them. That second half is the assertion
-   * with teeth — folding the multiplier into the shared term would pass the first and fail this.
+   * Shadow Bolt and a Fire Immolate, so the bolt moves and the Immolate does not. That second half
+   * is the assertion with teeth — folding the multiplier into the shared term would move both.
+   * (Until 2026-12-14 Destruction cast Incinerate, so nothing of it moved at all, and the sacrifice
+   * its own talents take reached nothing.)
    */
-  const read = (spec: TbcSpec, points: Record<number, number>) => {
+  const simulate = (spec: TbcSpec, points: Record<number, number>) => {
     const character: CharacterProfile = { faction: 'Alliance', race: 'Gnome', className: 'Warlock', spec }
     const gear = normalizeGearForCharacter(defaultGear, 'Warlock', spec)
-    const sim = calculateSimulation(character, gear, calculateStats(character, gear), 'Caster DPS', [], undefined, points)
-    return sim.scoreExact
+    return calculateSimulation(character, gear, calculateStats(character, gear), 'Caster DPS', [], undefined, points)
   }
+  const read = (spec: TbcSpec, points: Record<number, number>) => simulate(spec, points).scoreExact
+  const source = (spec: TbcSpec, points: Record<number, number>, name: string) =>
+    simulate(spec, points).damageSources.find((each) => each.name === name)!.dps
 
   expect(read('Affliction', sacrifice) / read('Affliction', {}), 'every Affliction spell is Shadow').toBeCloseTo(
     1.15,
     4,
   )
-  expect(read('Destruction', sacrifice), 'a Shadow bonus cannot reach a Fire spec').toBeCloseTo(
-    read('Destruction', {}),
+  expect(source('Destruction', sacrifice, 'Shadow Bolt') / source('Destruction', {}, 'Shadow Bolt'), 'the Shadow Bolt takes it').toBeCloseTo(1.15, 6)
+  expect(source('Destruction', sacrifice, 'Immolate'), 'a Shadow bonus cannot reach a Fire spell').toBeCloseTo(
+    source('Destruction', {}, 'Immolate'),
     6,
   )
 

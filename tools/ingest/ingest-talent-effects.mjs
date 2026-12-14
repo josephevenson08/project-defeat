@@ -1242,7 +1242,7 @@ const WARLOCK_DEMON_EXTRACTORS = [
     re: /Warlock_Options_Succubus:\s*warlock\.PseudoStats\.ShadowDamageDealtMultiplier \*= ([\d.]+)/,
     value: (m) => Number(m[1]),
     flat: true,
-    caveat: 'The Succubus branch. Assigned to Shadow because Affliction, the spec that takes this, casts nothing else here.',
+    caveat: "The Succubus branch, the one wowsims' Destruction preset takes (`Summon: Succubus, SacrificeSummon: true`). Destruction's Shadow Bolt takes it and its Immolate does not.",
   },
 
   {
@@ -1269,22 +1269,33 @@ const WARLOCK_DEMON_EXTRACTORS = [
 const WARLOCK_SKIPPED = [
   [['Master Demonologist'], 'Gated on which demon is summoned. Only the Felguard is modelled, and it does not read this bonus yet.'],
   [['Fel Intellect', 'Fel Stamina'], 'Both land on Mana and Health, which StatBlock has no field for. Fel Stamina also multiplies Stamina, which is expressible now that talents reach the stat pipeline; not yet ingested.'],
-  [['Improved Shadow Bolt', 'Ruin', 'Emberstorm'], 'Per-spell and school-scoped: Improved Shadow Bolt is a Shadow vulnerability its crits leave, Ruin raises Destruction crit damage, Emberstorm Fire damage. None is in upstream talents.go, which is all this ingest reads. (This used to say no spell school was recorded anywhere; abilities record one now, and Demonic Sacrifice reads it.)'],
+  [['Improved Shadow Bolt'], 'A proc: a Shadow Bolt crit leaves 20% Shadow vulnerability on the target for four hits. It needs a timeline.'],
   [['Soul Leech', 'Nightfall'], 'Proc-driven, needing a timeline.'],
-  [['Improved Corruption', 'Empowered Corruption', 'Improved Curse of Agony', 'Contagion', 'Soul Siphon', 'Bane', 'Improved Immolate', 'Shadow and Flame', 'Improved Searing Pain', 'Shadowburn', 'Conflagrate', 'Shadowfury'], "Change particular spells (Corruption's cast time and coefficient, Curse of Agony and Corruption damage, Drain Life, Shadow Bolt's and Immolate's cast time, Immolate's opening hit, Shadow Bolt's and Incinerate's coefficient, Searing Pain) or teach Shadowburn, Conflagrate or Shadowfury. TalentModifiers has no per-spell field for them, so none applies, even to the Corruption, Curse of Agony, Shadow Bolt, Incinerate and Immolate the estimates cast."],
-  [['Suppression', 'Shadow Mastery', 'Devastation'], "Affliction hit, Shadow damage and Destruction crit. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write Shadow Mastery in talents.go, which is all this ingest reads, and hit and crit scoped to a tree have no field."],
+  [['Improved Corruption', 'Improved Curse of Agony', 'Soul Siphon', 'Improved Searing Pain', 'Shadowburn', 'Conflagrate', 'Shadowfury'], "Change spells no estimate prices this way, or teach ones none casts: Improved Corruption is already in Corruption's recorded instant cast (every Affliction build takes it), Improved Curse of Agony's tooltip (10% at 2) and upstream's (2% a rank, on the base damage only) disagree and no preset takes it, Soul Siphon is Drain Life, Improved Searing Pain is Searing Pain, and Shadowburn, Conflagrate and Shadowfury are spells no rotation casts. The rest of this group's talents are priced per spell in `spellTalents.ts` (2026-12-14)."],
+  [['Suppression'], 'Affliction spell hit. Hit scoped to one tree has no field.'],
   [['Improved Imp', 'Improved Sayaad', 'Improved Firebolt', 'Improved Lash of Pain', 'Demonic Knowledge'], "Strengthen demons other than the Felguard, the only demon modelled, or grant spell power from the active demon's Stamina and Intellect, which nothing here tracks. Improved Imp also raises Blood Pact, which the Buffs tab carries at its untalented value."],
   [['Demonic Aegis', 'Master Conjuror'], 'A stronger Fel Armor, and stronger Firestone and Spellstone, none of which is modelled.'],
   [['Malediction'], 'Raises Curse of the Elements to 13%, and the Buffs tab carries the untalented 10%.'],
   [['Demonic Resilience', 'Soul Link', 'Nether Protection'], 'Survival: the chance to be crit, damage shared with the demon, immunity after a spell hit. A damage dealer has no incoming-damage stream here.'],
 ]
 
+/*
+ * Priced per spell in `spellTalents.ts` (2026-12-14): read from the pinned spell files, which this
+ * ingest does not read, so listed here to keep them out of the caveat. Improved Life Tap is priced in
+ * `lifeTap.ts` with the taps it changes.
+ */
+const WARLOCK_SPELL_TALENTS = ['Bane', 'Shadow and Flame', 'Devastation', 'Ruin', 'Improved Immolate', 'Emberstorm', 'Shadow Mastery', 'Contagion', 'Empowered Corruption']
+
 const WARLOCK_NOT_READ = {
+  spell: [
+    ...WARLOCK_SPELL_TALENTS.map((talent) => ({ talent, note: 'It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`).' })),
+    { talent: 'Improved Life Tap', note: 'It raises the mana each Life Tap returns, so the estimate spends fewer globals tapping (`lifeTap.ts`).' },
+  ],
   ability: [{ talent: 'Siphon Life', spec: 'Affliction' }, { talent: 'Unstable Affliction', spec: 'Affliction' }, { talent: 'Summon Felguard', spec: 'Demonology' }],
   // A one-charge cooldown, priced as one better cast per use in `classCooldowns.ts` (2026-12-12).
   cooldown: [{ talent: 'Amplify Curse', spec: 'Affliction', note: 'A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Curse of Agony at half again its damage.' }],
   buff: [],
-  utility: ['Improved Life Tap', 'Dark Pact', 'Cataclysm', 'Improved Curse of Weakness', 'Improved Drain Soul', 'Fel Concentration', 'Grim Reach', 'Shadow Embrace', 'Curse of Exhaustion', 'Improved Howl of Terror', 'Improved Healthstone', 'Improved Health Funnel', 'Improved Voidwalker', 'Fel Domination', 'Master Summoner', 'Improved Subjugate Demon', 'Mana Feed', 'Aftermath', 'Intensity', 'Destructive Reach', 'Pyroclasm'],
+  utility: ['Dark Pact', 'Cataclysm', 'Improved Curse of Weakness', 'Improved Drain Soul', 'Fel Concentration', 'Grim Reach', 'Shadow Embrace', 'Curse of Exhaustion', 'Improved Howl of Terror', 'Improved Healthstone', 'Improved Health Funnel', 'Improved Voidwalker', 'Fel Domination', 'Master Summoner', 'Improved Subjugate Demon', 'Mana Feed', 'Aftermath', 'Intensity', 'Destructive Reach', 'Pyroclasm'],
 }
 
 const CLASSES = [
@@ -1385,7 +1396,7 @@ for (const entry of CLASSES) {
     skippedAll.push({ className: entry.className, talent: label, talents, reason })
   }
 
-  for (const kind of ['ability', 'buff', 'cooldown', 'utility']) {
+  for (const kind of ['ability', 'buff', 'cooldown', 'spell', 'utility']) {
     for (const listed of entry.notRead[kind] ?? []) {
       const { talent: name, ...rest } = typeof listed === 'string' ? { talent: listed } : listed
       const talent = talentsByName.get(name)
@@ -1453,4 +1464,4 @@ for (const e of effects) {
   console.log(`  ${e.className.padEnd(8)} ${e.talent.padEnd(34)} ${e.kind.padEnd(26)} ${value}`)
 }
 console.log(`\nskipped ${skippedAll.length} talent groups across ${CLASSES.length} classes; see "skipped" in the JSON for why each one.`)
-console.log(`not read: ${notReadAll.length} talents (${['ability', 'buff', 'cooldown', 'utility'].map((kind) => `${notReadAll.filter((each) => each.kind === kind).length} ${kind}`).join(', ')}).`)
+console.log(`not read: ${notReadAll.length} talents (${['ability', 'buff', 'cooldown', 'spell', 'utility'].map((kind) => `${notReadAll.filter((each) => each.kind === kind).length} ${kind}`).join(', ')}).`)

@@ -228,11 +228,11 @@ const PLAIN_SKIP: Record<string, string> = {
   'Priest|Improved Power Word: Fortitude / Improved Divine Spirit': UNTALENTED_BUFF,
   'Warlock|Master Demonologist': "It depends on which demon you have out, and the simulator doesn't read it yet.",
   'Warlock|Fel Intellect / Fel Stamina': "It raises mana and health, which the simulator doesn't use for a damage dealer.",
-  'Warlock|Improved Shadow Bolt / Ruin / Emberstorm': "It changes particular spells or schools, and the simulator doesn't read those bonuses from Warlock talents yet.",
+  'Warlock|Improved Shadow Bolt': "It procs, and the simulator doesn't play the fight out moment by moment.",
   'Warlock|Soul Leech / Nightfall': "It procs, and the simulator doesn't play the fight out moment by moment.",
-  'Warlock|Improved Corruption / Empowered Corruption / Improved Curse of Agony / Contagion / Soul Siphon / Bane / Improved Immolate / Shadow and Flame / Improved Searing Pain / Shadowburn / Conflagrate / Shadowfury':
+  'Warlock|Improved Corruption / Improved Curse of Agony / Soul Siphon / Improved Searing Pain / Shadowburn / Conflagrate / Shadowfury':
     PARTICULAR_SPELLS,
-  'Warlock|Suppression / Shadow Mastery / Devastation': "It changes one school or tree of spells, and the simulator doesn't read those bonuses from Warlock talents yet.",
+  'Warlock|Suppression': "It changes one tree's spell hit, and the simulator has nowhere to put that yet.",
   'Warlock|Improved Imp / Improved Sayaad / Improved Firebolt / Improved Lash of Pain / Demonic Knowledge':
     "It strengthens a demon other than the Felguard, or reads your demon's stats, and the simulator models only the Felguard's damage.",
   'Warlock|Demonic Aegis / Master Conjuror': "Its armor or stone bonus isn't read from talents yet.",
@@ -270,6 +270,9 @@ export function talentSimStatus(className: TbcClass, talent: Talent, rank: numbe
   }
   const skipped = skippedById.get(talent.id)
   if (skipped) return { kind: 'skip', text: `Not simulated: ${skipped}` }
+  if (notRead?.kind === 'spell') {
+    return { kind: 'ability', text: notRead.note ?? 'It changes particular spells, and the simulator prices it on each spell it changes.' }
+  }
   if (notRead?.kind === 'cooldown') {
     return {
       kind: 'ability',

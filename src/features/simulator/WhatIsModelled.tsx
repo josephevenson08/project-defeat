@@ -49,7 +49,7 @@ export function WhatIsModelled() {
                 Multi-ability rotations cover {rotationCoverage.multi} specs of {specs}:
               </strong>{' '}
               Arms and Fury press three buttons each; Affliction keeps four DoTs under a Shadow Bolt filler; Shadow keeps two DoTs up with
-              Mind Blast and Mind Flay; Destruction keeps Immolate and fills with Incinerate.
+              Mind Blast and Mind Flay; Destruction keeps Immolate and fills with Shadow Bolt, as wowsims&apos; Destruction build does.
             </li>
             <li>Retribution&apos;s Holy damage, faction-split: Seal of Blood is Horde-only in Phase 2. Holy damage is not reduced by armor.</li>
             <li>Windfury Weapon for Enhancement, as a proc on the main-hand swing (the main hand is assumed to carry the imbue).</li>
@@ -71,13 +71,15 @@ export function WhatIsModelled() {
               damage taken is pinned at 0.
             </li>
             <li>
-              No mana-costed ability is capped by mana; the breakdown reports the mana a second it spends instead. Aspect of the Viper,
-              Judgement of Wisdom, Shamanistic Rage and potions are unmodelled.
+              No mana-costed ability is capped by mana; the breakdown reports the mana a second it spends instead. A warlock is the
+              exception: what it spends above its regeneration comes back through Life Tap, and each tap costs a global. Aspect of the
+              Viper, Judgement of Wisdom, Shamanistic Rage and potions are unmodelled.
             </li>
             <li>Caster estimates model their signature spells only: no cooldowns, procs, downranking or multi-spell priority.</li>
             <li>
-              A named list of talent groups is still refused; per-spell effects such as Ignite, Shadow Weaving and Ruin lead it. Expect a
-              talented estimate to read low, casters most.
+              A named list of talent groups is still refused; per-spell effects such as Ignite, Shadow Weaving and every &ldquo;Improved
+              &lt;nuke&gt;&rdquo; lead it. The warlock&apos;s are priced (Bane, Ruin, Shadow Mastery and the rest). Expect a talented
+              estimate to read low, casters most.
             </li>
             <li>No multi-iteration variance and no result charts, so every number is a point estimate.</li>
             <li>Bestial Wrath and Mangle are still missing; Flametongue and Elemental Weapons are not applied.</li>
