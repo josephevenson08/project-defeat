@@ -26,16 +26,16 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 **What changed since Day 14** (full detail is in the Daily log):
 
-| Topic | Where it stands on 2026-12-14 (Day 42) |
+| Topic | Where it stands on 2026-12-15 (Day 43) |
 | --- | --- |
-| Verdicts | Unchanged in every run from Day 16 to Day 42: go for Track A only. |
+| Verdicts | Unchanged in every run from Day 16 to Day 43: go for Track A only. **Day 43: Track A packages 1 to 3 are already in `main`** (commits `414301a`, `3556809`, `ea3af58`, 2026-12-14, by the owner): `src/domain/phase.ts` holds `CURRENT_PHASE` (still 2) and the five-phase table, lists and raids are keyed by phase, and the catalogue was spot-checked. So question 22 is answered by action, and question 21 by the fact they went to `main`. Tracks B and C are untouched. |
 | Sunwell | Dated by Blizzard (Day 34): **2027-01-14, 3:00 PM Pacific**. Six-boss raid with no attunement, Magisters' Terrace, Isle of Quel'Danas, Arena Season 4 from 01-19. That is **31 days** from today, and would be the third content update the app misses. No Sunwell PTR or patch notes have been found. |
 | Phase naming | Three schemes exist for the same content (see "Naming"); this affects question 6. |
 | Item data | All 24 guides have one Phase 4 gear list read (20 Wowhead, 4 Warcraft Tavern; Day 39). Loot and badge lists have been read once each (Days 24 and 25). These were hand reads, not a repeatable ingest. |
 | Missing items in today's app | At least 16 reissued holiday items (Brewfest, Midsummer, Hallow's End) are not in the catalogue (question 31). |
 | Phase ceiling gaps in today's app | Gems skip the Phase 2 ceiling (Day 29, questions 27 and 28); consumables and buffs have no phase field (Day 30, question 29). Any fix needs your go. |
 | Tier lists and logs | A Phase 4 DPS ranking built on logs exists (Warcraft Tavern, Day 41). No Phase 4 healer or tank ranking with logs has been found (Day 42). Wowhead's DPS and tank letters have only been read as old Phase 3 copies. |
-| Hotfixes | No TBC entry after 2026-10-27 has been seen. Not every post's body could be read. |
+| Hotfixes | (Day 43: the 2026-12-09 hotfix post lists Burning Crusade Classic in its intro but has no TBC entries.) No TBC entry after 2026-10-27 has been seen. Not every post's body could be read. |
 
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), a Wowhead Phase 4 list for 4 of the app's 24 guides (Day 39; those four have a Tavern list only) and every Phase 3 list, Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (the copies read say Phase 3 and may be stale, Day 38), a Phase 4 healer or tank ranking outside Wowhead (Day 42), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
@@ -2617,3 +2617,35 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Icy Veins healer and tank rankings (not usable): https://www.icy-veins.com/tbc-classic/healer-rankings-tier-list-for-tbc-classic , https://www.icy-veins.com/tbc-classic/tank-rankings-tier-list-for-tbc-classic
 - Wowhead news, Sunwell announced: https://www.wowhead.com/tbc/news/fury-of-the-sunwell-patch-announced-for-tbc-anniversary-384068
 - Gamertag Mythras, Sunwell (low weight): https://gamertagmythras.com/blog/world-of-warcraft/wow-tbc-anniversary-fury-of-the-sunwell
+
+### Day 43: 2026-12-15
+
+**Done**
+- Re-verify run. Fetched and reset to `origin/main` (`76e523d`). `add_repo` and `register_repo_root` were not offered and not needed.
+- Did yesterday's list: a Sunwell PTR search, a hotfix check, and a second read of Zul'Aman loot.
+- Repo, read-only: read `src/domain/phase.ts` and the stat lists of the three newest Track A commits. No tests or ingest scripts run.
+
+**Learned**
+- **Track A packages 1 to 3 have been implemented** (2026-12-14, commits `414301a`, `3556809`, `ea3af58`, all by the owner). `phase.ts` now has `CURRENT_PHASE = 2`, a `PHASES` table of five entries (Sunwell dated 2027-01-14) and `PhaseId` 1 to 5 matching wowsims numbering. Raid types, tier lists and builds carry a phase. Gems, enchants and consumables are still not gated (questions 27 to 29). The plan had said "no implementation until the owner says go"; the owner has evidently started on Track A. The summary at the top now says so.
+- Still no Sunwell PTR or patch notes. Warcraft Tavern (2026-12-03) agrees with Blizzard on 2027-01-14, 3 PM Pacific, six bosses, no attunement, Tier 6 remainder, Season 4 on 01-19, and says nothing on a PTR, a patch number or Wrath.
+- Blizzard's 2026-12-09 hotfix post (stored copy) has no Burning Crusade Classic entries; its listed content is all Midnight.
+- Timesaver (page dated 2026-10-19, low trust) gives a second read of Zul'Aman: animal bosses 128 to 132, Malacrass 128 to 133 (Hex Shrunken Head, Tome of Diabolic Remedy, Hood of Hexing), Zul'jin 133 to 138 (Jin'rohk, Blade of Twisted Visions, Dark Blessing, Berserker's Call, Ancient Aqir Artifact), timed chests 128, 132 and 141 (rings). It agrees with the 3-day lockout, badges on every boss, epic gems in Magtheridon's sack, and G'eras gaining Nether Vortex. It has no item ids.
+- Warcraft Tavern's Zul'Aman loot tool page loads with an empty table, so it is no source.
+
+**Corrections**
+- The plan's top summary still read as if nothing had been built. Updated.
+
+**Still unsure**
+- Zul'Aman item ids and levels beyond the Timesaver list (Timesaver is still a fan site, so this is a second read, not a confirmation); Phase 4 tank letters and current DPS letters; the Phase 4 logs partition; Horseman helm and other rings; what 281912 is; all Phase 3 lists; Sunwell PTR and loot; older raids' attunements; the two disputed badge items.
+- Whether Track A's test suite is green after the three commits (not run here).
+
+**Next (Day 44)**
+- Check Track A against the plan's acceptance checks (read-only) and note any gap. One Sunwell PTR search. Look for a Wowhead or Blizzard source to confirm the Zul'Aman item levels.
+
+## Sources (Day 43)
+
+- Warcraft Tavern, Sunwell date (2026-12-03): https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-releases-january-14-for-tbc-anniversary/
+- Blizzard hotfixes (2026-12-09): https://worldofwarcraft.blizzard.com/news/24315749
+- Warcraft Tavern Zul'Aman loot tool (empty): https://www.warcrafttavern.com/tbc/tools/loot/zone/zulaman/
+- Timesaver, Zul'Aman loot ranked (low trust): https://timesaver.gg/blog/tbc-anniversary-zulaman-loot-ranked
+- Repo commits `414301a`, `3556809`, `ea3af58` (read-only).
