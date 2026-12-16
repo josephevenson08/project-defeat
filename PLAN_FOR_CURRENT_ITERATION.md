@@ -12,24 +12,26 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 ## Go/no-go summary (Day 14, 2026-11-16; kept current by later runs)
 
-**Short answer: GO for Track A only (packages 1 to 3). NO-GO for the data packages (4 to 7) and the switch-on (8).**
+**Short answer (Day 44, 2026-12-16): Track A (packages 1 to 3) is built and mostly passes its checks. Still NO-GO for the data packages (4 to 7) and the switch-on (8). New: the Sunwell test realm (PTR) opened on 2026-12-15.**
 
 | Part of the job | Verdict | Why |
 | --- | --- | --- |
-| Track A: one phase module, type room for T6 / Zul'Aman / badges, catalogue spot-check (packages 1 to 3) | **Go** | Needs no Wowhead access and changes nothing players see. The suite stays green with the value still 2. Rough size: a few days. |
+| Track A: one phase module, type room for T6 / Zul'Aman / badges, catalogue spot-check (packages 1 to 3) | **Done** | In `main` since 2026-12-14. Two small gaps (see "Track A check" below); value is still 2. |
 | Track B: Hyjal, Black Temple and Zul'Aman loot, G'eras badge gear, Phase 3/4 rankings, tier lists and logs (packages 4 to 7) | **No-go** | The main blocker is a repeatable, approved way to get the data: Wowhead has refused the ingest scripts and the catalogue has no drop-source field (questions 10, 19). Updated Day 26: a loot or item list has been read for each new raid and G'eras (mixed trust, Days 24 and 25), and current Wowhead Phase 4 gear lists have now been read for 4 specs. Day 38: 19 of the 24 guides have now been read (5 unread), but one-off page reads are not an ingest, no source is chosen, and the current DPS and tank tier letters are not confirmed. Day 39: all 24 guides now have one list read (20 Wowhead, 4 Tavern); the blocker is the same. |
 | Track C: raise the ceiling and rewrite tests (package 8) | **No-go** | Depends on Track B. Raising the ceiling early would show Phase 3/4 gear with no rankings, raids or tier lists to match. |
 
-**What the owner needs to decide first, in this order:** 21 (branch or `main`), 22 (start Track A now), then 10 and 19 (how the data gets in; the biggest unlock), then 1, 2, 14, 17 (scope), then 23 (date or a smaller first release).
+**What the owner needs to decide first, in this order:** (21 and 22 are answered by the Track A commits) 10 and 19 (how the data gets in; the biggest unlock), then 1, 2, 14, 17 (scope), then 23 (date or a smaller first release).
 
-**What is solid (two or more sources, or Blizzard directly):** Phase 3 went live 2026-08-27; the Zul'Aman update went live 2026-10-22 (Blizzard calls it "The Gods of Zul'Aman", no phase number); Hyjal and Black Temple lost their attunements; Zul'Aman is 10-player with six bosses; Badges of Justice drop in the TBC raids and G'eras sells gear for them; the 2.5.5 PTR notes show no class or balance change, so the simulator looks unaffected beyond data; the repo already holds 540 phase-3 and 137 phase-4 items from the wowsims snapshot.
+**What is solid (two or more sources, or Blizzard directly):** Phase 3 went live 2026-08-27; the Zul'Aman update went live 2026-10-22 (Blizzard calls it "The Gods of Zul'Aman", no phase number); Hyjal and Black Temple lost their attunements; Zul'Aman is 10-player with six bosses; Badges of Justice drop in the TBC raids and G'eras sells gear for them; the 2.5.5 PTR notes show no class or balance change, so the simulator looks unaffected by patches up to now beyond data (the Sunwell PTR patch has no notes read yet, Day 44); the repo already holds 540 phase-3 and 137 phase-4 items from the wowsims snapshot.
 
 **What changed since Day 14** (full detail is in the Daily log):
 
-| Topic | Where it stands on 2026-12-15 (Day 43) |
+| Topic | Where it stands on 2026-12-16 (Day 44) |
 | --- | --- |
 | Verdicts | Unchanged in every run from Day 16 to Day 43: go for Track A only. **Day 43: Track A packages 1 to 3 are already in `main`** (commits `414301a`, `3556809`, `ea3af58`, 2026-12-14, by the owner): `src/domain/phase.ts` holds `CURRENT_PHASE` (still 2) and the five-phase table, lists and raids are keyed by phase, and the catalogue was spot-checked. So question 22 is answered by action, and question 21 by the fact they went to `main`. Tracks B and C are untouched. |
-| Sunwell | Dated by Blizzard (Day 34): **2027-01-14, 3:00 PM Pacific**. Six-boss raid with no attunement, Magisters' Terrace, Isle of Quel'Danas, Arena Season 4 from 01-19. That is **31 days** from today, and would be the third content update the app misses. No Sunwell PTR or patch notes have been found. |
+| Sunwell | Dated by Blizzard (Day 34): **2027-01-14, 3:00 PM Pacific**. Six-boss raid with no attunement, Magisters' Terrace, Isle of Quel'Danas, Arena Season 4 from 01-19. That is **29 days** from 2026-12-16, and would be the third content update the app misses. **Day 44: the Sunwell PTR opened on 2026-12-15** (Blizzard forum thread and Warcraft Tavern). No development notes have been read, so class or balance changes in the final patch are unknown. |
+| Track A check (Day 44) | All three packages meet their checks except two small points: phase wording is still typed as "Phase 2" in 19 screen files, plus one `raid.phase === 2` test (check 1d), and the phase list has no separate label or ceiling field (1a). Nothing is wrong for players today; it matters at switch-on. The live deploy of 12-14 succeeded (type check, lint, build; the browser test suite was not run here). See "Day 44 additions: Track A check". |
+| Healing figures (found by package 3) | Healing gear in **today's app** shows healing too high (catalogue healing = tooltip healing plus spell damage). Recorded in `docs/known-limitations.md`; see new question 32. |
 | Phase naming | Three schemes exist for the same content (see "Naming"); this affects question 6. |
 | Item data | All 24 guides have one Phase 4 gear list read (20 Wowhead, 4 Warcraft Tavern; Day 39). Loot and badge lists have been read once each (Days 24 and 25). These were hand reads, not a repeatable ingest. |
 | Missing items in today's app | At least 16 reissued holiday items (Brewfest, Midsummer, Hallow's End) are not in the catalogue (question 31). |
@@ -69,7 +71,7 @@ fan sites or a single source under "Unverified" until a second source agrees; an
 | --- | --- |
 | What the app targets | TBC Classic Anniversary **Phase 2** (Karazhan, Gruul, Magtheridon, SSC, Tempest Keep). `src/domain/phase.ts` sets `CURRENT_PHASE = 2`. |
 | What the game is on | **Phase 3** (Black Temple and Mount Hyjal) went live 2026-08-27. The **Zul'Aman / catch-up update went live 2026-10-22**. Fan sites call it Phase 3.5 or Phase 4. The owner calls it Phase 4. |
-| Next in the game | **Fury of the Sunwell (called Phase 5 by the plan and wowsims, "Phase 4" by Blizzard Watch), live 2027-01-14, 3:00 PM Pacific.** Day 34: Blizzard's own post (dated December 3) gives the date; Blizzard Watch and Warcraft Tavern agree. It adds the Sunwell Plateau (no attunement), Magisters' Terrace, the Isle of Quel'Danas and Arena Season 4 (starts 2027-01-19). Earlier days' "Autumn 2026", "before Winter" and "December 2026" were estimates and are superseded. |
+| Next in the game | **Fury of the Sunwell (called Phase 5 by the plan and wowsims, "Phase 4" by Blizzard Watch), live 2027-01-14, 3:00 PM Pacific.** Day 34: Blizzard's own post (dated December 3) gives the date; Blizzard Watch and Warcraft Tavern agree. It adds the Sunwell Plateau (no attunement), Magisters' Terrace, the Isle of Quel'Danas and Arena Season 4 (starts 2027-01-19). Day 44: its PTR opened 2026-12-15. Earlier days' "Autumn 2026", "before Winter" and "December 2026" were estimates and are superseded. |
 | How far behind the app is | Two content updates. The item catalogue already holds wowsims-tagged Phase 3, 4 and 5 items (see "Coupling inventory"), but rankings, raids, loot tables and tier lists do not. |
 | Ready to implement? | **No.** Day 4 found that Hyjal and Black Temple loot cannot be linked to bosses from data already in the repo. Day 5 got a token-to-boss mapping, but only from a 2019 wiki page about the original game, and Blizzard's own Phase 3 post is still unread. Day 6: Zul'Aman loot and the G'eras badge-gear list could not be read at all (fetches refused again), so the badge-gear and Zul'Aman item scope is still unknown. See "Raid data inventory (Day 4)", "Tier 6, tokens and gems (Day 5)" and "Zul'Aman and badge gear (Day 6)". Day 7: BiS lists for Phase 3 and 4 do exist on three sites, but the one Icy Veins page read is a 2022 original-game page, Wowhead's were refused, and the ingest's Wowhead URL scheme does not match the Phase 3/4 pages (see "BiS sources (Day 7)"). Day 8: no class, spell, talent or balance change was found in Blizzard's 2.5.5 PTR notes or the Zul'Aman post, so the simulator looks unaffected by game updates beyond data (see "Anniversary mechanics (Day 8)"). Day 9: Blizzard's Phase 3 post was finally read; it confirms the Hyjal/Black Temple attunement facts and the Phase 3 rep and gem sources, and the repo already holds 35 Epic phase-3 gems. See "Attunements, reputations and consumables (Day 9)". Day 10: the Spec Tier Lists tab runs on three Wowhead pages and a Phase 2 Warcraft Logs table; Wowhead's current tier letters could not be read, and the only Anniversary Phase 3 list found is a low-trust boosting site. See "Tier lists and logs data (Day 10)". Day 11: the suite is **431 to 434 tests, not 340**, and the redesign port is **finished** (steps 0 to 7, last on 2026-10-25), so the plan's old "port steps 4 to 7 are planned" was wrong. About 90 tests carry Phase 2 text, and several check numbers that will change when the ceiling rises. See "Test and docs impact (Day 11)". Day 12: risks, a nine-package order and effort ranges are drafted (about 3 to 8 weeks depending on data access, plus 1 to 3 for a switcher). Packages 1 to 3 (phase module, types, catalogue check) need no Wowhead access and change nothing visible; the data packages wait on open questions 10 and 19. See "Risks, effort and work packages (Day 12)". Day 13: implementation plan v1 written (three tracks, five gates, acceptance checks for nine packages); packages 1 to 3 can start on the owner's go, the data packages still cannot. See "Implementation plan v1 (Day 13)". Day 14: go/no-go review done; see the "Go/no-go summary" at the top. Go for packages 1 to 3 only; Sunwell still undated in every source read. Day 26: Wowhead Phase 4 gear lists for 4 specs and all three tier pages were read (see "Day 26 additions"); verdicts unchanged. Day 27: a fifth Phase 4 list (Priest healing) was read and the Tier 6 tags were checked in the catalogue (see "Day 27 additions"); verdicts unchanged. Day 28: Wowhead did not load; four Tavern pages gave summary-only picks, and the missing-item counts from Days 26 and 27 were corrected (see "Day 28 additions"). Day 29: a repo audit found that gems skip the Phase 2 ceiling (see "Day 29 additions: gems and enchants"); no new item or ranking data. |
 
@@ -505,6 +507,12 @@ Read on 2026-12-05. No repo files were read beyond this plan, and nothing was ru
 - Of the 16 level-128 phase-3 items from Day 23, 14 are on this list and Life-step Belt is on Day 24's Zul'Aman chest list. Only **Footwraps of Wild Encroachment (33582)** is still unplaced.
 - A ceiling of 3 would show the 14 phase-3 badge items too early (and the five relics already show under 2). Package 3 now has a concrete correction list to check: 21 badge items plus Life-step Belt. No data was changed.
 - **The 137 phase-4 records:** 72 are Zul'Aman drops (Day 24) and 59 are on this badge list. This assumes no item is on both. That leaves 6. By item level, four are the level-141 "Vindicator's" rings and necks (33853, 33918, 35317, 35319; the name suggests PvP rewards, not checked) and two are level 128, not identified here.
+
+### Day 44 additions: third read of Zul'Aman loot
+
+- Wowcalc's Zul'Aman page (a fan site, undated) lists per-boss drops with item levels. All **40 gear items** it lists for Nalorakk, Akil'zon, Jan'alai, Halazzi and Zul'jin, and the **3 Malacrass items** Timesaver listed (Day 43), are in the app's catalogue by exact name, at the same item level, tagged phase 4.
+- Wowhead's raid overview (stored copy, page dated 2025-12-14, before launch) gives ranges that agree: 128 to 132 for the first five bosses, 133 to 138 for Zul'jin, chests 128, 132 and 141.
+- What this settles: the item levels, and **the item ids, which can come from the catalogue by name**. What it does not: Wowcalc may draw on the same item database as the catalogue, so it is not strong independent proof of which boss drops what. It lists nothing for Malacrass and none of the chest rings.
 
 ## BiS sources for Phase 3 and Phase 4 (Day 7)
 
@@ -944,6 +952,8 @@ Nothing is left to sequence against (Day 11: port steps 0 to 7 are built and pus
 
 **Day 39 update to the risks.** R3 grows again: reissued holiday items under new ids are a pattern (13 found), not one case. A one-time catalogue check can miss them, because new events can add more (Love is in the Air is next, February 2027). Package 3 should include a per-event check of new ids, not only a tag check.
 
+**Day 44 update to the risks.** New risk **R14: the Sunwell patch is on the PTR.** Its notes may change classes or items, which would affect the simulator and the data model before any Track B work starts. Likelihood unknown. What reduces it: read the development notes when they can be loaded, and re-check before package 6. R9 is now 29 days away.
+
 ### Ordered work packages (draft; Day 13 turns this into the implementation plan)
 
 Sizes use S (under a day), M (a few days), L (about a week or more), and are ranges, not promises. "Needs" lists what must be settled first.
@@ -1039,6 +1049,25 @@ Implementation of any package, PvP and arena data, Phase 5 (Sunwell) content, an
 
 The order and acceptance checks are firm enough to start Track A. They are **not** firm enough to start Track B: the items in the Zul\'Aman, G\'eras and BiS lists were never read from a current source (Days 6 and 7), and the data source is undecided. The effort ranges from Day 12 stand unchanged.
 
+### Day 44 additions: Track A check (2026-12-16)
+
+Read-only check of `main` at `6b25647` against the Day 13 acceptance checks. The test suite was not run here; "439 of 439" is the owner's commit message.
+
+| Check | Result |
+| --- | --- |
+| 1a one module lists phases with id, label, ceiling, date, display name | **Mostly.** `PHASES` has id, name, raids and date. There is no label or ceiling field; the id doubles as the ceiling, which works while the two never differ. |
+| 1b value still 2 | Met. |
+| 1c suite passes, no expected value edited | Claimed in commit `414301a` (438 of 438); not re-run. |
+| 1d no second place stores 2 as the phase | **Not met.** The ceiling, label and warnings read `CURRENT_PHASE`, but "Phase 2" is still typed into screen text in 19 files under `src/features/` (list below), and `WhereItDrops.tsx` uses `raid.phase === 2` to decide "This tier" against "Last tier". Commit `414301a` says the on-screen wording reads the constant; that is true of some screens only. |
+| 1e written list of what reads the ceiling | Met (comment in `phase.ts`). |
+| 2a T6 and Zul'Aman, vendor and badge currency | Met. `RaidTier` has T6, Zul'Aman can have no tier, and `acquisitionCost.ts` already has a Vendor type with price lines that can hold badges. |
+| 2b to 2d lists keyed by phase, type check, builds decision | Met. The deploy of `76e523d` passed `tsc`, lint and build. |
+| 3a to 3c sample of 20+ items, mismatches listed, no data edited | Met. 39 items in `docs/research/track-a-catalogue-check.md`; it found the healing figure problem (question 32). |
+
+Screen files with typed "Phase 2": `tierlists/TierListsPanel`, `AgainstTheLogs`, `tierFormat`; `bis/SlotBySlot`, `WhereItDrops`; `simulator/SimulationPanel`, `calculateSimulation`, `WhatIsModelled`; `gear/GearPanel`, `compareSession`, `gearSession`, `WhatsLeft`; `raids/BossJournal`, `ForMyRaid`, `RaidsPanel`, `raidSources`; `professions/professionSources`; `raidcomp/exportRosterImage`; `character/CharacterStrip`. Also `raidsSession.ts` opens on Serpentshrine and `raidLook` colours by raid, both of which need a choice when new raids appear.
+
+Some of this text describes data that really is Phase 2 (logs, simulator references). At switch-on it should follow the data's own phase, not simply `CURRENT_PHASE`. **Package 8 should include this sweep**, or it can be done now as a small change that alters nothing on screen (question 33).
+
 ## Where the game is (research)
 
 ### Phase timeline
@@ -1081,6 +1110,13 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 - Doomlord Kazzak and Doomwalker loot is now Bind on Equip (Blizzard post).
 - "Hunter pet buffs apply to all pets at once" is **not** in Blizzard's post. Moved to Unverified.
 - Zul'Aman is a 10-player raid ("nine of your staunchest allies"), 3-day lockout, six bosses (confirmed by Blizzard's post).
+
+### Sunwell PTR (Day 44)
+
+- Blizzard's forum thread "Fury of the Sunwell PTR Testing is now Underway" (Kaivax, dated 2026-12-15) was read; its opening post lists no contents. Warcraft Tavern (2026-12-15) says testing covers the Isle of Quel'Danas and its dailies, Shattered Sun Offensive and Sunwell Plateau, gives the patch as 2.5.6, and repeats the 2027-01-14 date.
+- **No development notes were read.** Whether the patch changes any class, item, gem or consumable is unknown. Do not treat this as "no changes".
+- One forum reply mentions a PTR vendor for consumables, enchants and gems. That is a player's request, not a source for what is in the patch.
+- Why it matters: item data for Sunwell can now be checked before launch, and the simulator's "no balance change" finding has to be re-checked against the 2.5.6 notes when they can be read.
 
 ### Unverified (do not build on these yet)
 
@@ -1179,6 +1215,8 @@ The order and acceptance checks are firm enough to start Track A. They are **not
 - **Day 39:** whether the Hallow's End rewards were raised to level 141 (Tavern says yes, Wowhead's pre-event pages show 110 and 115), and under which ids. Whether Love is in the Air (February 2027) or other events reissue items.
 - **Day 40:** the source of ids 281911, 281912 and 281923; what 281912 (level 154) is; whether the Horseman's helm, Witches Band and Ring of Ghoulish Delight have new ids; whether the Sunwell patch is 2.5.6; whether Wowhead's shared Priest and Rogue Phase 4 pages cover Discipline and Subtlety.
 
+- **Day 44:** the Sunwell PTR contents come from a Warcraft Tavern summary; no development notes read; patch number 2.5.6 is Tavern's. The Wowcalc Zul'Aman boss lists are one fan site. The 19-file count comes from a text search for "Phase 2" with comment lines removed; other wording (for example "T5") was not searched.
+
 ---
 
 ## Gap analysis: what the app would need
@@ -1245,6 +1283,11 @@ These need an answer before the plan can be called final. The daily runs add to 
 30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go. Day 32 refinement: at least two steps on today's levelling path (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0 recipes, the patch that brought Zul'Aman. If the Anniversary held 2.3 recipes back until the Zul'Aman update (not checked), the Phase 2 path has been recommending recipes players could not get. Do you want a source check of the path's late-added recipes as part of package 3, or is the path accepted as "true for the current game" once the ceiling rises? Day 33: Kibler's Bits comes from the cooking daily bags, and one low-trust source says those dailies were open in Phase 1, so that step is probably fine at every phase; the world-drop Blacksmithing plans are still unknown.
 31. **Anniversary-only items.** (Added Day 38) The Anniversary's level-141 Brewfest trinkets (for example 281735 and 281739) are in the live game and on current gear lists, but not in the app. Add them now as a small separate fix (like the supplement file, with a needs-verification flag), fold them into package 3, or wait for a newer item snapshot (question 8)? Any change is a `src/` change and waits for your go. (Day 39: the same applies to nine Midsummer (Ahune) items at level 128, which have been in the game since Phase 2. The `bisLists.ts` reasoning that drops Hailstone Pendant from the Protection Warrior list may need revisiting at the same time. Should package 3 also include a check of each holiday event for reissued ids?) (Day 40: Hallow's End is now confirmed for at least the signet ring and sword, ids 281911 and 281923, so the holiday check covers three events so far.)
 
+32. **Healing figures on today's screens.** (Added Day 44, from the owner's package 3 note) Healing gear shows the tooltip's healing plus its spell damage, on every healing item checked, Phase 2 ones included. It affects tooltips and stat totals, not DPS numbers. Fix it now as its own change (a `src/` change to data or display), or leave it documented until the data is re-ingested (question 8)? A fix needs a check of how weights and rankings read that field first.
+33. **Leftover "Phase 2" text.** (Added Day 44) 19 screen files still type the phase instead of reading it. Sweep them now (no visible change) or leave it for the switch-on commit (package 8)?
+
+Note (Day 44): questions 21 and 22 have been answered by action (Track A went straight to `main` on 2026-12-14). Question 4 is more urgent with the Sunwell PTR open.
+
 ---
 
 ## The daily schedule
@@ -1272,6 +1315,8 @@ later day finds a mistake. After Day 14, keep the daily run going: re-verify, tr
 ---
 
 ## Sureness checklist (what "completely sure" means)
+
+Day 44: no box changes. Zul'Aman item levels and ids are in better shape (third read, matched to the catalogue); Sunwell's PTR adds a new thing to check for the second and third boxes.
 
 Tick these as the daily runs satisfy them. Implementation should not start until the owner has seen every box ticked or has
 explicitly accepted the open ones.
@@ -2649,3 +2694,35 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Warcraft Tavern Zul'Aman loot tool (empty): https://www.warcrafttavern.com/tbc/tools/loot/zone/zulaman/
 - Timesaver, Zul'Aman loot ranked (low trust): https://timesaver.gg/blog/tbc-anniversary-zulaman-loot-ranked
 - Repo commits `414301a`, `3556809`, `ea3af58` (read-only).
+
+### Day 44: 2026-12-16
+
+**Done**
+- Fetched and reset to `origin/main` (`6b25647`). The `add_repo` and `register_repo_root` tools were not offered; the existing clone was used.
+- Did yesterday's list: checked Track A against its acceptance checks (read-only), searched for Sunwell PTR news, and looked for a second source on Zul'Aman item levels.
+- Repo, read-only: `phase.ts`, raid types and lists, a search for typed phase text, the Track A research note, the deploy workflow and its run results, and a name and level match of 43 Zul'Aman items against the catalogue. No tests or ingest scripts run.
+
+**Learned**
+- The Sunwell PTR opened on 2026-12-15. No development notes were read.
+- Track A meets its checks apart from leftover "Phase 2" screen text (19 files, plus one `raid.phase === 2`) and a missing label and ceiling field in the phase list.
+- All 43 Zul'Aman items match the catalogue on name, level and phase 4.
+- Package 3's own note records healing figures reading high in today's app. The plan had not picked this up; it is now question 32 and in the top summary.
+
+**Corrections**
+- Day 43 said Sunwell was 31 days away; from 2026-12-15 it was 30. It is 29 today.
+- "No Sunwell PTR found" (Days 34 to 43) is superseded: it is open now.
+- "Track A is done" needed the qualification above (check 1d).
+
+**Still unsure**
+- What is in the Sunwell patch; whether the test suite is green (owner's claim only); boss-by-boss Zul'Aman drops from a strong source; Phase 4 tank and current DPS letters; all Phase 3 lists; Horseman helm and other rings; what 281912 is; older raids' attunements; the two disputed badge items.
+
+**Next (Day 45)**
+- Look for the Sunwell PTR development notes and any class or item changes (they decide whether the simulator stays unaffected). Check for new TBC hotfixes.
+
+## Sources (Day 44)
+
+- Blizzard forum, Sunwell PTR underway (2026-12-15): https://us.forums.blizzard.com/en/wow/t/fury-of-the-sunwell-ptr-testing-is-now-underway/2450837/1
+- Warcraft Tavern, Sunwell on the PTR (2026-12-15, stored copy): https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-content-is-now-available-on-the-tbc-anniversary-ptr
+- Wowcalc, Zul'Aman (fan site, undated): https://wowcalc.net/en/tbc/wiki/raids/zul-aman
+- Wowhead, Zul'Aman raid overview (stored copy, pre-launch): https://www.wowhead.com/tbc/guide/zulaman-za-raid-overview-burning-crusade-classic
+- Could not load or had nothing usable: https://www.bluetracker.gg/wow/forum/4473-the-burning-crusade-classic/ (permission prompt unanswered); the Blue Tracker PTR notes page found by search holds the 2025 patch 2.5.5 notes, not Sunwell's.
