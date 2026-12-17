@@ -12,7 +12,7 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 ## Go/no-go summary (Day 14, 2026-11-16; kept current by later runs)
 
-**Short answer (Day 44, 2026-12-16): Track A (packages 1 to 3) is built and mostly passes its checks. Still NO-GO for the data packages (4 to 7) and the switch-on (8). New: the Sunwell test realm (PTR) opened on 2026-12-15.**
+**Short answer (Day 45, 2026-12-17): Track A (packages 1 to 3) is built and mostly passes its checks. Still NO-GO for the data packages (4 to 7) and the switch-on (8). The Sunwell test realm (PTR) opened on 2026-12-15, and no patch notes for it have been read.**
 
 | Part of the job | Verdict | Why |
 | --- | --- | --- |
@@ -26,18 +26,19 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 **What changed since Day 14** (full detail is in the Daily log):
 
-| Topic | Where it stands on 2026-12-16 (Day 44) |
+| Topic | Where it stands on 2026-12-17 (Day 45) |
 | --- | --- |
 | Verdicts | Unchanged in every run from Day 16 to Day 43: go for Track A only. **Day 43: Track A packages 1 to 3 are already in `main`** (commits `414301a`, `3556809`, `ea3af58`, 2026-12-14, by the owner): `src/domain/phase.ts` holds `CURRENT_PHASE` (still 2) and the five-phase table, lists and raids are keyed by phase, and the catalogue was spot-checked. So question 22 is answered by action, and question 21 by the fact they went to `main`. Tracks B and C are untouched. |
-| Sunwell | Dated by Blizzard (Day 34): **2027-01-14, 3:00 PM Pacific**. Six-boss raid with no attunement, Magisters' Terrace, Isle of Quel'Danas, Arena Season 4 from 01-19. That is **29 days** from 2026-12-16, and would be the third content update the app misses. **Day 44: the Sunwell PTR opened on 2026-12-15** (Blizzard forum thread and Warcraft Tavern). No development notes have been read, so class or balance changes in the final patch are unknown. |
+| Sunwell | Dated by Blizzard (Day 34): **2027-01-14, 3:00 PM Pacific**. Six-boss raid with no attunement, Magisters' Terrace, Isle of Quel'Danas, Arena Season 4 from 01-19. That is **28 days** from 2026-12-17, and would be the third content update the app misses. **Day 44: the Sunwell PTR opened on 2026-12-15** (Blizzard forum thread and Warcraft Tavern). No development notes have been read, so class or balance changes in the final patch are unknown. Day 45: searched again, still none. |
 | Track A check (Day 44) | All three packages meet their checks except two small points: phase wording is still typed as "Phase 2" in 19 screen files, plus one `raid.phase === 2` test (check 1d), and the phase list has no separate label or ceiling field (1a). Nothing is wrong for players today; it matters at switch-on. The live deploy of 12-14 succeeded (type check, lint, build; the browser test suite was not run here). See "Day 44 additions: Track A check". |
 | Healing figures (found by package 3) | Healing gear in **today's app** shows healing too high (catalogue healing = tooltip healing plus spell damage). Recorded in `docs/known-limitations.md`; see new question 32. |
+| Sunwell reputation gear and gems (Day 45) | The 14 Shattered Sun weapons, pendants and shields on one Wowhead page are all in the catalogue at phase 5. Two gems on that page look tagged too early (Regal Nightseye, Steady Seaspray Emerald). See "Day 45 additions". |
 | Phase naming | Three schemes exist for the same content (see "Naming"); this affects question 6. |
 | Item data | All 24 guides have one Phase 4 gear list read (20 Wowhead, 4 Warcraft Tavern; Day 39). Loot and badge lists have been read once each (Days 24 and 25). These were hand reads, not a repeatable ingest. |
 | Missing items in today's app | At least 16 reissued holiday items (Brewfest, Midsummer, Hallow's End) are not in the catalogue (question 31). |
 | Phase ceiling gaps in today's app | Gems skip the Phase 2 ceiling (Day 29, questions 27 and 28); consumables and buffs have no phase field (Day 30, question 29). Any fix needs your go. |
 | Tier lists and logs | A Phase 4 DPS ranking built on logs exists (Warcraft Tavern, Day 41). No Phase 4 healer or tank ranking with logs has been found (Day 42). Wowhead's DPS and tank letters have only been read as old Phase 3 copies. |
-| Hotfixes | (Day 43: the 2026-12-09 hotfix post lists Burning Crusade Classic in its intro but has no TBC entries.) No TBC entry after 2026-10-27 has been seen. Not every post's body could be read. |
+| Hotfixes | (Day 43: the 2026-12-09 hotfix post lists Burning Crusade Classic in its intro but has no TBC entries.) No TBC entry after 2026-10-27 has been seen. Not every post's body could be read. Day 45: the 2026-12-15 post, read with its December sections from 12-02 on, has no TBC entry. |
 
 **What is still not firm:** every item list for the new content (since Day 25 each of Zul'Aman, Black Temple, Hyjal and badge gear has one usable read, of differing trust, and none is confirmed by a second trusted Anniversary source), a Wowhead Phase 4 list for 4 of the app's 24 guides (Day 39; those four have a Tavern list only) and every Phase 3 list, Tier 6 token sources for this version (original-game wiki only), live attunement status of the older raids, Phase 4 DPS and tank tier letters (the copies read say Phase 3 and may be stale, Day 38), a Phase 4 healer or tank ranking outside Wowhead (Day 42), current logs figures, and Sunwell's loot (the date is now set: 2027-01-14, Day 34).
 
@@ -954,6 +955,8 @@ Nothing is left to sequence against (Day 11: port steps 0 to 7 are built and pus
 
 **Day 44 update to the risks.** New risk **R14: the Sunwell patch is on the PTR.** Its notes may change classes or items, which would affect the simulator and the data model before any Track B work starts. Likelihood unknown. What reduces it: read the development notes when they can be loaded, and re-check before package 6. R9 is now 29 days away.
 
+**Day 45 update to the risks.** R14 is unchanged: no notes yet. R9 is 28 days away. R3 gains two possible gem tag errors.
+
 ### Ordered work packages (draft; Day 13 turns this into the implementation plan)
 
 Sizes use S (under a day), M (a few days), L (about a week or more), and are ranges, not promises. "Needs" lists what must be settled first.
@@ -1117,6 +1120,28 @@ Some of this text describes data that really is Phase 2 (logs, simulator referen
 - **No development notes were read.** Whether the patch changes any class, item, gem or consumable is unknown. Do not treat this as "no changes".
 - One forum reply mentions a PTR vendor for consumables, enchants and gems. That is a player's request, not a source for what is in the patch.
 - Why it matters: item data for Sunwell can now be checked before launch, and the simulator's "no balance change" finding has to be re-checked against the 2.5.6 notes when they can be read.
+- Day 45: the Blizzard thread was read in full. The opening post has a title and a link to the PTR forum category, and the replies name no changes. Three searches found no development notes. Wowhead's news and Blue Tracker pages came back with no post list, so a Wowhead report could exist unseen.
+
+### Day 45 additions: Shattered Sun rewards against the catalogue (2026-12-17)
+
+**What was read.** Wowhead's Shattered Sun Offensive reputation guide (stored copy of 2026-12-13, page updated 2026-01-10, does not mention the Anniversary), read through the fetch helper. It was compared with the item files and `gemCatalogue.json` by script. No tests or ingest scripts were run.
+
+**Gear.** The page's eight weapons (ids 34665 to 34667 and 34670 to 34674), four pendants (34677 to 34680), Dawnforged Defender (34676) and Sunward Crest (34675) are all in the app, tagged phase 5 at item level 115. The tabard and Naaru Ration are absent, which is expected because neither is gear the planner ranks.
+
+**Gems.** The page lists 33 gem designs. All 33 gem names are in `gemCatalogue.json`. The match is by gem name, because the page gives design ids, not gem ids.
+
+| Gems from the page | Catalogue tag | Note |
+| --- | --- | --- |
+| Quick Dawnstone, Reckless Noble Topaz, Forceful Talasite, both new meta gems | phase 5 | Fits a Sunwell-era reward |
+| Forceful Seaspray Emerald, Quick Lionseye, Reckless Pyrestone | phase 5 | Fits |
+| Runed Crimson Spinel | a phase 3 and a phase 5 record | As Day 29 found |
+| **Steady Seaspray Emerald** (35758) | phase 3 | Listed beside the three phase-5 Revered cuts above. Candidate wrong tag |
+| **Regal Nightseye** (35707) | **phase 1**, Rare | Listed as a Revered Shattered Sun design. Candidate wrong tag; it would pass today's ceiling even with a gem filter |
+| The other 22 epic cuts | phase 3 | Shattered Sun also sells these; the tag is about first availability |
+
+- **Quick Dawnstone (questions 27 and Day 29).** The phase 5 tag now has one outside source behind it, for the original game. That points at the Phase 2 guide's pick being early rather than the tag being wrong. It is not proof for the Anniversary.
+- The two candidates are from one page about the original game. Check them before changing anything.
+- For Phase 5 scope: this reputation's gear looks already catalogued, so the work there is source links and rankings. This says nothing about raid drops, Magisters' Terrace or badge gear, which were not checked.
 
 ### Unverified (do not build on these yet)
 
@@ -1217,6 +1242,8 @@ Some of this text describes data that really is Phase 2 (logs, simulator referen
 
 - **Day 44:** the Sunwell PTR contents come from a Warcraft Tavern summary; no development notes read; patch number 2.5.6 is Tavern's. The Wowcalc Zul'Aman boss lists are one fan site. The 19-file count comes from a text search for "Phase 2" with comment lines removed; other wording (for example "T5") was not searched.
 
+- **Day 45:** that Regal Nightseye and Steady Seaspray Emerald become available only with Sunwell is read from one original-game Wowhead page. The Shattered Sun gear match covers 14 items on that page, by id; stats were not compared.
+
 ---
 
 ## Gap analysis: what the app would need
@@ -1230,7 +1257,7 @@ or more.
 | 2 | **Raids** | Add Mount Hyjal (5 bosses), Black Temple (9), Zul'Aman (6): bosses, loot, art. Widen `RaidTier` for T6. Day 9: no Hyjal/BT attunement chains exist to remove; the three existing chains (Karazhan, SSC, Tempest Keep) are the decision (question 17). Update the "five raids" assumptions and tests. Day 4: the pipeline exists but cannot fetch while Wowhead blocks scripts, and the catalogue has no drop-source field, so loot linking needs a new data source. Day 24: Zul'Aman (73 gear items) and Black Temple (119 names) each have one readable list that matches the catalogue. Day 25: 63 Hyjal names from low-trust pages also match. Size unchanged, because there is still no repeatable ingest. | L (the data source is the risk) |
 | 3 | **Item catalogue** | Day 3: 540 phase-3 and 137 phase-4 items are already present from the wowsims snapshot, so the work shifts from "add" to "verify, and fill gaps" (loot-table links, vendor sources, Season 3 gear). Re-pinning the snapshot is a separate choice. Day 23: some phase tags look wrong (five level-128 relics pass the Phase 2 ceiling), so tags need checking, not just items. Day 24: every item on the Zul'Aman and Black Temple lists is already catalogued, so missing items look less likely than wrong tags (two lists only). Day 25: the Hyjal and G'eras lists also match with no missing item, and 21 of 80 G'eras items are not tagged phase 4. | M to L Day 27: the 85 five-slot Tier 6 pieces are tagged phase 3 and the 51 other pieces phase 5. Day 28: checks must use the merged item list (main file plus the 24-item supplement). Day 38: 11 ids on today's Phase 4 lists are absent, including the Anniversary's level-141 Brewfest trinkets. Day 39: 13 reissued holiday ids (Brewfest and Midsummer) are absent. |
 | 4 | **BiS rankings** | Re-ingest 27 specs for the new phase. Day 7: Wowhead has separate Phase 3 and Phase 4 guides on a different URL scheme (so the path table is rewritten); Icy Veins has one merged Phase 3/4 page per spec (2022 date); Warcraft Tavern has Phase 4 pages. Decide on one rankings source per phase, and how to get the pages while scripts are blocked. Day 26: four Wowhead Phase 4 lists read and matched by id (see "Day 26 additions"); lists use labels with several "Best" rows per slot, slugs are irregular, and random-suffix items are missing from the catalogue. Size unchanged until there is a repeatable route. | L (data access is the risk) Day 27: a fifth list (Priest healing) joins by id; one page-text and one summary row are missing from the catalogue. Day 28: only the page-text one (19288) is still missing, since 25295 is in the supplement. Day 38: 19 of 24 guides read and matched by id (see "Day 38 additions"); size unchanged without a repeatable route. Day 39: all 24 have one list read (4 only on Tavern). |
-| 5 | **Gems and enchants** | Epic gems and any new enchants. Update per-spec gem recommendations. Day 5: gem list and design sources still unsourced. Day 29: repo audited. 35 phase-3 Epic gems are present; gems skip the ceiling and the unique-equipped flag; enchants have no phase field. | M |
+| 5 | **Gems and enchants** | Epic gems and any new enchants. Update per-spec gem recommendations. Day 5: gem list and design sources still unsourced. Day 29: repo audited. 35 phase-3 Epic gems are present; gems skip the ceiling and the unique-equipped flag; enchants have no phase field. Day 45: two gem tags look too early (Regal Nightseye, Steady Seaspray Emerald). | M |
 | 6 | **Tier lists** | Day 10: re-ingest Wowhead's three tier pages (the ingest's title check requires "Phase 2" and must be parameterised) and redo the Warcraft Logs table (`dpsReference.ts`) for Phase 3 or 4 by hand. Panel and format wording change; join logic does not. Tier letters for the current phase are unread; a Zul'Aman logs source is unknown. A switcher needs lists keyed by phase. Day 26: all three pages read; healer is Phase 4, DPS and tank still Phase 3, with five spec moves from the app's data. | S to M (M if Wowhead cannot be used) |
 | 7 | **Acquisition and costs** | Badges of Justice, G'eras vendor, Nether Vortex as currency. `acquisitionCosts.json` needs new currencies. Day 6: the G'eras item list and costs are still unread, so this size was a guess; it also needs a vendor source type, since the catalogue has no source field. Day 25: one current list (80 gear items, five price points, plus Nether Vortex) fits size M. | M |
 | 8 | **Reputations, professions, consumables** | Day 9: no rep model exists in the repo; the 35 phase-3 Epic gems are already in `gemCatalogue.json` (they need verifying and a design/mining source, not adding); Day 23: the three new Outland vendor recipes (Greater Drums, Knothide Quiver, Knothide Ammo Pouch) were not found in the profession data; potion/flask changes only single-sourced. Needs the owner's call on whether rep rewards are in scope. Day 30: consumables (31) and buffs have no phase field; Shattrath flasks and potions are absent (two non-Blizzard sources); see question 29. Day 31: correction, the three Outland recipes are in the scraped recipe file under `tools/ingest/data`, only not shown by the app; no profession file but `professionPayoffs.ts` has a phase field (question 30). The one Shattrath flask read matches its base flask's stats. | M (S if rep rewards are out of scope) |
@@ -1277,7 +1304,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 25. **Random-suffix items.** (Added Day 26) Wowhead's Phase 4 Shadow Priest list includes "of Shadow Wrath" items that are not in the catalogue. Should rankings skip them and say how many were skipped, or should the catalogue learn to hold them? The second is a larger data change. (Day 27: no rule in the catalogue builder was found that excludes them on purpose. A separate `supplement-items.mjs` already adds single items and flags them as needing verification; whether it can handle suffix items was not checked.) (Day 28: the app loads that file's output, `itemSupplement.json`, which already holds base records for several items ranked in the Phase 2 caster lists. The ten records printed carry armour or weapon basics but no stat bonuses. So also decide: show such items with base data and a note, or add suffix variants with their bonuses.)
 26. **Mixed-phase tier tab.** (Added Day 26) Wowhead's healer list is Phase 4 while its DPS and tank lists are still Phase 3. May the tab show each list with its own phase label, or should it wait until all three match?
 
-27. **Gems above the ceiling today.** (Added Day 29) Phase 3 and 5 gems can be chosen, and assumed by the upgrade finder, while items stop at Phase 2. Is that wanted (for example because you count these gems as available now), a bug to fix as a small separate change, or something to leave until the ceiling rises? A fix must also settle Quick Dawnstone, which the Restoration Shaman guide picks but the data tags phase 5.
+27. **Gems above the ceiling today.** (Added Day 29) Phase 3 and 5 gems can be chosen, and assumed by the upgrade finder, while items stop at Phase 2. Is that wanted (for example because you count these gems as available now), a bug to fix as a small separate change, or something to leave until the ceiling rises? A fix must also settle Quick Dawnstone, which the Restoration Shaman guide picks but the data tags phase 5. (Day 45: one Wowhead page lists it as a Sunwell reputation reward, so the tag looks right. The same page suggests Regal Nightseye, tagged phase 1, and Steady Seaspray Emerald, tagged phase 3, are tagged too early.)
 28. **Unique-equipped gems.** (Added Day 29) The upgrade finder and compare panel can fill several sockets with one unique gem. Fix it now as its own change, or fold it into the phase work? Either way it is a `src/` change and waits for your go.
 29. **Consumables and phase.** (Added Day 30) The 31 consumables and the buffs have no phase, so they always show. Phase 3 reportedly added Shattrath flasks and Flask of Chromatic Wonder, which the app only partly holds. Should consumables follow the phase ceiling like items, stay as one always-available list, and should the Shattrath flasks and potions be added at all? This is a data-scope call; nothing changes without your go. (Day 31: the Shattrath Flask of Pure Death has the same effect as the base flask, per an original-game wiki page, so the choice is mostly about showing its source and raid-only rule, not new stats.)
 30. **Profession content by phase.** (Added Day 31) No profession data has an "available from" phase except a few perks in `professionPayoffs.ts`. The Greater Drums, Knothide Quiver and Knothide Ammo Pouch recipes (Outland vendors from 2026-10-22, per Blizzard) are already in the scraped recipe file but not shown. Should the Professions tab mark recipes and perks by phase, add these recipes to what it shows, or stay a levelling guide only? Any change is a `src/` change and waits for your go. Day 32 refinement: at least two steps on today's levelling path (Adamantite Weapon Chain, Kibler's Bits) are original patch 2.3.0 recipes, the patch that brought Zul'Aman. If the Anniversary held 2.3 recipes back until the Zul'Aman update (not checked), the Phase 2 path has been recommending recipes players could not get. Do you want a source check of the path's late-added recipes as part of package 3, or is the path accepted as "true for the current game" once the ceiling rises? Day 33: Kibler's Bits comes from the cooking daily bags, and one low-trust source says those dailies were open in Phase 1, so that step is probably fine at every phase; the world-drop Blacksmithing plans are still unknown.
@@ -1315,6 +1342,8 @@ later day finds a mistake. After Day 14, keep the daily run going: re-verify, tr
 ---
 
 ## Sureness checklist (what "completely sure" means)
+
+Day 45: no box changes. The catalogue already holds the Sunwell reputation gear checked today; two gem tags need a second look before the third and fifth boxes can be ticked.
 
 Day 44: no box changes. Zul'Aman item levels and ids are in better shape (third read, matched to the catalogue); Sunwell's PTR adds a new thing to check for the second and third boxes.
 
@@ -2726,3 +2755,37 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Wowcalc, Zul'Aman (fan site, undated): https://wowcalc.net/en/tbc/wiki/raids/zul-aman
 - Wowhead, Zul'Aman raid overview (stored copy, pre-launch): https://www.wowhead.com/tbc/guide/zulaman-za-raid-overview-burning-crusade-classic
 - Could not load or had nothing usable: https://www.bluetracker.gg/wow/forum/4473-the-burning-crusade-classic/ (permission prompt unanswered); the Blue Tracker PTR notes page found by search holds the 2025 patch 2.5.5 notes, not Sunwell's.
+
+### Day 45: 2026-12-17
+
+**Done**
+- Fetched and reset to `origin/main` (`f0832f8`). The `add_repo` and `register_repo_root` tools were not offered; the existing clone was used.
+- Did yesterday's list: looked for Sunwell PTR development notes and checked for new TBC hotfixes.
+- Read Blizzard's PTR thread, the Warcraft Tavern PTR article, Blizzard's 2026-12-15 hotfix page, Wowhead's Sunwell announcement and its Shattered Sun reputation guide, and Wowhead's epic gem news (2026-09-02).
+- Repo, read-only: matched the reputation rewards and gem designs against the item and gem files. No tests or ingest scripts run.
+
+**Learned**
+- No Sunwell development notes were found, so class, item and balance changes are still unknown.
+- The hotfix sections from 2026-12-02 to 12-15 have no Burning Crusade Classic entry. This closes Day 42's unread December 4 copy.
+- The 14 Shattered Sun weapons, pendants and shields are already in the app at phase 5.
+- Quick Dawnstone's phase 5 tag now has an outside source. Regal Nightseye and Steady Seaspray Emerald may be tagged too early.
+- Wowhead's gem news (2026-09-02, so written for the Anniversary) says Crimson Spinel comes from Hyjal gem veins and Black Temple trash, and that cutting patterns come from Indormi with Scale of the Sands. It names no other gem type, so the full list is still unsourced.
+
+**Corrections**
+- None to findings.
+
+**Still unsure**
+- What is in patch 2.5.6; the two gem tags; whether the test suite is green; Phase 4 tank and current DPS letters; all Phase 3 lists; the Horseman helm and other rings; what 281912 is; older raids' attunements; the two disputed badge items.
+
+**Next (Day 46)**
+- Try the PTR development notes again. Check the Sunwell badge vendor and Magisters' Terrace items against the catalogue if a list loads.
+
+## Sources (Day 45)
+
+- Blizzard forum, Sunwell PTR underway (2026-12-15): https://us.forums.blizzard.com/en/wow/t/fury-of-the-sunwell-ptr-testing-is-now-underway/2450837/1
+- Warcraft Tavern, Sunwell on the PTR: https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-content-is-now-available-on-the-tbc-anniversary-ptr
+- Blizzard hotfixes (2026-12-15): https://news.blizzard.com/en-us/article/24315749/hotfixes-december-15-2026
+- Wowhead, Shattered Sun Offensive reputation guide (updated 2026-01-10): https://www.wowhead.com/tbc/guide/shattered-sun-offensive-reputation-burning-crusade-classic
+- Wowhead news, Sunwell announced: https://www.wowhead.com/tbc/news/fury-of-the-sunwell-patch-announced-for-tbc-anniversary-384068
+- Wowhead news, new epic gems (2026-09-02): https://www.wowhead.com/tbc/news/how-to-acquire-new-epic-gems-in-tbc-anniversary-382663
+- Loaded with nothing usable: https://www.wowhead.com/tbc , https://www.wowhead.com/tbc/blue-tracker , https://us.forums.blizzard.com/en/wow/c/wow-classic/the-burning-crusade-classic/335 (copy from 2026-10-18)
