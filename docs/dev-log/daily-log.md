@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**589 commits across 137 days**, from 2026-06-25 to 2026-12-18.
+**593 commits across 137 days**, from 2026-06-25 to 2026-12-18.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,13 +13,17 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_32 commits_
+_36 commits_
 
-### Friday 18 December — 3 commits
+### Friday 18 December — 7 commits
 
 - Plan: Day 46 (Sunwell PTR notes still not found, 2022 article flagged, loot lead) \[skip ci\] — [`69ab5b5`](https://github.com/josephevenson08/project-defeat/commit/69ab5b5449d2b55c38fa217966757afbd8fd6c40)
 - Healing gear carries the tooltip's healing, not healing plus spell damage — [`e7a59a8`](https://github.com/josephevenson08/project-defeat/commit/e7a59a8f5cbcbdb5faaa04bfbc1734a94f5e8837)
 - Docs for the healing fix: handoff, known limitations, research note, brain — [`81b13d9`](https://github.com/josephevenson08/project-defeat/commit/81b13d99cd58266f643fb8c92d91c5c547ad768c)
+- Scarab of the Infinite Cycle records its 24 spell damage — [`fccfc8f`](https://github.com/josephevenson08/project-defeat/commit/fccfc8f58df89d352c2bbfbad5dbd640b9dcfa07)
+- Screen text reads the phase instead of typing "Phase 2" — [`44a702c`](https://github.com/josephevenson08/project-defeat/commit/44a702c5fa285d49ee1a59330affb04c5703725b)
+- Ingests read pages saved by hand from a browser — [`8714b4c`](https://github.com/josephevenson08/project-defeat/commit/8714b4c7e9d19c7373b96c2d088dcdc129454d3f)
+- Handoff: the owner's Track B answers and the pages to save; brain — [`29c840c`](https://github.com/josephevenson08/project-defeat/commit/29c840c34cd137c075dea9e859874338379b5696)
 
 ### Thursday 17 December — 1 commit
 
