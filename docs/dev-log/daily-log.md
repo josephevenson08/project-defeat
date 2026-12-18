@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**583 commits across 133 days**, from 2026-06-25 to 2026-12-14.
+**589 commits across 137 days**, from 2026-06-25 to 2026-12-18.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,7 +13,25 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_26 commits_
+_32 commits_
+
+### Friday 18 December — 3 commits
+
+- Plan: Day 46 (Sunwell PTR notes still not found, 2022 article flagged, loot lead) \[skip ci\] — [`69ab5b5`](https://github.com/josephevenson08/project-defeat/commit/69ab5b5449d2b55c38fa217966757afbd8fd6c40)
+- Healing gear carries the tooltip's healing, not healing plus spell damage — [`e7a59a8`](https://github.com/josephevenson08/project-defeat/commit/e7a59a8f5cbcbdb5faaa04bfbc1734a94f5e8837)
+- Docs for the healing fix: handoff, known limitations, research note, brain — [`81b13d9`](https://github.com/josephevenson08/project-defeat/commit/81b13d99cd58266f643fb8c92d91c5c547ad768c)
+
+### Thursday 17 December — 1 commit
+
+- Plan: Day 45 (Sunwell PTR notes not found, hotfix check, Shattered Sun rewards matched) \[skip ci\] — [`889d7a7`](https://github.com/josephevenson08/project-defeat/commit/889d7a79bc50c99136326cc7c1d39edfe872dfa8)
+
+### Wednesday 16 December — 1 commit
+
+- Plan: Day 44 (Track A check, Sunwell PTR open, Zul'Aman items matched) \[skip ci\] — [`f0832f8`](https://github.com/josephevenson08/project-defeat/commit/f0832f8d934ffbd47b1dd97f46ee1cdff6837d70)
+
+### Tuesday 15 December — 1 commit
+
+- Plan: Day 43 re-verify (Track A landed, Sunwell and hotfix check, Zul'Aman second read) \[skip ci\] — [`6b25647`](https://github.com/josephevenson08/project-defeat/commit/6b2564714bccfdd59fa2ae696a9b39341de230f2)
 
 ### Monday 14 December — 6 commits
 
