@@ -27,6 +27,7 @@ import { mkdirSync, existsSync, readFileSync, statSync, writeFileSync } from 'no
 import { dirname, resolve } from 'node:path'
 import { registerHooks } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { notSavedError, SAVED_ONLY, savedPage } from './saved-pages.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = resolve(HERE, '../..')
@@ -62,9 +63,13 @@ const PAGES = [
 ]
 
 async function fetchCached(slug) {
+  // A page the owner saved by hand comes first (saved-pages.mjs), then the cache, then the network.
+  const saved = savedPage(BASE + slug)
+  if (saved) return saved.html
   mkdirSync(CACHE, { recursive: true })
   const file = resolve(CACHE, `${slug}.html`)
   if (existsSync(file)) return readFileSync(file, 'utf8')
+  if (SAVED_ONLY) throw notSavedError(BASE + slug)
 
   const res = await fetch(BASE + slug, { headers: { 'User-Agent': 'project-defeat-tierlist-ingest' } })
   if (!res.ok) throw new Error(`${slug}: HTTP ${res.status}`)
@@ -151,7 +156,7 @@ const missing = tbcClasses.flatMap((c) => c.specs.map((s) => `${c.className}|${s
 
 // When the pages were fetched: the oldest of the three cached files, so a run over an old cache keeps
 // the old date rather than claiming the data is new. This is what the app's source line prints.
-const fetchedAt = PAGES.map((page) => statSync(resolve(CACHE, `${page.slug}.html`)).mtime)
+const fetchedAt = PAGES.map((page) => savedPage(BASE + page.slug)?.savedAt ?? statSync(resolve(CACHE, `${page.slug}.html`)).mtime)
   .sort((a, b) => a - b)[0]
   .toISOString()
   .slice(0, 10)

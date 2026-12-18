@@ -50,3 +50,5 @@ tools/ingest/.cache/
 # pictures twice. The folder lives in OneDrive, which is where the masters belong; the repo carries
 # the sized output. Drop new art in and re-run the script.
 images for raid bosses/
+# Pages the owner saves by hand from Wowhead (tools/ingest/saved-pages.mjs); Wowhead's content, not ours to publish.
+tools/ingest/saved-pages/

@@ -23,6 +23,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { notSavedError, SAVED_ONLY, savedPage } from './saved-pages.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = resolve(HERE, '../..')
@@ -139,9 +140,14 @@ function listviewData(html, listId) {
 
 async function dropsFor(kind, id, slug, expectedZone) {
   const url = `https://www.wowhead.com/tbc/${kind}=${id}/${slug}`
-  const response = await fetch(url, { headers: { 'user-agent': 'project-defeat ingest' } })
-  if (!response.ok) throw new Error(`${url} → HTTP ${response.status}`)
-  const html = await response.text()
+  // A page the owner saved by hand comes first (saved-pages.mjs); `--saved` never fetches.
+  let html = savedPage(url)?.html
+  if (!html) {
+    if (SAVED_ONLY) throw notSavedError(url)
+    const response = await fetch(url, { headers: { 'user-agent': 'project-defeat ingest' } })
+    if (!response.ok) throw new Error(`${url} → HTTP ${response.status}`)
+    html = await response.text()
+  }
 
   /*
    * Refuse an NPC standing somewhere else, rather than quietly importing its loot. Objects carry no
