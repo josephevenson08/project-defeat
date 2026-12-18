@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/simulation/dpsReference.ts
-lines: 101
+lines: 109
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.simulation.dpsReference
 
-`src/domain/simulation/dpsReference.ts` · **domain** layer · 101 lines
+`src/domain/simulation/dpsReference.ts` · **domain** layer · 109 lines
 
 From the top of the file:
 
@@ -48,13 +48,14 @@ From the top of the file:
 
 **function** — `getDpsReference`
 
-**const** — `DPS_REFERENCE_READ_ON`, `DPS_REFERENCE_SOURCE`, `DPS_REFERENCE_URL`, `DPS_TIER_READ_ON`, `DPS_TIER_URL`, `dpsReference`
+**const** — `DPS_REFERENCE_PHASE`, `DPS_REFERENCE_READ_ON`, `DPS_REFERENCE_SOURCE`, `DPS_REFERENCE_URL`, `DPS_TIER_READ_ON`, `DPS_TIER_URL`, `dpsReference`
 
 **type** — `DpsReference`
 
 ## Imports
 
 - [[domain.character.characterTypes]] — `src/domain/character/characterTypes.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 
 ## Imported by
 
@@ -63,6 +64,7 @@ From the top of the file:
 - [[features.simulator.bestCase]] — `src/features/simulator/bestCase.ts`
 - [[features.simulator.simFormat]] — `src/features/simulator/simFormat.ts`
 - [[features.simulator.TrustPanel]] — `src/features/simulator/TrustPanel.tsx`
+- [[features.simulator.WhatIsModelled]] — `src/features/simulator/WhatIsModelled.tsx`
 - [[features.tierlists.AgainstTheLogs]] — `src/features/tierlists/AgainstTheLogs.tsx`
 - [[features.tierlists.tierFormat]] — `src/features/tierlists/tierFormat.ts`
 

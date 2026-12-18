@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/tierlists/AgainstTheLogs.tsx
-lines: 243
+lines: 244
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.tierlists.AgainstTheLogs
 
-`src/features/tierlists/AgainstTheLogs.tsx` · **features** layer · 243 lines
+`src/features/tierlists/AgainstTheLogs.tsx` · **features** layer · 244 lines
 
 _No doc comment at the top of this file._
 

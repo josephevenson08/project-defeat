@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/simulator/SimulationPanel.tsx
-lines: 138
+lines: 139
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.simulator.SimulationPanel
 
-`src/features/simulator/SimulationPanel.tsx` · **features** layer · 138 lines
+`src/features/simulator/SimulationPanel.tsx` · **features** layer · 139 lines
 
 _No doc comment at the top of this file._
 
@@ -22,6 +22,7 @@ _No doc comment at the top of this file._
 - [[components.layout.Panel]] — `src/components/layout/Panel.tsx`
 - [[domain.character.roleTheme]] — `src/domain/character/roleTheme.ts`
 - [[domain.character.tbcClasses]] — `src/domain/character/tbcClasses.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.simulation.encounterTypes]] — `src/domain/simulation/encounterTypes.ts`
 - [[domain.talents.sampleTalents]] — `src/domain/talents/sampleTalents.ts`
 - [[domain.talents.talentTypes]] — `src/domain/talents/talentTypes.ts`

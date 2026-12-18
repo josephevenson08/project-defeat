@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/raids/RaidsPanel.tsx
-lines: 239
+lines: 240
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.raids.RaidsPanel
 
-`src/features/raids/RaidsPanel.tsx` · **features** layer · 239 lines
+`src/features/raids/RaidsPanel.tsx` · **features** layer · 240 lines
 
 _No doc comment at the top of this file._
 
@@ -23,6 +23,7 @@ _No doc comment at the top of this file._
 - [[components.ui.ItemTooltip]] — `src/components/ui/ItemTooltip.tsx`
 - [[components.ui.useHoverTip]] — `src/components/ui/useHoverTip.ts`
 - [[components.ui.ViewSwitch]] — `src/components/ui/ViewSwitch.tsx`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raids.index]] — `src/domain/raids/index.ts`
 - [[features.raidcomp.rosterStorage]] — `src/features/raidcomp/rosterStorage.ts`
 - [[features.raids.BossJournal]] — `src/features/raids/BossJournal.tsx`

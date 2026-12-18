@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/gear/compareSession.ts
-lines: 29
+lines: 30
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.gear.compareSession
 
-`src/features/gear/compareSession.ts` · **features** layer · 29 lines
+`src/features/gear/compareSession.ts` · **features** layer · 30 lines
 
 From the top of the file:
 
@@ -29,6 +29,7 @@ From the top of the file:
 
 - [[components.ui.Provenance]] — `src/components/ui/Provenance.tsx`
 - [[domain.bis.index]] — `src/domain/bis/index.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raids.index]] — `src/domain/raids/index.ts`
 - [[features.gear.gearTypes]] — `src/features/gear/gearTypes.ts`
 

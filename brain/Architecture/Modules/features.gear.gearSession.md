@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/gear/gearSession.ts
-lines: 32
+lines: 33
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.gear.gearSession
 
-`src/features/gear/gearSession.ts` · **features** layer · 32 lines
+`src/features/gear/gearSession.ts` · **features** layer · 33 lines
 
 _No doc comment at the top of this file._
 
@@ -25,6 +25,7 @@ _No doc comment at the top of this file._
 
 - [[components.ui.Provenance]] — `src/components/ui/Provenance.tsx`
 - [[domain.bis.index]] — `src/domain/bis/index.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raids.index]] — `src/domain/raids/index.ts`
 
 ## Imported by

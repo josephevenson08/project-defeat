@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/gear/GearPanel.tsx
-lines: 297
+lines: 298
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.gear.GearPanel
 
-`src/features/gear/GearPanel.tsx` · **features** layer · 297 lines
+`src/features/gear/GearPanel.tsx` · **features** layer · 298 lines
 
 _No doc comment at the top of this file._
 
@@ -24,6 +24,7 @@ _No doc comment at the top of this file._
 - [[domain.character.characterTypes]] — `src/domain/character/characterTypes.ts`
 - [[domain.gear.gearStats]] — `src/domain/gear/gearStats.ts`
 - [[domain.gear.itemSets]] — `src/domain/gear/itemSets.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`
 - [[features.character.characterTypes]] — `src/features/character/characterTypes.ts`
 - [[features.gear.equipRecommendedSet]] — `src/features/gear/equipRecommendedSet.ts`

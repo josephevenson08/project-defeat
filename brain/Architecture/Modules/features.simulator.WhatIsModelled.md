@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/simulator/WhatIsModelled.tsx
-lines: 101
+lines: 102
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.simulator.WhatIsModelled
 
-`src/features/simulator/WhatIsModelled.tsx` · **features** layer · 101 lines
+`src/features/simulator/WhatIsModelled.tsx` · **features** layer · 102 lines
 
 From the top of the file:
 
@@ -29,6 +29,7 @@ From the top of the file:
 - [[components.layout.Panel]] — `src/components/layout/Panel.tsx`
 - [[domain.abilities.index]] — `src/domain/abilities/index.ts`
 - [[domain.character.tbcClasses]] — `src/domain/character/tbcClasses.ts`
+- [[domain.simulation.dpsReference]] — `src/domain/simulation/dpsReference.ts`
 - [[features.simulator.bestCase]] — `src/features/simulator/bestCase.ts`
 
 ## Imported by

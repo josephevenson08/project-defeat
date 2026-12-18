@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/raids/raidSources.ts
-lines: 11
+lines: 12
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.raids.raidSources
 
-`src/features/raids/raidSources.ts` · **features** layer · 11 lines
+`src/features/raids/raidSources.ts` · **features** layer · 12 lines
 
 _No doc comment at the top of this file._
 
@@ -21,6 +21,7 @@ _No doc comment at the top of this file._
 
 - [[components.ui.Provenance]] — `src/components/ui/Provenance.tsx`
 - [[domain.bis.index]] — `src/domain/bis/index.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raids.index]] — `src/domain/raids/index.ts`
 
 ## Imported by

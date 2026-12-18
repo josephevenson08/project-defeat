@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/gear/WhatsLeft.tsx
-lines: 395
+lines: 396
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.gear.WhatsLeft
 
-`src/features/gear/WhatsLeft.tsx` · **features** layer · 395 lines
+`src/features/gear/WhatsLeft.tsx` · **features** layer · 396 lines
 
 _No doc comment at the top of this file._
 
@@ -21,6 +21,7 @@ _No doc comment at the top of this file._
 
 - [[domain.bis.index]] — `src/domain/bis/index.ts`
 - [[domain.gear.qualityColors]] — `src/domain/gear/qualityColors.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`
 - [[features.character.characterTypes]] — `src/features/character/characterTypes.ts`
 - [[features.gear.fittedItemTip]] — `src/features/gear/fittedItemTip.ts`

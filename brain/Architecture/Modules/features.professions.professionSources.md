@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/professions/professionSources.ts
-lines: 17
+lines: 18
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.professions.professionSources
 
-`src/features/professions/professionSources.ts` · **features** layer · 17 lines
+`src/features/professions/professionSources.ts` · **features** layer · 18 lines
 
 From the top of the file:
 
@@ -25,6 +25,7 @@ From the top of the file:
 
 - [[components.ui.Provenance]] — `src/components/ui/Provenance.tsx`
 - [[domain.bis.bisLists]] — `src/domain/bis/bisLists.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 
 ## Imported by
 

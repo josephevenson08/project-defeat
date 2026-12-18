@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/raids/BossJournal.tsx
-lines: 435
+lines: 436
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.raids.BossJournal
 
-`src/features/raids/BossJournal.tsx` · **features** layer · 435 lines
+`src/features/raids/BossJournal.tsx` · **features** layer · 436 lines
 
 _No doc comment at the top of this file._
 
@@ -21,6 +21,7 @@ _No doc comment at the top of this file._
 
 - [[components.ui.SpecIcon]] — `src/components/ui/SpecIcon.tsx`
 - [[domain.gear.qualityColors]] — `src/domain/gear/qualityColors.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raids.bossArt]] — `src/domain/raids/bossArt.ts`
 - [[domain.raids.index]] — `src/domain/raids/index.ts`
 - [[domain.stats.describeStats]] — `src/domain/stats/describeStats.ts`

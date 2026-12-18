@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/tierlists/tierFormat.ts
-lines: 49
+lines: 50
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.tierlists.tierFormat
 
-`src/features/tierlists/tierFormat.ts` · **features** layer · 49 lines
+`src/features/tierlists/tierFormat.ts` · **features** layer · 50 lines
 
 _No doc comment at the top of this file._
 
@@ -20,6 +20,7 @@ _No doc comment at the top of this file._
 ## Imports
 
 - [[components.ui.Provenance]] — `src/components/ui/Provenance.tsx`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.simulation.dpsReference]] — `src/domain/simulation/dpsReference.ts`
 - [[domain.tierlists.index]] — `src/domain/tierlists/index.ts`
 - [[domain.tierlists.specStanding]] — `src/domain/tierlists/specStanding.ts`

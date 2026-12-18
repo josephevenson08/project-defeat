@@ -18,6 +18,7 @@ The modules everything else leans on — change these carefully.
 
 - [[domain.character.characterTypes]] — 60 importers
 - [[domain.gear.itemTypes]] — 35 importers
+- [[domain.phase]] — 27 importers
 - [[features.character.characterTypes]] — 27 importers
 - [[features.gear.gearTypes]] — 23 importers
 - [[domain.gear.gearSlots]] — 20 importers
@@ -27,7 +28,6 @@ The modules everything else leans on — change these carefully.
 - [[domain.raids.index]] — 17 importers
 - [[domain.abilities.abilityTypes]] — 16 importers
 - [[domain.professions.professionTypes]] — 16 importers
-- [[features.gear.gearData]] — 15 importers
 
 ## By layer
 
@@ -227,7 +227,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.gems.sampleGems]] · 8 importers
 - [[domain.icons.icons]] · 5 importers
 - [[domain.icons.iconsJson.d]] · 0 importers
-- [[domain.phase]] · 10 importers
+- [[domain.phase]] · 27 importers
 - [[domain.professions.characterProfessions]] · 2 importers
 - [[domain.professions.craftingPaths]] · 2 importers
 - [[domain.professions.farmingRoutes]] · 3 importers
@@ -268,7 +268,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.simulation.classCooldowns]] · 1 importers
 - [[domain.simulation.combatConstants]] · 12 importers
 - [[domain.simulation.damageFormulas]] · 1 importers
-- [[domain.simulation.dpsReference]] · 7 importers
+- [[domain.simulation.dpsReference]] · 8 importers
 - [[domain.simulation.encounterTypes]] · 9 importers
 - [[domain.simulation.feralBleeds]] · 1 importers
 - [[domain.simulation.hitCap]] · 5 importers

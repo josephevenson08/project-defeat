@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/raidcomp/exportRosterImage.ts
-lines: 312
+lines: 313
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.raidcomp.exportRosterImage
 
-`src/features/raidcomp/exportRosterImage.ts` · **features** layer · 312 lines
+`src/features/raidcomp/exportRosterImage.ts` · **features** layer · 313 lines
 
 From the top of the file:
 
@@ -33,6 +33,7 @@ From the top of the file:
 ## Imports
 
 - [[domain.character.classColors]] — `src/domain/character/classColors.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raidcomp.index]] — `src/domain/raidcomp/index.ts`
 
 ## Imported by

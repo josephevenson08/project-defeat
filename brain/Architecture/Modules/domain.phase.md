@@ -55,9 +55,26 @@ _None._
 - [[domain.builds.addonImport]] — `src/domain/builds/addonImport.ts`
 - [[domain.gear.itemCatalogue]] — `src/domain/gear/itemCatalogue.ts`
 - [[domain.raids.sampleRaids]] — `src/domain/raids/sampleRaids.ts`
+- [[domain.simulation.dpsReference]] — `src/domain/simulation/dpsReference.ts`
 - [[domain.tierlists.tierLists]] — `src/domain/tierlists/tierLists.ts`
 - [[features.bis.RankedGearPanel]] — `src/features/bis/RankedGearPanel.tsx`
 - [[features.bis.rankedSession]] — `src/features/bis/rankedSession.ts`
+- [[features.bis.SlotBySlot]] — `src/features/bis/SlotBySlot.tsx`
+- [[features.bis.WhereItDrops]] — `src/features/bis/WhereItDrops.tsx`
+- [[features.character.CharacterStrip]] — `src/features/character/CharacterStrip.tsx`
+- [[features.gear.compareSession]] — `src/features/gear/compareSession.ts`
+- [[features.gear.GearPanel]] — `src/features/gear/GearPanel.tsx`
+- [[features.gear.gearSession]] — `src/features/gear/gearSession.ts`
+- [[features.gear.WhatsLeft]] — `src/features/gear/WhatsLeft.tsx`
+- [[features.professions.professionSources]] — `src/features/professions/professionSources.ts`
+- [[features.raidcomp.exportRosterImage]] — `src/features/raidcomp/exportRosterImage.ts`
+- [[features.raids.BossJournal]] — `src/features/raids/BossJournal.tsx`
+- [[features.raids.ForMyRaid]] — `src/features/raids/ForMyRaid.tsx`
+- [[features.raids.raidSources]] — `src/features/raids/raidSources.ts`
+- [[features.raids.RaidsPanel]] — `src/features/raids/RaidsPanel.tsx`
+- [[features.simulator.SimulationPanel]] — `src/features/simulator/SimulationPanel.tsx`
+- [[features.tierlists.tierFormat]] — `src/features/tierlists/tierFormat.ts`
+- [[features.tierlists.TierListsPanel]] — `src/features/tierlists/TierListsPanel.tsx`
 
 ## Concepts & phases
 

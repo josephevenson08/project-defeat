@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/tierlists/TierListsPanel.tsx
-lines: 114
+lines: 115
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.tierlists.TierListsPanel
 
-`src/features/tierlists/TierListsPanel.tsx` · **features** layer · 114 lines
+`src/features/tierlists/TierListsPanel.tsx` · **features** layer · 115 lines
 
 _No doc comment at the top of this file._
 
@@ -22,6 +22,7 @@ _No doc comment at the top of this file._
 ## Imports
 
 - [[components.ui.ViewSwitch]] — `src/components/ui/ViewSwitch.tsx`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raidcomp.index]] — `src/domain/raidcomp/index.ts`
 - [[domain.tierlists.index]] — `src/domain/tierlists/index.ts`
 - [[domain.tierlists.specStanding]] — `src/domain/tierlists/specStanding.ts`

@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/bis/WhereItDrops.tsx
-lines: 213
+lines: 214
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.bis.WhereItDrops
 
-`src/features/bis/WhereItDrops.tsx` · **features** layer · 213 lines
+`src/features/bis/WhereItDrops.tsx` · **features** layer · 214 lines
 
 _No doc comment at the top of this file._
 
@@ -24,6 +24,7 @@ _No doc comment at the top of this file._
 - [[components.ui.useHoverTip]] — `src/components/ui/useHoverTip.ts`
 - [[domain.bis.index]] — `src/domain/bis/index.ts`
 - [[domain.gear.qualityColors]] — `src/domain/gear/qualityColors.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.raids.index]] — `src/domain/raids/index.ts`
 - [[features.character.characterTypes]] — `src/features/character/characterTypes.ts`
 - [[features.gear.fittedItemTip]] — `src/features/gear/fittedItemTip.ts`
