@@ -25,7 +25,7 @@ const UPSTREAM_SHA = '3301fca59306a747e521274c36e073e69acc7b77'
 const UPSTREAM_URL = `https://raw.githubusercontent.com/wowsims/tbc/${UPSTREAM_SHA}/sim/core/items/all_items.go`
 
 const CACHE_PATH = resolve(HERE, `.cache/all_items.${UPSTREAM_SHA.slice(0, 8)}.go`)
-/** The tooltip dump, shared with `ingest-icons.mjs`. Read here to cross-check hand types. */
+/** The tooltip dump, shared with `ingest-icons.mjs`. Read here to cross-check hand types and healing. */
 const TOOLTIP_URL = `https://raw.githubusercontent.com/wowsims/tbc/${UPSTREAM_SHA}/assets/item_data/all_item_tooltips.csv`
 const TOOLTIP_CACHE_PATH = resolve(HERE, `.cache/all_item_tooltips.${UPSTREAM_SHA.slice(0, 8)}.csv`)
 
@@ -63,7 +63,47 @@ async function loadTooltipWeaponSlots() {
     if (slot) slots.set(id, slot)
   }
   if (slots.size === 0) throw new Error('no weapon slots parsed — the tooltip format may have moved')
-  return slots
+  return { slots, healing: tooltipHealing(csv) }
+}
+
+/**
+ * What each item's own Equip lines say about healing, keyed by item id.
+ *
+ * **Upstream's `HealingPower` counts the damage half of an asymmetric line as healing.** A tooltip
+ * reading "Increases healing done by up to 119 and damage done by up to 40" comes through as
+ * `HealingPower: 159, SpellPower: 40`, where the game gives 119 healing. The app's `healingPower` is
+ * total healing on its own (the healer estimate never adds spell power to it, and the hand-sourced
+ * items in `sampleItems.ts` record 119), so the ingest takes the damage half back off. Lines reading
+ * "damage and healing ... by up to 40" are symmetric and already right.
+ *
+ * Found on 2026-12-14 (`docs/research/track-a-catalogue-check.md`): every healing item in a 39-item
+ * check against Wowhead's live tooltips had it, and this same dump shows it on 895 items. The
+ * correction is applied only where taking `damageOnHealingLines` off leaves exactly `healing`, so an
+ * item whose lines read some other way keeps upstream's figure and is reported.
+ */
+function tooltipHealing(csv) {
+  const byId = new Map()
+  for (const line of csv.split('\n')) {
+    const comma = line.indexOf(',')
+    if (comma <= 0) continue
+    const id = Number(line.slice(0, comma))
+    if (!Number.isInteger(id)) continue
+    let healing = 0
+    let damageOnHealingLines = 0
+    for (const [, text] of line.matchAll(/Equip: (?:<a[^>]*>)?([^<]*)/g)) {
+      let m
+      if ((m = text.match(/Increases healing done by up to (\d+) and damage done by up to (\d+) for all magical spells and effects/))) {
+        healing += Number(m[1])
+        damageOnHealingLines += Number(m[2])
+      } else if ((m = text.match(/Increases damage and healing done by magical spells and effects by up to (\d+)/))) {
+        healing += Number(m[1])
+      } else if ((m = text.match(/Increases healing done by (?:spells and effects )?by up to (\d+)/))) {
+        healing += Number(m[1])
+      }
+    }
+    if (damageOnHealingLines > 0) byId.set(id, { healing, damageOnHealingLines })
+  }
+  return byId
 }
 
 /**
@@ -342,8 +382,10 @@ async function loadSource() {
 }
 
 const source = await loadSource()
-const tooltipWeaponSlots = await loadTooltipWeaponSlots()
+const { slots: tooltipWeaponSlots, healing: tooltipHealingById } = await loadTooltipWeaponSlots()
 const handTypeCorrections = []
+const healingCorrections = []
+const healingLeftAsUpstream = []
 const unmappedTally = new Map()
 const items = []
 const skipped = []
@@ -368,6 +410,18 @@ for (const line of source.split('\n')) {
   if (parsed.item.handType && expected && parsed.item.handType !== expected) {
     handTypeCorrections.push(`${parsed.item.name} (${parsed.item.wowItemId}): ${parsed.item.handType} -> ${expected}`)
     parsed.item.handType = expected
+  }
+
+  // Healing: see `tooltipHealing`. Corrected only when the arithmetic lands exactly on the tooltip.
+  const heal = tooltipHealingById.get(parsed.item.wowItemId)
+  const upstreamHealing = parsed.item.stats?.healingPower
+  if (heal && upstreamHealing !== undefined) {
+    if (upstreamHealing - heal.damageOnHealingLines === heal.healing) {
+      parsed.item.stats.healingPower = heal.healing
+      healingCorrections.push(parsed.item.wowItemId)
+    } else {
+      healingLeftAsUpstream.push(`${parsed.item.name} (${parsed.item.wowItemId}): upstream ${upstreamHealing}, tooltip ${heal.healing}`)
+    }
   }
 
   items.push(parsed.item)
@@ -407,6 +461,11 @@ if (changed) writeFileSync(OUT_PATH, json)
 if (handTypeCorrections.length > 0) {
   console.log(`\nhand type corrected from the tooltip for ${handTypeCorrections.length} weapon(s):`)
   for (const correction of handTypeCorrections) console.log(`  ${correction}`)
+}
+console.log(`\nhealing corrected to the tooltip's figure for ${healingCorrections.length} item(s) (the damage half of "healing up to X and damage up to Y" taken back off)`)
+if (healingLeftAsUpstream.length > 0) {
+  console.log(`healing left as upstream for ${healingLeftAsUpstream.length} item(s) whose lines did not add up:`)
+  for (const line of healingLeftAsUpstream) console.log(`  ${line}`)
 }
 
 const bySlot = {}

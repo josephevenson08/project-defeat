@@ -13730,3 +13730,23 @@ test('the phase is stored once, and rankings, tier lists and raids are keyed by 
   expect(t6, 'room for Hyjal and Black Temple').toBe('T6')
   expect(sampleRaids.every((raid) => raid.tier !== undefined), "every raid today has a tier set; Zul'Aman will not").toBe(true)
 })
+
+test("healing gear carries the tooltip's healing, not healing plus spell damage", () => {
+  /*
+   * wowsims' item data counts the damage half of "Increases healing done by up to X and damage done
+   * by up to Y" as healing too, so Skyshatter Helmet came in at 159 healing for a tooltip's 119. The
+   * item ingest takes the damage half back off, only where the result lands exactly on the tooltip
+   * (895 items, 2026-12-14; `docs/research/track-a-catalogue-check.md`). Symmetric "damage and
+   * healing up to Z" lines were always right and are left alone.
+   */
+  const raw = (wowItemId: number) =>
+    (rawCatalogueJson as { items: { wowItemId: number; stats?: { healingPower?: number; spellPower?: number } }[] }).items.find(
+      (item) => item.wowItemId === wowItemId,
+    )?.stats
+  expect(raw(31012), 'Skyshatter Helmet: "healing up to 119 and damage up to 40"').toMatchObject({ healingPower: 119, spellPower: 40 })
+  expect(raw(29307), 'Band of Eternity, a Phase 2 ring: "healing up to 55 and damage up to 19"').toMatchObject({ healingPower: 55 })
+  expect(raw(16818), 'Netherwind Belt: "damage and healing up to 23", untouched').toMatchObject({ healingPower: 23, spellPower: 23 })
+  // The override layer of hand-sourced items always used the tooltip's figure; the two now agree.
+  expect(getItemByWowItemId(29991)?.stats.healingPower, 'Sunhawk Leggings, hand-sourced').toBe(108)
+  expect(raw(29991)?.healingPower, 'Sunhawk Leggings, ingested').toBe(108)
+})
