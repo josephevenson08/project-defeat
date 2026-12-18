@@ -12,7 +12,7 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 ## Go/no-go summary (Day 14, 2026-11-16; kept current by later runs)
 
-**Short answer (Day 45, 2026-12-17): Track A (packages 1 to 3) is built and mostly passes its checks. Still NO-GO for the data packages (4 to 7) and the switch-on (8). The Sunwell test realm (PTR) opened on 2026-12-15, and no patch notes for it have been read.**
+**Short answer (Day 46, 2026-12-18): Track A (packages 1 to 3) is built and mostly passes its checks. Still NO-GO for the data packages (4 to 7) and the switch-on (8). The Sunwell test realm (PTR) opened on 2026-12-15, and no patch notes for it have been read (Day 46: searched again, none found).**
 
 | Part of the job | Verdict | Why |
 | --- | --- | --- |
@@ -1121,6 +1121,8 @@ Some of this text describes data that really is Phase 2 (logs, simulator referen
 - One forum reply mentions a PTR vendor for consumables, enchants and gems. That is a player's request, not a source for what is in the patch.
 - Why it matters: item data for Sunwell can now be checked before launch, and the simulator's "no balance change" finding has to be re-checked against the 2.5.6 notes when they can be read.
 - Day 45: the Blizzard thread was read in full. The opening post has a title and a link to the PTR forum category, and the replies name no changes. Three searches found no development notes. Wowhead's news and Blue Tracker pages came back with no post list, so a Wowhead report could exist unseen.
+
+- Day 46: a fourth search for PTR development notes found none. Blizzard's forum has dev-note threads for the earlier phases (Phase 1 and Phase 2 PTR), which shows the form to look for, but no Sunwell one turned up. Wowhead's Blue Tracker again loaded without a post list. A Warcraft Tavern article titled "Sunwell Plateau now available on TBC Classic PTR" is from **2022-04-15** (patch 2.5.4, original Classic), not this PTR; do not count it as a source for 2.5.6. Wowhead's Phase 5 overview guide is labelled patch 2.5.6 but was last updated 2026-01-08, and says nothing on class, gem, consumable or badge changes (a reader comment says the badge changes are missing). Warcraft Tavern's Sunwell loot page lists boss loot with no date or PTR note: three Tier 6 token slots spread over Kalecgos (bracers), Brutallus (belt) and Felmyst (boots), which matches the original game; it is a lead for loot, not a verified Anniversary list.
 
 ### Day 45 additions: Shattered Sun rewards against the catalogue (2026-12-17)
 
@@ -2780,6 +2782,29 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 **Next (Day 46)**
 - Try the PTR development notes again. Check the Sunwell badge vendor and Magisters' Terrace items against the catalogue if a list loads.
 
+### Day 46: 2026-12-18
+
+**Done**
+- Reset to `origin/main` (`889d7a7`). The `add_repo` and `register_repo_root` tools were again not offered; the existing clone was used.
+- Did yesterday's list: searched four ways for Sunwell PTR development notes, and checked Blizzard's hotfix page for new TBC entries.
+- Read Wowhead's Phase 5 overview guide, Warcraft Tavern's Sunwell loot page (first 100,000 of 110,398 characters), wowcalc's patch-note page, Warcraft Tavern's "Sunwell Plateau now available on PTR" article, and the Wowhead Blue Tracker.
+- Did not reach the Sunwell badge vendor or Magisters' Terrace catalogue check: no usable item list loaded for them. No repo reads today; no tests or ingest scripts run.
+
+**Learned**
+- Still no 2.5.6 development notes. Blizzard has posted dev-note threads for earlier phases, so one is likely to appear before 2027-01-14; the run should keep looking.
+- The newest hotfix section is 2026-12-15, with no Burning Crusade Classic entry (nothing newer than Day 45's read).
+- Warcraft Tavern's Sunwell loot page gives a boss-by-boss list (Kalecgos, Brutallus, Felmyst, Sacrolash and Althyess, M'uru; Kil'jaeden was beyond the part read). It is undated and its Tier 6 slot split matches the original game, so treat it as a lead. The page is large, and the last 10,398 characters were not read.
+- Wowhead's Phase 5 guide says the Shattered Sun vendors sell item level 115 weapons and trinkets and that Sunwell drops the remaining Tier 6 bracers, belts and boots. It is a Wowhead page last updated 2026-01-08, so it is original-game-era text, and its date is before the Anniversary Sunwell date was set.
+
+**Corrections**
+- Do not use the Warcraft Tavern article "Sunwell Plateau now available on TBC Classic PTR": it is from 2022 (patch 2.5.4). The search listing placed it next to the 2026 article, and it could be mistaken for it.
+
+**Still unsure**
+- What is in patch 2.5.6; the two gem tags (Regal Nightseye, Steady Seaspray Emerald); whether the test suite is green; Phase 4 tank and current DPS letters; all Phase 3 lists; the Horseman helm and other rings; what 281912 is; older raids' attunements; the two disputed badge items; whether the Sunwell badge changes the Wowhead comment mentions exist.
+
+**Next (Day 47)**
+- Look again for the Sunwell development notes (try Blizzard's PTR forum category and the Phase 2 notes thread as a model). Read the last part of the Tavern Sunwell loot page. If a loot list loads, start matching Sunwell items against the catalogue by id. Check for a 2026-12-17 or later hotfix post.
+
 ## Sources (Day 45)
 
 - Blizzard forum, Sunwell PTR underway (2026-12-15): https://us.forums.blizzard.com/en/wow/t/fury-of-the-sunwell-ptr-testing-is-now-underway/2450837/1
@@ -2789,3 +2814,13 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Wowhead news, Sunwell announced: https://www.wowhead.com/tbc/news/fury-of-the-sunwell-patch-announced-for-tbc-anniversary-384068
 - Wowhead news, new epic gems (2026-09-02): https://www.wowhead.com/tbc/news/how-to-acquire-new-epic-gems-in-tbc-anniversary-382663
 - Loaded with nothing usable: https://www.wowhead.com/tbc , https://www.wowhead.com/tbc/blue-tracker , https://us.forums.blizzard.com/en/wow/c/wow-classic/the-burning-crusade-classic/335 (copy from 2026-10-18)
+
+## Sources (Day 46)
+
+- Wowhead, Phase 5 overview guide (updated 2026-01-08): https://www.wowhead.com/tbc/guide/phase-5-overview-sunwell-plateau-swp-burning-crusade-classic
+- Warcraft Tavern, Sunwell Plateau loot (undated): https://www.warcrafttavern.com/tbc/guides/sunwell-plateau-loot/
+- Warcraft Tavern, Sunwell on the original PTR (2022-04-15; not this PTR): https://warcrafttavern.com/tbc/news/sunwell-plateau-now-available-on-tbc-classic-ptr
+- Blizzard hotfixes, newest section 2026-12-15: https://news.blizzard.com/en-us/article/24315749/hotfixes
+- Blizzard forum, Phase 2 PTR development notes (model of the form to look for): https://us.forums.blizzard.com/en/wow/t/2298815
+- wowcalc patch notes (original patches only; no 2.5.6 notes): https://wowcalc.net/en/tbc/patch-notes
+- Loaded with no post list: https://www.wowhead.com/tbc/blue-tracker/forums/us
