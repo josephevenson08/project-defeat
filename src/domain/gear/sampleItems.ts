@@ -1045,10 +1045,10 @@ export const sampleItems: readonly GearItem[] = [
     unique: true,
     roles: ['Healer'],
     effect: { kind: 'proc', statBonus: { spellHasteRating: 320 }, durationSeconds: 6, cooldownSeconds: 45, chancePercent: 10 },
-    stats: { healingPower: 70 },
+    stats: { spellPower: 24, healingPower: 70 },
     instance: 'The Black Morass',
     boss: 'Aeonus',
-    notes: "Its effect is a proc rather than the on-use the previous note described, and is now modelled at average uptime. Healing power corrected from 34 to a real 70. Its effect is a PROC rather than a Use as previously described: 10% chance, 45s internal cooldown, +320 haste rating for 6s. Unmodelled either way. Stats read off Wowhead's raw TBC tooltip JSON. The flag stays for a different reason than before: this trinket's effect is unmodelled by a flat-stats simulator, so the entry understates it by whatever that effect is worth. The number is sourced; the model is incomplete.",
+    notes: "Spell damage 24 added on 2026-12-18: the tooltip's line is 'healing up to 70 and damage up to 24', and this entry had kept only the healing half (wowsims' cached copy of the Wowhead tooltip, and the ingested record, agree). Its effect is a proc rather than the on-use the previous note described, and is now modelled at average uptime. Healing power corrected from 34 to a real 70. Its effect is a PROC rather than a Use as previously described: 10% chance, 45s internal cooldown, +320 haste rating for 6s. Unmodelled either way. Stats read off Wowhead's raw TBC tooltip JSON. The flag stays for a different reason than before: this trinket's effect is unmodelled by a flat-stats simulator, so the entry understates it by whatever that effect is worth. The number is sourced; the model is incomplete.",
   },
   {
     id: 'lightfathom-scepter',
