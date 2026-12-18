@@ -19,6 +19,7 @@ import type { GearGroup, GearSession } from './gearSession'
 import type { EquippedGear, EquippedSlot, GearItem, GearSlot } from './gearTypes'
 import { ItemIcon } from './ItemIcon'
 import { slotGlyph } from './slotGlyphs'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type WhatsLeftProps = {
   character: CharacterProfile
@@ -377,7 +378,7 @@ export function WhatsLeft({
       )}
 
       <p className="gear-left-note">
-        "Best" is rank 1 on Wowhead's {character.spec} {character.className} Phase 2 list for the slot (for the second ring and trinket, the
+        "Best" is rank 1 on Wowhead's {character.spec} {character.className} Phase {CURRENT_PHASE} list for the slot (for the second ring and trinket, the
         best one the first leaves free). Enchants and gems are the guide's; bosses are from the app's raid loot tables, tier pieces from their
         tokens.
       </p>

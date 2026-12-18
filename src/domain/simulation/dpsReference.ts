@@ -1,4 +1,5 @@
 import type { TbcClass, TbcSpec } from '../character/characterTypes'
+import type { PhaseId } from '../phase'
 
 /**
  * What each DPS spec's best players parse in Phase 2, from logs rather than from theory.
@@ -58,7 +59,14 @@ export const DPS_REFERENCE_READ_ON = '2026-11-02'
 
 export const DPS_REFERENCE_URL = 'https://fresh.warcraftlogs.com'
 
-export const DPS_REFERENCE_SOURCE = `Warcraft Logs Fresh, SSC / TK statistics, Phase 2, all bosses, 95th percentile, read ${DPS_REFERENCE_READ_ON}`
+/**
+ * The phase the table below was read for: part of the datum, like the date, and not the app's phase.
+ * Text about these figures says this, so it stays true when `CURRENT_PHASE` moves before the logs
+ * are read again (the Day 44 Track A check, 2026-12-18).
+ */
+export const DPS_REFERENCE_PHASE: PhaseId = 2
+
+export const DPS_REFERENCE_SOURCE = `Warcraft Logs Fresh, SSC / TK statistics, Phase ${DPS_REFERENCE_PHASE}, all bosses, 95th percentile, read ${DPS_REFERENCE_READ_ON}`
 
 /** Where the tier letters come from, which is not where the DPS comes from. */
 export const DPS_TIER_READ_ON = '2026-08-23'

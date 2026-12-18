@@ -1,5 +1,6 @@
 import type { ProvenanceSource } from '../../components/ui/Provenance'
 import { bisRankingsFetchedAt } from '../../domain/bis/bisLists'
+import { CURRENT_PHASE } from '../../domain/phase'
 import zoneMaps from '../../domain/professions/zoneMaps.json' with { type: 'json' }
 
 /**
@@ -11,6 +12,6 @@ export const professionSources: readonly ProvenanceSource[] = [
   { name: "recipes and colours from Wowhead, paths computed here", href: 'https://www.wowhead.com/tbc', verb: 'ingested' },
   { name: 'gathering spawns from Wowhead', verb: 'ingested' },
   { name: "Wowhead's TBC zone maps", readOn: zoneMaps.fetchedAt, verb: 'ingested' },
-  { name: "items from Wowhead's Phase 2 lists for 27 specs", readOn: bisRankingsFetchedAt, verb: 'ingested' },
+  { name: `items from Wowhead's Phase ${CURRENT_PHASE} lists for 27 specs`, readOn: bisRankingsFetchedAt, verb: 'ingested' },
   { name: 'payoffs from Icy Veins and Wowhead' },
 ]

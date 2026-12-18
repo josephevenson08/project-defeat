@@ -21,6 +21,7 @@ import {
 import { hasBossArt } from '../../domain/raids/bossArt'
 import { LootIcon } from './LootIcon'
 import { lootKey, slotName, type LootTipBinder } from './raidLootTip'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type ForMyRaidProps = {
   raid: Raid
@@ -265,7 +266,7 @@ export function ForMyRaid({ raid, saved, onPlanRaid, onJump, bindTip }: ForMyRai
       </div>
 
       <p className="raid-plan-about">
-        Who wants what: each raider's spec and Wowhead's Phase 2 list for it (27 lists; Rogue's three specs and Priest's two healers share
+        Who wants what: each raider's spec and Wowhead's Phase {CURRENT_PHASE} list for it (27 lists; Rogue's three specs and Priest's two healers share
         one). A token counts for whoever ranks a set piece it buys.
       </p>
     </div>

@@ -2,6 +2,7 @@ import type { ProvenanceSource } from '../../components/ui/Provenance'
 import { bisRankingsFetchedAt, type BisList } from '../../domain/bis'
 import { raidLootFetchedAt } from '../../domain/raids'
 import type { GearSlot } from './gearTypes'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 /**
  * Where Compare is, kept by `App` for the session so a visit to another tab returns to it: the slot,
@@ -17,7 +18,7 @@ export const initialCompareSession: CompareSession = { slot: 'Head' }
 export function compareSources(list: BisList | undefined): readonly ProvenanceSource[] {
   return [
     {
-      name: list ? `ranks from Wowhead's ${list.spec} ${list.className} Phase 2 list` : "ranks from Wowhead's Phase 2 lists",
+      name: list ? `ranks from Wowhead's ${list.spec} ${list.className} Phase ${list.phase} list` : `ranks from Wowhead's Phase ${CURRENT_PHASE} lists`,
       href: list?.sourceUrl,
       readOn: bisRankingsFetchedAt,
       verb: 'ingested',

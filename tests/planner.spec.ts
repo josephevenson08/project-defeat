@@ -13711,7 +13711,22 @@ test('the phase is stored once, and rankings, tier lists and raids are keyed by 
     .filter((file) => /\.(ts|tsx)$/.test(file))
     .filter((file) => /^\s*(export\s+)?const\s+\w*PHASE\w*\s*(:\s*\w+\s*)?=\s*\d/im.test(readFileSync(resolve(process.cwd(), 'src', file), 'utf8')))
     .map((file) => file.replaceAll('\\', '/'))
-  expect(stored, 'only phase.ts stores a phase number').toEqual(['domain/phase.ts'])
+  // The logs reference also records the phase it was read for, as it records the date: a datum about
+  // that read, not the app's phase.
+  expect(stored, "only phase.ts stores the app's phase").toEqual(['domain/phase.ts', 'domain/simulation/dpsReference.ts'])
+
+  // And no screen types the phase into its words (the Day 44 Track A check found 19 that did). Two
+  // lines state a Phase 2 game fact, Seal of Blood being Horde-only, which question 16 may change.
+  const typed = readdirSync(resolve(process.cwd(), 'src'), { recursive: true, encoding: 'utf8' })
+    .filter((file) => /^(features|components)[\\/].*\.(ts|tsx)$/.test(file))
+    .flatMap((file) =>
+      readFileSync(resolve(process.cwd(), 'src', file), 'utf8')
+        .split(/\r?\n/)
+        .filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line))
+        .filter((line) => /Phase 2\b|phase [!=]== 2\b/.test(line) && !line.includes('Seal of Blood is Horde-only in Phase 2'))
+        .map((line) => `${file.replaceAll('\\', '/')}: ${line.trim().slice(0, 80)}`),
+    )
+  expect(typed, 'screen text reads the phase from phase.ts or from its data').toEqual([])
 
   // Package 2: every list carries its phase, and the lookups pick by it.
   expect(allBisLists.every((list) => list.phase === 2), 'every ranked list today is Phase 2').toBe(true)

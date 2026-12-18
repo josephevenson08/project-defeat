@@ -1,6 +1,7 @@
 import type { ProvenanceSource } from '../../components/ui/Provenance'
 import { bisRankingsFetchedAt, type BisList } from '../../domain/bis'
 import { raidLootFetchedAt } from '../../domain/raids'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 export type GearView = 'sheet' | 'left'
 export type GearGroup = 'slot' | 'where'
@@ -19,7 +20,7 @@ export const initialGearSession: GearSession = { view: 'sheet', onlyLeft: false,
 export function gearSources(list: BisList | undefined): readonly ProvenanceSource[] {
   return [
     {
-      name: list ? `"best" from Wowhead's ${list.spec} ${list.className} Phase 2 list` : "\"best\" from Wowhead's Phase 2 lists",
+      name: list ? `"best" from Wowhead's ${list.spec} ${list.className} Phase ${list.phase} list` : `"best" from Wowhead's Phase ${CURRENT_PHASE} lists`,
       href: list?.sourceUrl,
       readOn: bisRankingsFetchedAt,
       verb: 'ingested',

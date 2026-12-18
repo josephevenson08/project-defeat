@@ -23,6 +23,7 @@ import { RaidAbout } from './RaidAbout'
 import { listName, lootKey, slotName, type LootTipBinder } from './raidLootTip'
 import { defaultJournalPage, journalPages, type JournalPage } from './raidsSession'
 import { cue } from '../../lib/motion'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type BossJournalProps = {
   raid: Raid
@@ -375,7 +376,7 @@ function JournalLoot({
             </>
           ) : (
             <p className="journal-empty">
-              No drop from {fromTrash ? "this raid's notable trash" : 'this boss'} is on Wowhead's Phase 2 {who} list. Pick another spec,
+              No drop from {fromTrash ? "this raid's notable trash" : 'this boss'} is on Wowhead's Phase {CURRENT_PHASE} {who} list. Pick another spec,
               or see everything below.
             </p>
           )}

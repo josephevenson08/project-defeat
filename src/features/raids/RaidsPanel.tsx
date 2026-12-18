@@ -20,6 +20,7 @@ import { ForMyRaid } from './ForMyRaid'
 import { LootSearchResults } from './LootSearchResults'
 import { listName, lootKey, raidLootTip, slotName } from './raidLootTip'
 import { defaultJournalPage, type RaidsSession } from './raidsSession'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type RaidsPanelProps = {
   session: RaidsSession
@@ -127,7 +128,7 @@ export function RaidsPanel({ session, onSession, yours, onPlanRaid }: RaidsPanel
           Every boss, <em>every drop</em>, and who wants it.
         </h1>
         <p>
-          Pick a raid, then a boss: its loot as the game shows it, with your spec's picks marked from Wowhead's Phase 2 lists. Switch to your
+          Pick a raid, then a boss: its loot as the game shows it, with your spec's picks marked from Wowhead's Phase {CURRENT_PHASE} lists. Switch to your
           raid to see who in it wants each drop, and which drops will be contested.
         </p>
         <div className="raid-pick" role="group" aria-label="Choose a raid">

@@ -22,6 +22,7 @@ import {
 import { SpecCard, TierLetter } from './SpecCard'
 import { SpecTip } from './SpecTip'
 import { LOGS_READ_ON, TIERS_READ_ON, formatDps, ordinal, plural, specName } from './tierFormat'
+import { DPS_REFERENCE_PHASE } from '../../domain/simulation/dpsReference'
 
 type Sort = 'by-logs' | 'by-wowhead'
 
@@ -101,7 +102,7 @@ export function AgainstTheLogs({ yours, raidCount }: AgainstTheLogsProps) {
         </ul>
         <p className="tier-logs-about">
           Wowhead's tiers are their guide writers' judgement ({dpsList?.title.replace(/ - Wowhead$/, '')}). The DPS is each spec's 95th
-          percentile on Warcraft Logs for Serpentshrine Cavern and Tempest Keep, all bosses, Phase 2{LOGS_READ_ON ? `, read ${LOGS_READ_ON}` : ''}; the
+          percentile on Warcraft Logs for Serpentshrine Cavern and Tempest Keep, all bosses, Phase {DPS_REFERENCE_PHASE}{LOGS_READ_ON ? `, read ${LOGS_READ_ON}` : ''}; the
           tier letters are archon.gg's{TIERS_READ_ON ? `, read ${TIERS_READ_ON}` : ''}.
         </p>
       </Panel>

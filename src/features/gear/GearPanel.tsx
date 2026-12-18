@@ -15,6 +15,7 @@ import type { RecommendedSet } from './equipRecommendedSet'
 import { SlotPane } from './SlotPane'
 import { WhatsLeft } from './WhatsLeft'
 import { cue } from '../../lib/motion'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type GearPanelProps = {
   character: CharacterProfile
@@ -155,7 +156,7 @@ export function GearPanel({ character, role, gear, onChange, onEquipRecommended,
       {nothingEquipped ? (
         <div className="gear-empty" data-testid="gear-empty">
           <h3>Nothing equipped yet</h3>
-          <p>Start from the Phase 2 list for {character.spec} {character.className}, then change whatever you like.</p>
+          <p>Start from the Phase {CURRENT_PHASE} list for {character.spec} {character.className}, then change whatever you like.</p>
           <div className="gear-empty-actions">
             <button type="button" className="gear-empty-action" data-testid="equip-recommended" onClick={equipRecommended}>
               Equip the recommended set

@@ -2,6 +2,7 @@ import type { ProvenanceSource } from '../../components/ui/Provenance'
 import { DPS_REFERENCE_READ_ON, DPS_REFERENCE_URL, DPS_TIER_READ_ON, DPS_TIER_URL } from '../../domain/simulation/dpsReference'
 import { getTierList, tierListsFetchedAt } from '../../domain/tierlists'
 import type { SpecStanding } from '../../domain/tierlists/specStanding'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 const ROLE_WORD = { DPS: 'damage', Healer: 'healing', Tank: 'tanking' } as const
 
@@ -28,7 +29,7 @@ export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n ==
 /** Where the tab's numbers come from, for the line under the top bar. */
 export const tierListSources: readonly ProvenanceSource[] = [
   {
-    name: "Wowhead's Phase 2 PvE tier lists",
+    name: `Wowhead's Phase ${CURRENT_PHASE} PvE tier lists`,
     href: getTierList('DPS')?.sourceUrl,
     readOn: tierListsFetchedAt,
     verb: 'ingested',

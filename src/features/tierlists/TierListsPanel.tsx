@@ -8,6 +8,7 @@ import { loadRoster } from '../raidcomp/rosterStorage'
 import { AgainstTheLogs } from './AgainstTheLogs'
 import { TierBoard } from './TierBoard'
 import { specName } from './tierFormat'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 export type TierListsView = 'board' | 'logs'
 
@@ -57,12 +58,12 @@ export function TierListsPanel({ highlight, view, onViewChange, selected, onSele
   return (
     <>
       <section className="tier-hero" aria-labelledby="tier-hero-title">
-        <p className="eyebrow">Spec Tier Lists · Phase 2 · the board and the logs</p>
+        <p className="eyebrow">Spec Tier Lists · Phase {CURRENT_PHASE} · the board and the logs</p>
         <h1 id="tier-hero-title">
           Where every spec stands in <em>Tier 5 raiding</em>.
         </h1>
         <p>
-          Wowhead's three Phase 2 rankings as a board of spec icons: press any spec for its place on every list, what the logs say and
+          Wowhead's three Phase {CURRENT_PHASE} rankings as a board of spec icons: press any spec for its place on every list, what the logs say and
           what it brings to a raid. Switch to the logs to see Wowhead's tiers against what players actually parse.
         </p>
         <ul className="tier-hero-facts" aria-label="What is on this page">

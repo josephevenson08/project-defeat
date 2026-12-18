@@ -20,6 +20,7 @@ import { fittedItemTip } from '../gear/fittedItemTip'
 import { ItemIcon } from '../gear/ItemIcon'
 import { SlotStrip } from '../gear/SlotStrip'
 import { slotGlyph } from '../gear/slotGlyphs'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type SlotBySlotProps = {
   character: CharacterProfile
@@ -63,7 +64,7 @@ export function SlotBySlot({ character, gear, lists, slot, onSlot, onEquip }: Sl
   return (
     <div className="ranked-slot-view">
       <p className="ranked-lead">
-        Wowhead's {character.spec} {character.className} Phase 2 order for each slot, best first. Pick a slot from your gear. Each item is
+        Wowhead's {character.spec} {character.className} Phase {CURRENT_PHASE} order for each slot, best first. Pick a slot from your gear. Each item is
         shown with the guide's enchant for the slot and its gem for each socket colour; Equip puts it on, and the Gear tab shows it too.
       </p>
       <SlotStrip

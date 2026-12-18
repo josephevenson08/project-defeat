@@ -2,6 +2,7 @@ import { Panel } from '../../components/layout/Panel'
 import { getRotationAbilities } from '../../domain/abilities'
 import { tbcClasses } from '../../domain/character/tbcClasses'
 import { specTrust, trustRange } from './bestCase'
+import { DPS_REFERENCE_PHASE } from '../../domain/simulation/dpsReference'
 
 /**
  * How many specs have a real multi-ability rotation, **computed rather than written down**.
@@ -87,7 +88,7 @@ export function WhatIsModelled() {
         </div>
       </div>
       <p className="sim-quote" data-testid="simulation-range">
-        Measured against Warcraft Logs&apos; Phase 2 95th percentiles for the {firmCount} DPS specs with a firm reference, the model reads{' '}
+        Measured against Warcraft Logs&apos; Phase {DPS_REFERENCE_PHASE} 95th percentiles for the {firmCount} DPS specs with a firm reference, the model reads{' '}
         <b>{low.toFixed(2)}×</b> to <b>{high.toFixed(2)}×</b> low, and none may read above its reference. Lowest today: {worst.spec}{' '}
         {worst.className}.{thinNames ? ` ${thinNames} ${thinCount === 1 ? 'is' : 'are'} left out: too few parses of a spec raiders were told not to play.` : ''}
       </p>

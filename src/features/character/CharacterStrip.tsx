@@ -3,6 +3,7 @@ import { SelectField } from '../../components/ui/SelectField'
 import { getRoleAccentColor } from '../../domain/character/roleTheme'
 import { factions, getClassDefinition, getClassesForRace, isClassLegalForRace, racesByFaction, getRoleForSpec } from './characterData'
 import type { CharacterClass, CharacterProfile, CharacterSpec, Faction, Race } from './characterTypes'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type CharacterStripProps = {
   character: CharacterProfile
@@ -54,7 +55,7 @@ export function CharacterStrip({ character, onChange, onRestart }: CharacterStri
           {character.race} {character.spec} {character.className}
         </h2>
         <p className="character-strip-meta">
-          {character.faction} · Phase 2{held.length > 0 ? ` · ${held.join(', ')}` : ''}
+          {character.faction} · Phase {CURRENT_PHASE}{held.length > 0 ? ` · ${held.join(', ')}` : ''}
         </p>
         <button
           type="button"

@@ -1,6 +1,7 @@
 import { getClassColor } from '../../domain/character/classColors'
 import { PARTY_SIZE, getRaidBuild, raidBuildsByClass } from '../../domain/raidcomp'
 import type { Roster, RosterSlot } from '../../domain/raidcomp'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 /**
  * Renders a roster to a PNG a raid leader can paste into Discord.
@@ -182,7 +183,7 @@ export function drawRoster(
   const filled = roster.groups.flat().filter(Boolean).length
   ctx.fillStyle = INK.faint
   ctx.font = '11px ui-monospace, Consolas, monospace'
-  ctx.fillText(`${filled} of ${roster.size} seats · TBC Phase 2`, PADDING, cursor)
+  ctx.fillText(`${filled} of ${roster.size} seats · TBC Phase ${CURRENT_PHASE}`, PADDING, cursor)
 
   roster.groups.forEach((group, groupIndex) => {
     const x = PADDING + groupIndex * (COLUMN_WIDTH + GAP)

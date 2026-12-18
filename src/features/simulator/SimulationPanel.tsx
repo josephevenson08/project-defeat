@@ -15,6 +15,7 @@ import type { SimulationResult } from './simulationTypes'
 import { StatPriority } from './StatPriority'
 import { TheEstimate } from './TheEstimate'
 import { WhatIsModelled } from './WhatIsModelled'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type SimulationPanelProps = {
   character: CharacterProfile
@@ -64,7 +65,7 @@ export function SimulationPanel({
   return (
     <>
       <section className="sim-hero" aria-labelledby="sim-hero-title">
-        <p className="eyebrow">Simulation · Phase 2 · DPS specs</p>
+        <p className="eyebrow">Simulation · Phase {CURRENT_PHASE} · DPS specs</p>
         <h1 id="sim-hero-title">
           Estimate your DPS against <em>one fixed raid boss</em>.
         </h1>

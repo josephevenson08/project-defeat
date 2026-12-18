@@ -10,6 +10,7 @@ import type { EquippedGear, GearItem, GearSlot } from '../gear/gearTypes'
 import { ItemIcon } from '../gear/ItemIcon'
 import { slotGlyph } from '../gear/slotGlyphs'
 import { fittedItemTip } from '../gear/fittedItemTip'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type WhereItDropsProps = {
   character: CharacterProfile
@@ -112,7 +113,7 @@ export function WhereItDrops({ character, gear, items, onlyUpgrades, onOnlyUpgra
   return (
     <div className="ranked-where-view">
       <p className="ranked-lead">
-        Every item on Wowhead's {character.spec} {character.className} Phase 2 list, grouped by where you get it, with raid bosses in kill
+        Every item on Wowhead's {character.spec} {character.className} Phase {CURRENT_PHASE} list, grouped by where you get it, with raid bosses in kill
         order. What you wear is ticked; anything ranked above what you wear in its slot is an upgrade.
       </p>
       <div className="ranked-sum" data-testid="ranked-summary">
@@ -152,11 +153,11 @@ export function WhereItDrops({ character, gear, items, onlyUpgrades, onOnlyUpgra
           return (
             <section
               key={raid.id}
-              className={`ranked-group${raid.phase === 2 ? ' is-wide' : ''}`}
+              className={`ranked-group${raid.phase === CURRENT_PHASE ? ' is-wide' : ''}`}
               aria-label={raidShortName(raid)}
               data-testid={`ranked-group-${raid.id}`}
             >
-              {heading(raidShortName(raid), raid.phase === 2 ? 'This tier' : 'Last tier', group)}
+              {heading(raidShortName(raid), raid.phase === CURRENT_PHASE ? 'This tier' : raid.phase === CURRENT_PHASE - 1 ? 'Last tier' : 'Earlier tiers', group)}
               {bosses.map((boss) => (
                 <div key={boss.id} className="ranked-boss">
                   <h5>
