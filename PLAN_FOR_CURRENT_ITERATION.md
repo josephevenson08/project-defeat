@@ -12,7 +12,7 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 ## Go/no-go summary (Day 14, 2026-11-16; kept current by later runs)
 
-**Short answer (Day 47, 2026-12-19): the owner answered the blocking questions on 2026-12-18 (see "Owner's answers of 2026-12-18" below), so the data packages 4, 6 and 7 are now GO once the owner has saved the Wowhead pages. Track A is built, and its two small gaps were closed on 12-18. Packages 5 and 8 are still waiting. The Sunwell test realm (PTR) opened on 2026-12-15 and no patch notes for it have been read (Day 47: searched again, none found).**
+**Day 48 (2026-12-20): one new fact. One outlet (kami-labs.fr, 12-17, quoting a Blizzard post) says the Sunwell raid itself is open on the 2.5.6 PTR only for a test window, 2026-12-18 12:00 PST to about 12-21; nothing about class or item changes. Verdicts unchanged.** **Short answer (Day 47, 2026-12-19): the owner answered the blocking questions on 2026-12-18 (see "Owner's answers of 2026-12-18" below), so the data packages 4, 6 and 7 are now GO once the owner has saved the Wowhead pages. Track A is built, and its two small gaps were closed on 12-18. Packages 5 and 8 are still waiting. The Sunwell test realm (PTR) opened on 2026-12-15 and no patch notes for it have been read (Day 47: searched again, none found).**
 
 | Part of the job | Verdict | Why |
 | --- | --- | --- |
@@ -1324,6 +1324,7 @@ These need an answer before the plan can be called final. The daily runs add to 
 
 32. **Healing figures on today's screens.** (Added Day 44, from the owner's package 3 note) Healing gear shows the tooltip's healing plus its spell damage, on every healing item checked, Phase 2 ones included. It affects tooltips and stat totals, not DPS numbers. Fix it now as its own change (a `src/` change to data or display), or leave it documented until the data is re-ingested (question 8)? A fix needs a check of how weights and rankings read that field first. **(ANSWERED 2026-12-18, read on Day 47: fixed in the item ingest the same day, with a test)**
 33. **Leftover "Phase 2" text.** (Added Day 44) 19 screen files still type the phase instead of reading it. Sweep them now (no visible change) or leave it for the switch-on commit (package 8)? **(ANSWERED 2026-12-18, read on Day 47: swept; a test now fails on typed Phase 2 text)**
+34. **Is package 5 (gems, consumables, professions; questions 27 to 30) in the first release?** (Added Day 48) The 2026-12-18 answers cover packages 4, 6 and 7 only. If package 5 is out, gems and consumables keep today's Phase 2 gaps at switch-on. If it is in, it needs its own saved pages or a source. Not decided here.
 
 Note (Day 44): questions 21 and 22 have been answered by action (Track A went straight to `main` on 2026-12-14). Question 4 is more urgent with the Sunwell PTR open.
 
@@ -2868,3 +2869,33 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Blizzard forum, Phase 1 PTR development notes (not Sunwell; model only): https://us.forums.blizzard.com/en/wow/t/2201610
 - Wowhead guide addresses seen in search titles (not opened): https://www.wowhead.com/tbc/guide/druid-healer-za-phase-4-best-in-slot-gear-burning-crusade , https://www.wowhead.com/tbc/guide/shaman-healer-za-phase-4-best-in-slot-gear-burning-crusade , https://www.wowhead.com/tbc/guide/fire-mage-dps-za-phase-4-best-in-slot-gear-burning-crusade , https://www.wowhead.com/tbc/guide/frost-mage-dps-za-phase-4-best-in-slot-gear-burning-crusade , https://www.wowhead.com/tbc/guide/beast-mastery-hunter-dps-za-phase-4-best-in-slot-gear-burning-crusade , https://www.wowhead.com/tbc/guide/survival-hunter-dps-za-phase-4-best-in-slot-gear-burning-crusade , https://www.wowhead.com/tbc/guide/retribution-paladin-dps-za-phase-4-best-in-slot-gear-burning-crusade , https://www.wowhead.com/tbc/guide/elemental-shaman-dps-za-phase-4-best-in-slot-gear-burning-crusade , https://www.wowhead.com/tbc/guide/arms-warrior-dps-za-phase-4-best-in-slot-gear-burning-crusade
 - Repo (read-only): `docs/dev-log/HANDOFF.md`, commits `44a702c`, `8714b4c`, `29c840c`, `e7a59a8`, `fccfc8f`
+
+### Day 48: 2026-12-20
+
+**Done**
+- Reset to `origin/main` (`1414230`, nothing newer). `add_repo` and `register_repo_root` were again not offered; the existing clone was used. No repo files other than this one were changed.
+- Tried to open a Wowhead Phase 4 guide (Fire Mage, Arcane Mage) to confirm it matches the checklist: the first fetches needed an approval nobody could give while this run was unattended, and the Arcane Mage page then also needed approval. **Not confirmed.** Day 47's guide addresses are still search titles only.
+- Searched for Sunwell PTR development notes and for a 12-17 hotfix. Read kami-labs.fr, the Warcraft Tavern PTR article, the Blizzard EU forum thread and Blizzard's hotfix page (a stored copy dated 12-19).
+
+**Learned**
+- kami-labs.fr (2026-12-17, quoting Blizzard's Kaivax): the Sunwell Plateau raid opens for PTR testing **Friday 2026-12-18 at 12:00 noon PST, to Monday 12-21 (9 PM Paris)**. Bosses named: Kalecgos, Brutallus, Felmyst, the Eredar Twins, M'uru, Kil'jaeden; no attunement; all bosses open. The PTR is **version 2.5.6**. No class, balance or item change is listed, and no development-notes link. Single source, Blizzard's own thread not opened (it needed approval); Warcraft Tavern's article does not mention the window. Unverified.
+- Blizzard's EU thread "Fury of the Sunwell PTR Testing is now Underway" (12-15) has no body text in the copy read, so it adds nothing.
+- Hotfixes: the Blizzard page copy read is dated 12-15 as its newest section, no TBC entry. A "WoW: Forever Hotfixes - December 17" post exists but covers WoW: Forever content only, with no TBC entry.
+- Still no 2.5.6 development notes. With the raid test ending today, notes or a changelist could appear any day; the run should keep checking.
+
+**Corrections**
+- None to earlier findings.
+
+**Still unsure**
+- What is in patch 2.5.6; whether the 12-18 to 12-21 window is as stated (one source); whether the Phase 4 guides at Day 47's addresses are Phase 4 and match the checklist; Marksmanship and Affliction guide addresses; the two gem tags; Phase 4 tank and current DPS letters; all Phase 3 lists; package 5's scope (new question 34).
+
+**Next (Day 49)**
+- Look for the 2.5.6 development notes and the Blizzard raid-test thread through a search result link. Retry opening one Phase 4 guide through a search result. Check for a 12-21 or later TBC hotfix. Start Sunwell loot matching against the catalogue if a usable list loads.
+
+## Sources (Day 48)
+
+- kami-labs.fr, Sunwell raid PTR test window (2026-12-17; single source for the dates): https://kami-labs.fr/en/wow-classic/puits-de-soleil-ptr-tbc-anniversaire/
+- Blizzard EU forum, Fury of the Sunwell PTR Testing is now Underway (no body text): https://eu.forums.blizzard.com/en/wow/t/651188
+- Warcraft Tavern, Sunwell content on the PTR (2.5.6 named; no raid-test dates): https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-content-is-now-available-on-the-tbc-anniversary-ptr/
+- Blizzard hotfixes, newest section 2026-12-15 in the copy read: https://news.blizzard.com/en-us/article/24315749/hotfixes
+- Not opened (approval needed): https://us.forums.blizzard.com/en/wow/t/sunwell-plateau-ptr-testing-december-18-21/2450836/1
