@@ -38,6 +38,7 @@ From the top of the file:
 
 ## Imported by
 
+- [[domain.professions.farmLink]] — `src/domain/professions/farmLink.ts`
 - [[domain.professions.index]] — `src/domain/professions/index.ts`
 - [[domain.professions.professionWindow]] — `src/domain/professions/professionWindow.ts`
 

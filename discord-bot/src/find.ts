@@ -21,7 +21,7 @@ const NICKNAMES: Partial<Record<SearchGroupId, Readonly<Record<string, string>>>
 }
 
 /** Discord shows at most this many suggestions. */
-const SUGGESTIONS = 25
+export const SUGGESTIONS = 25
 
 const inGroups = (groups: readonly SearchGroupId[]) => searchIndex().filter((entry) => groups.includes(entry.group))
 
@@ -60,7 +60,7 @@ function matches(text: string, groups: readonly SearchGroupId[]): SearchEntry[] 
 export type Found = { entry: SearchEntry } | { reply: Reply }
 
 /** Typed text is shown back inside a sentence, so it is kept short and without formatting marks. */
-const quoted = (text: string) => `"${text.replace(/[^\p{L}\p{N}' :,.-]/gu, '').slice(0, 60)}"`
+export const quoted = (text: string) => `"${text.replace(/[^\p{L}\p{N}' :,.-]/gu, '').slice(0, 60)}"`
 
 export function find(text: string, groups: readonly SearchGroupId[], what: string): Found {
   const picked = inGroups(groups).find((entry) => entry.key === text)

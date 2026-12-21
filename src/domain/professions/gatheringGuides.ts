@@ -131,7 +131,7 @@ const miningGuide: GatheringGuide = {
       zones: ['Hellfire Peninsula', 'Zangarmarsh', 'Shadowmoon Valley'],
       recommendedCharacterLevel: '58-63',
       guidance:
-        'Fel Iron at 300 is the first Outland ore, and Hellfire Peninsula is not a close call: it holds roughly three times the recorded Fel Iron of anywhere else, because it is the one Outland zone where Adamantite does not compete for the spawn slots. Every mining node in Hellfire is Fel Iron.',
+        'Fel Iron at 300 is the first Outland ore, and Hellfire Peninsula is not a close call: it holds roughly three times the recorded Fel Iron of anywhere else, because it is the one Outland zone where Adamantite does not compete for the spawn slots. Every mining node in Hellfire is Fel Iron, bar the odd Khorium Vein that takes its place.',
       zoneNotes: [
         {
           zone: 'Hellfire Peninsula',

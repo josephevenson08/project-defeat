@@ -37,6 +37,7 @@ import { raidcompSources } from './features/raidcomp/raidcompSources'
 import { defaultSimulationTarget } from './domain/simulation/sampleEncounters'
 import { calculateStats } from './features/stats/calculateStats'
 import { StatBar } from './features/stats/StatBar'
+import { readFarmLink } from './domain/professions'
 import { ProfessionsPanel } from './features/professions/ProfessionsPanel'
 import { RaidCompositionPanel } from './features/raidcomp/RaidCompositionPanel'
 import { TierListsPanel, type TierListsView } from './features/tierlists/TierListsPanel'
@@ -284,6 +285,11 @@ function App() {
     () => typeof window !== 'undefined' && readShareValue(window.location.hash) !== undefined,
   )
   const [shareNotice, setShareNotice] = useState<ShareNoticeState>()
+  /**
+   * Where a search or a `#farm=` link landed, and the part of the page to bring into view. Counted, so
+   * going to the same place twice still moves the focus.
+   */
+  const [arrival, setArrival] = useState<{ count: number; show?: string }>({ count: 0 })
 
   useEffect(() => {
     let cancelled = false
@@ -306,12 +312,34 @@ function App() {
       setSharePending(false)
     }
 
+    /** A `#farm=mining-300` link from the Discord bot: that profession, on the range that skill is in. */
+    function openFarmLink() {
+      const farm = readFarmLink(window.location.hash)
+      if (!farm) return
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+      const { profession, skill } = farm
+      setActiveTab('professions')
+      setSectionChosen(true)
+      setProfessionsSession((current) => ({
+        ...current,
+        view: 'level',
+        profession,
+        skills: { ...current.skills, [profession]: skill },
+        picks: { ...current.picks, [profession]: undefined },
+      }))
+      window.scrollTo(0, 0)
+      // The bot promises the map, which is below the fold on the way in.
+      setArrival(({ count }) => ({ count: count + 1, show: '.pw-range' }))
+    }
+
+    openFarmLink()
     const initial = readShareValue(window.location.hash)
     if (initial !== undefined) void applySharedBuild(initial)
 
     // No loading hold here: the player is already in the app, and bringing the intro back mid-session
     // for a few milliseconds of decoding would be a flash of the wrong screen.
     function onHashChange() {
+      openFarmLink()
       const value = readShareValue(window.location.hash)
       if (value !== undefined) void applySharedBuild(value)
     }
@@ -516,8 +544,7 @@ function App() {
     return usable ? undefined : `Not for ${character.spec} ${character.className}`
   }
 
-  // Where a search landed, for the effect below. Counted, so going to the same place twice still moves the focus.
-  const [arrival, setArrival] = useState<{ count: number; show?: string }>({ count: 0 })
+  /** The raid drop a search landed on, which Raids puts the focus on itself. */
   const arrivingDrop = useRef<string>(undefined)
   const takeArrivingDrop = useCallback(() => {
     const loot = arrivingDrop.current
@@ -588,7 +615,8 @@ function App() {
     main.focus({ preventScroll: true })
     const part = arrival.show ? document.querySelector(arrival.show) : null
     if (part && part.getBoundingClientRect().top > window.innerHeight * 0.6) part.scrollIntoView({ block: 'start' })
-  }, [arrival])
+    // `introComplete`: a link's arrival happens behind the loading screen, before there is a page to move on.
+  }, [arrival, introComplete])
 
   const searchDialog =
     searchReady && searchOpen ? (

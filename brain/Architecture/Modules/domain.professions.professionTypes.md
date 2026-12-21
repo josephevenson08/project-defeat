@@ -31,6 +31,7 @@ _None._
 - [[domain.professions.characterProfessions]] — `src/domain/professions/characterProfessions.ts`
 - [[domain.professions.craftingPaths]] — `src/domain/professions/craftingPaths.ts`
 - [[domain.professions.farmingRoutes]] — `src/domain/professions/farmingRoutes.ts`
+- [[domain.professions.farmLink]] — `src/domain/professions/farmLink.ts`
 - [[domain.professions.gatheringPlan]] — `src/domain/professions/gatheringPlan.ts`
 - [[domain.professions.gatheringRangeTypes]] — `src/domain/professions/gatheringRangeTypes.ts`
 - [[domain.professions.index]] — `src/domain/professions/index.ts`

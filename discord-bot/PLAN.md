@@ -1,8 +1,8 @@
 # Discord bot: plan
 
-**Status: `/bis`, `/whodrops` and `/loot` are built and tested (2026-12-21); the bot has not signed in to
+**Status: `/bis`, `/whodrops`, `/loot` and `/farm` are built and tested (2026-12-21); the bot has not signed in to
 Discord yet.** That needs the owner's bot token: [SETUP.md](SETUP.md) has the steps, and how to try the replies
-without Discord. `/attune`, `/farm` and `/import` are not started. Written 2026-09-30.
+without Discord. `/attune` and `/import` are not started. Written 2026-09-30.
 
 A Discord bot that answers TBC Phase 2 questions in chat, using the same data as the Project Defeat
 website. It runs on the owner's Raspberry Pi. Players type a slash command and get a short text
@@ -243,7 +243,7 @@ Open your character in Project Defeat: <link>
 3. ~~**`/bis`**~~ (done 2026-12-21)
 4. ~~**`/whodrops`** and **`/loot`**~~ (done 2026-12-21)
 5. **`/attune`**, once the attunement data is re-checked.
-6. **`/farm`**
+6. ~~**`/farm`**~~ (done 2026-12-21)
 7. **`/import`** with Wowhead rankings first, then add more ranking sources.
 
 ## Decided while building (2026-12-21)
@@ -258,6 +258,11 @@ The owner can change any of these.
   characters.
 - **Answers are visible to the channel.** "Nothing matches" and "which one did you mean" are only shown to
   the person who asked.
+- **`/farm` also levels Skinning and Fishing**, since the app has those ranges, but only ores and herbs can be
+  asked for by name. `/farm mining` alone lists the whole climb. A material names its three busiest zones, which
+  is all the app keeps, and points to `/farm mining 75` for zones picked for your level: Silver's busiest are
+  level 30 to 40.
+- **The site has a new link for it**, `#farm=mining-300`, which opens the Professions page on that range's map.
 - **The build link is its own card** under `/bis`. It is about 1,500 characters, so the set and the link do
   not fit in one 2,000-character message.
 

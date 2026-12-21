@@ -6,7 +6,7 @@ tags: [brain/architecture, moc]
 
 # Architecture Map
 
-262 modules across 5 layers. Every module note lists its real imports and importers, so Obsidian's graph view of this folder *is* the dependency graph.
+263 modules across 5 layers. Every module note lists its real imports and importers, so Obsidian's graph view of this folder *is* the dependency graph.
 
 ## Dependency rule
 
@@ -26,8 +26,8 @@ The modules everything else leans on — change these carefully.
 - [[domain.raidcomp.index]] — 18 importers
 - [[domain.raids.index]] — 18 importers
 - [[domain.bis.index]] — 17 importers
+- [[domain.professions.professionTypes]] — 17 importers
 - [[domain.abilities.abilityTypes]] — 16 importers
-- [[domain.professions.professionTypes]] — 16 importers
 
 ## By layer
 
@@ -153,7 +153,7 @@ Per-feature panels plus the calculation functions that drive them. This is where
 - [[features.tierlists.tierFormat]] · 6 importers
 - [[features.tierlists.TierListsPanel]] · 1 importers
 
-### domain (152)
+### domain (153)
 
 Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `features` or `components`, which is what keeps the domain reusable.
 
@@ -236,12 +236,13 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.professions.characterProfessions]] · 2 importers
 - [[domain.professions.craftingPaths]] · 2 importers
 - [[domain.professions.farmingRoutes]] · 3 importers
+- [[domain.professions.farmLink]] · 1 importers
 - [[domain.professions.gatheringGuides]] · 2 importers
-- [[domain.professions.gatheringPlan]] · 2 importers
+- [[domain.professions.gatheringPlan]] · 3 importers
 - [[domain.professions.gatheringRangeTypes]] · 3 importers
-- [[domain.professions.index]] · 8 importers
+- [[domain.professions.index]] · 9 importers
 - [[domain.professions.professionPayoffs]] · 1 importers
-- [[domain.professions.professionTypes]] · 16 importers
+- [[domain.professions.professionTypes]] · 17 importers
 - [[domain.professions.professionWindow]] · 1 importers
 - [[domain.professions.routeLoop]] · 2 importers
 - [[domain.professions.sampleCraftingGuides]] · 2 importers

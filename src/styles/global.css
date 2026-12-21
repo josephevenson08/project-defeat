@@ -12404,7 +12404,8 @@ button.gear-flag:focus-visible {
 /* A jump scrolls to a part of the page, which the sticky top bar would otherwise cover. */
 .journal-page,
 .tier-card-pane,
-.compare-panel-shell {
+.compare-panel-shell,
+.pw-range {
   scroll-margin-top: 72px;
 }
 

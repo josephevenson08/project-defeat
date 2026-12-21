@@ -5,7 +5,8 @@ export type ProfessionsView = 'level' | 'which'
 
 /**
  * Where the Professions tab is, kept by the app so leaving the tab and coming back finds it as it was
- * (as Raids and Spec Tier Lists do). Not in the address: the hash carries share links.
+ * (as Raids and Spec Tier Lists do). Not in the address, but a `#farm=` link
+ * (`domain/professions/farmLink.ts`) sets it.
  */
 export type ProfessionsSession = {
   view: ProfessionsView

@@ -20,6 +20,7 @@ Upgrade planning, side-by-side gear comparison, named saves, import/export, shar
 - Export to a portable JSON snapshot and import it back, with per-slot issues reported
 - Named build slots stored in the browser. The autosave they once sat beside was removed when a load started clean on purpose
 - Shareable build links: the whole build, deflate-compressed, in the URL fragment so it never reaches a server. A link opens straight into the planner wearing the build; the fullest build fits a 2,000-character Discord message
+- Farming links: #farm=mining-300 opens Professions on that skill with its route map in view, which is how the Discord bot answers /farm
 - Empty slots round-trip. They used to import as eighteen "no longer in the catalog" warnings and come back filled from the default gear
 - Planner split into six sub-tabs instead of one ~15-screen column, with the stat rail persisting across all six
 - Stat rail scoped to the spec — 12 rows rather than 26 on a Fury Warrior — with a toggle that restores every stat

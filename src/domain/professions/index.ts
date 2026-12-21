@@ -55,6 +55,8 @@ export {
   trainingOutsideRanges,
 } from './gatheringPlan'
 export type { PlanRow } from './gatheringPlan'
+export { farmHash, readFarmLink } from './farmLink'
+export type { FarmLink } from './farmLink'
 export { professionPayoffs, payoffFor, professionsWithStatPayoff } from './professionPayoffs'
 export type { PayoffKind, ProfessionPerk, ProfessionPayoff } from './professionPayoffs'
 export type { RecipeColor, WindowRow, SpecList, ListPlace } from './professionWindow'

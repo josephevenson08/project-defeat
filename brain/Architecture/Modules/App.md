@@ -2,14 +2,14 @@
 type: module
 layer: app
 source: src/App.tsx
-lines: 846
+lines: 874
 generated: true
 tags: [brain/architecture, layer/app]
 ---
 
 # App
 
-`src/App.tsx` · **app** layer · 846 lines
+`src/App.tsx` · **app** layer · 874 lines
 
 From the top of the file:
 
@@ -43,6 +43,7 @@ _Nothing exported (side-effect or style module)._
 - [[domain.enchants.sampleEnchants]] — `src/domain/enchants/sampleEnchants.ts`
 - [[domain.gear.characterItemRules]] — `src/domain/gear/characterItemRules.ts`
 - [[domain.gear.itemCatalogue]] — `src/domain/gear/itemCatalogue.ts`
+- [[domain.professions.index]] — `src/domain/professions/index.ts`
 - [[domain.raids.index]] — `src/domain/raids/index.ts`
 - [[domain.search.index]] — `src/domain/search/index.ts`
 - [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`

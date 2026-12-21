@@ -292,6 +292,8 @@ behind every claim of its that quotes a number.
   slot (or why a slot is empty), asks the spec when the talents cannot say, and only "Load into the
   planner" wears it. An addon export keeps the buffs already set, since the addon cannot read them, and
   a labelled example export shows the format
+- **Open a gathering route from a link** — `#farm=mining-300` opens Professions on that profession and
+  skill with its map in view. The Discord bot's `/farm` answers end in one
 - **Professions on the character** — your two, picked in the Professions tab's "Which two" (since 2026-10-17), gating the one always-on stat
   bonus any profession gives a level 70 character in TBC: Enchanting's ring enchants. They are
   Enchanter-only (Wowhead's spell 27927 is flagged "target must be own item") and go on **both**

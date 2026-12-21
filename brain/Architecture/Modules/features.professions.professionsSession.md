@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/professions/professionsSession.ts
-lines: 30
+lines: 31
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.professions.professionsSession
 
-`src/features/professions/professionsSession.ts` · **features** layer · 30 lines
+`src/features/professions/professionsSession.ts` · **features** layer · 31 lines
 
 _No doc comment at the top of this file._
 

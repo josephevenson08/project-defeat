@@ -1,5 +1,6 @@
 import { suggest, type Suggestion } from './find'
 import { bis } from './replies/bis'
+import { farm, suggestFarm } from './replies/farm'
 import { loot } from './replies/loot'
 import { whodrops } from './replies/whodrops'
 import type { Reply } from './reply'
@@ -34,6 +35,13 @@ export const commands: readonly Command[] = [
     option: { name: 'from', description: 'A raid or a boss, like Karazhan, SSC or Prince' },
     reply: loot,
     suggest: (text) => suggest(text, ['raid', 'boss']),
+  },
+  {
+    name: 'farm',
+    description: 'Where to farm an ore or herb, or level a gathering profession',
+    option: { name: 'what', description: 'A profession and your skill, like mining 150, or a material, like fel iron' },
+    reply: farm,
+    suggest: suggestFarm,
   },
 ]
 

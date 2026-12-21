@@ -3,12 +3,14 @@ import { commands, findCommand } from '../discord-bot/src/commands'
 import { answer, commandDefinitions, handle, toMessage, type Message } from '../discord-bot/src/discord'
 import { MESSAGE_LIMIT, messageText, type Reply } from '../discord-bot/src/reply'
 import { decodeBuildFromLink, readShareValue } from '../src/domain/builds/shareLink'
+import { gatheringNodes, professionsWithGatheringGuides, readFarmLink } from '../src/domain/professions'
 import { sampleRaids } from '../src/domain/raids'
 import { searchIndex } from '../src/domain/search'
 
 /*
- * The Discord bot's answers (discord-bot/PLAN.md), read off the app's own data. No Discord, no token and
- * no page: each command is a function from text to a reply, and Discord's side is stood in for.
+ * The Discord bot's answers (discord-bot/PLAN.md), read off the app's own data. No Discord and no token:
+ * each command is a function from text to a reply, and Discord's side is stood in for. Only the last test
+ * opens a page, to follow a link the bot sends.
  */
 
 const ask = (command: string, text: string) => findCommand(command)!.reply(text)
@@ -71,8 +73,56 @@ test('/loot shows a raid as a table, and a boss in full', async () => {
   expect((await ask('loot', 'gruul')).lines.slice(1)).toEqual(["- Gruul's Lair", '- Gruul the Dragonkiller'])
 })
 
+test('/farm answers by skill, by profession and by ore or herb, in the words players use', async () => {
+  const mining = await ask('farm', 'mining 150')
+  expect(mining.heading).toBe('Mining 150')
+  expect(mining.lines).toEqual([
+    'Range: 125-175, for characters level 30-40',
+    'Gathers: Iron Deposit (125), Gold Vein (155)',
+    'Best zones: Arathi Highlands, Desolace, Thousand Needles, Stranglethorn Vale, Badlands',
+    'Learn Expert: from skill 125, character level 20',
+  ])
+  // A skill two ranges share belongs to the one it opens, as on the page, and 375 to the last.
+  expect((await ask('farm', '300 herb')).lines[0]).toContain('300-325')
+  expect((await ask('farm', 'mining 375')).lines[0]).toContain('350-375')
+  expect((await ask('farm', 'mining')).lines).toHaveLength(10)
+
+  const felIron = await ask('farm', 'fel iron')
+  expect(felIron.lines).toEqual(['Skill needed: Mining 300', 'Zones: Hellfire Peninsula (333), Zangarmarsh (124), Shadowmoon Valley (111)'])
+  for (const [typed, heading] of [['fel iron bars', 'Fel Iron Ore'], ['iron', 'Iron Ore'], ['silver', 'Silver Ore'], ['rich thorium vein', 'Thorium Ore'], ['khadgars', "Khadgar's Whisker"]]) {
+    expect((await ask('farm', typed)).heading, typed).toBe(heading)
+  }
+  // Two veins give Thorium, each with its own skill and zones.
+  expect(await text('farm', 'thorium')).toMatch(/Small Thorium Vein: Mining 245\nZones: .+\nRich Thorium Vein: Mining 275\nZones: /)
+  expect(await text('farm', 'khorium')).toContain('far less often')
+  expect(await text('farm', 'fel iron')).not.toContain('far less often')
+
+  for (const [typed, said] of [
+    ['lotus', '- Black Lotus'], ['150', 'Which profession?'], ['mining 400', 'from 1 to 375'], ['mining 0', 'from 1 to 375'], ['', 'Which profession?'],
+    ['ancient lichen', 'no spawns for Ancient Lichen'], ['knothide', 'For Skinning, ask by skill'], ['primal fire', 'No ore or herb matches "primal fire"'],
+  ]) {
+    const reply = await ask('farm', typed)
+    expect(reply.quiet, typed).toBe(true)
+    expect(messageText(reply), typed).toContain(said)
+  }
+
+  // Picking a suggestion sends something that is answered.
+  const offered = ['', 'mining', 'herb 90', 'thor', 'fel', 'fishing'].flatMap((typed) => findCommand('farm')!.suggest(typed))
+  expect(offered.map(({ name }) => name)).toEqual(expect.arrayContaining(['Mining, the whole climb', 'Herbalism 90', 'Thorium Ore (Mining 245)', 'Felweed (Herbalism 300)', 'Fishing 300-350']))
+  for (const { value } of offered) expect((await ask('farm', value)).quiet, value).toBeUndefined()
+})
+
 test('everything that can be asked gets an answer that fits in a Discord message', async () => {
   const wrong: string[] = []
+  for (const typed of [
+    ...gatheringNodes.flatMap(({ material, name }) => [material, name]),
+    ...professionsWithGatheringGuides.flatMap((name) => [name, ...Array.from({ length: 375 }, (_, index) => `${name} ${index + 1}`)]),
+  ]) {
+    const reply = await ask('farm', typed)
+    const { content, embeds } = toMessage(reply)
+    if (reply.quiet || content.length > MESSAGE_LIMIT || /undefined|NaN|: \n|\+\d+ more lines/.test(content)) wrong.push(`/farm ${typed}: ${content}`)
+    if (!readFarmLink(new URL(embeds[0].url).hash)) wrong.push(`/farm ${typed} links to ${embeds[0].url}`)
+  }
   const groups: Record<string, string[]> = { bis: ['spec'], whodrops: ['item'], loot: ['raid', 'boss'] }
   let asked = 0
   for (const [command, kinds] of Object.entries(groups)) {
@@ -136,4 +186,27 @@ test('Discord gets valid commands, suggestions within its limits, and never an u
   expect(broken.quiet).toBe(true)
   await handle({ isAutocomplete: () => false, isChatInputCommand: () => true, commandName: 'loot', options: { getString: () => 'kara' }, reply: async () => { throw new Error('late') } } as never, (error) => logged.push(error))
   expect(logged).toHaveLength(1)
+})
+
+test('the link under /farm opens the Professions page on that skill, from a new tab and an open one', async ({ page }) => {
+  const hash = async (typed: string) => new URL((await ask('farm', typed)).link!.url).hash
+  await page.goto(`/${await hash('mining 330')}`)
+  const professions = page.getByTestId('profession-window')
+  await expect(professions).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('profession-skill')).toHaveValue('330')
+  await expect(page.getByTestId('gathering-range')).toContainText('Adamantite')
+  await expect(page.locator('.profession-zone-tabs'), 'the map is what the link promises').toBeInViewport()
+  expect(new URL(page.url()).hash, 'the address is cleared, so a reload is not stuck here').toBe('')
+
+  // Pasted into a tab that is already open.
+  const felweed = await hash('felweed')
+  await page.evaluate((next) => { window.location.hash = next }, felweed)
+  await expect(page.getByTestId('profession-skill')).toHaveValue('300')
+  await expect(page.getByTestId('gathering-range')).toContainText('Felweed')
+
+  // Nonsense is left alone and the app opens as usual.
+  for (const bad of ['#farm=mining-999', '#farm=tailoring-100', '#farm=', '#farm=mining', '#build=x', '']) expect(readFarmLink(bad), bad).toBeUndefined()
+  await page.goto('about:blank')
+  await page.goto('/#farm=mining-999')
+  await expect(page.getByTestId('section-professions')).toBeVisible({ timeout: 15_000 })
 })

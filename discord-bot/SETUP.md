@@ -19,6 +19,7 @@ Then ask it anything. It prints what it would post:
 npm run try --prefix discord-bot -- bis fury warrior
 npm run try --prefix discord-bot -- whodrops dragonspine
 npm run try --prefix discord-bot -- loot prince
+npm run try --prefix discord-bot -- farm mining 150
 ```
 
 ## 1. Create the bot on Discord
