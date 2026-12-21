@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**598 commits across 140 days**, from 2026-06-25 to 2026-12-21.
+**600 commits across 140 days**, from 2026-06-25 to 2026-12-21.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,13 +13,15 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_41 commits_
+_43 commits_
 
-### Monday 21 December — 3 commits
+### Monday 21 December — 5 commits
 
 - Plan: Day 49 (Blizzard Sunwell post read, 2.5.6 build-number conflict) \[skip ci\] — [`8138b919`](https://github.com/josephevenson08/project-defeat/commit/8138b919cee827bc5fc1560025bc9a07c069125c)
 - Saved-pages checklist: addresses for twelve more Phase 4 guides — [`5efea63b`](https://github.com/josephevenson08/project-defeat/commit/5efea63ba86c6ea1e1bfc284f8d84fed94b5c4e9)
 - Search the whole app with Ctrl K — [`4c90f463`](https://github.com/josephevenson08/project-defeat/commit/4c90f4633f39e80b99d358f142fc883978fa121b)
+- Offer each class only what it can wear, from a sourced table — [`6812fe0d`](https://github.com/josephevenson08/project-defeat/commit/6812fe0d75f5b8e03a9f257cfd8a81534698f296)
+- Let a spec's guide outrank the hand-written item tags — [`0a9f6aa3`](https://github.com/josephevenson08/project-defeat/commit/0a9f6aa37533acdba3bf5909a282c0c9b13d9cc7)
 
 ### Sunday 20 December — 1 commit
 
