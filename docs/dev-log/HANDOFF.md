@@ -34,7 +34,7 @@ Nothing moves until the first two are answered; the daily run adds questions but
 **What the owner does next:** save Wowhead pages into `tools/ingest/saved-pages/` (ignored by git). Open each, press Ctrl+S, choose **"Webpage, HTML Only"**. File names do not matter: a page is recognised by the address it states in its own source. Run `node tools/ingest/saved-pages.mjs` to see the list and which are done:
 
 - **3 tier lists** (package 7): same three addresses as Phase 2; Wowhead updates them in place.
-- **24 Phase 4 BiS guides** for 27 specs (package 6): 11 addresses are known from the plan's reads; for the other 13 the checklist names the words the page title must contain.
+- **24 Phase 4 BiS guides** for 27 specs (package 6): the checklist links 23 of them, from the plan's reads and Day 47's search titles. Marksmanship Hunter has no known address, so the checklist names the words its page title must contain.
 - **20 boss pages** for Mount Hyjal, Black Temple and Zul'Aman (package 4): found by boss name. The Illidari Council's loot may sit on one member's page; package 4 settles which from what is saved.
 
 **How the ingests use them** (`tools/ingest/saved-pages.mjs`): the guide, tier-list and raid-loot fetchers read a saved page first, then their cache, then the network; with `--saved` they never touch the network and name each missing page with instructions. A saved page's provenance date is when it was saved. Tested: a saved copy of a cached page was read and gave byte-identical output, and a `--saved` raid run with nothing saved stopped at the first boss without fetching.

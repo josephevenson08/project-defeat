@@ -94,8 +94,8 @@ export function notSavedError(url) {
 const PHASE_4_GUIDE = (slug) => `https://www.wowhead.com/tbc/guide/${slug}-za-phase-4-best-in-slot-gear-burning-crusade`
 
 /**
- * What to save. `url` where the address has been read on Wowhead (the plan's Days 7 to 38), so the
- * checklist can link it; otherwise `find`, words the page title must contain, and the owner finds the
+ * What to save. `url` where the plan records the address (read on Days 7 to 38, or seen in search
+ * titles on Day 47), so the checklist can link it; otherwise `find`, words the page title must contain, and the owner finds the
  * page from Wowhead's guide index. Guessed addresses are not listed as addresses. Boss names are the
  * plan's (Day 4 and 6 reads); the Illidari Council's loot may sit on a member's page rather than one
  * titled for the Council, and package 4 settles which from the saved pages.
@@ -108,26 +108,26 @@ export const WANTED = [
   ...[
     ['Balance Druid', 'balance-druid-dps'],
     ['Feral Druid', 'feral-druid-dps'],
-    ['Restoration Druid', null],
-    ['Beast Mastery Hunter', null],
+    ['Restoration Druid', 'druid-healer'],
+    ['Beast Mastery Hunter', 'beast-mastery-hunter-dps'],
     ['Marksmanship Hunter', null],
-    ['Survival Hunter', null],
+    ['Survival Hunter', 'survival-hunter-dps'],
     ['Arcane Mage', 'arcane-mage-dps'],
-    ['Fire Mage', null],
-    ['Frost Mage', null],
+    ['Fire Mage', 'fire-mage-dps'],
+    ['Frost Mage', 'frost-mage-dps'],
     ['Holy Paladin', 'holy-paladin-healer'],
     ['Protection Paladin', 'paladin-tank'],
-    ['Retribution Paladin', null],
+    ['Retribution Paladin', 'retribution-paladin-dps'],
     ['Discipline and Holy Priest (one guide)', 'priest-healer'],
     ['Shadow Priest', 'shadow-priest-dps'],
     ['Rogue, all three specs (one guide)', 'rogue-dps'],
-    ['Elemental Shaman', null],
+    ['Elemental Shaman', 'elemental-shaman-dps'],
     ['Enhancement Shaman', 'enhancement-shaman-dps'],
-    ['Restoration Shaman', null],
-    ['Affliction Warlock', null],
-    ['Demonology Warlock', null],
-    ['Destruction Warlock', null],
-    ['Arms Warrior', null],
+    ['Restoration Shaman', 'shaman-healer'],
+    ['Affliction Warlock', 'affliction-warlock-dps'],
+    ['Demonology Warlock', 'demonology-warlock-dps'],
+    ['Destruction Warlock', 'destruction-warlock-dps'],
+    ['Arms Warrior', 'arms-warrior-dps'],
     ['Fury Warrior', 'fury-warrior-dps'],
     ['Protection Warrior', 'protection-warrior-tank'],
   ].map(([label, slug]) => ({
