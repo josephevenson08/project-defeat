@@ -18,7 +18,7 @@ Everything the app knows about The Burning Crusade, as notes. Generated from the
 - **203** items
 - **119** itemsFlagged
 - **2** itemsStatsEstimated
-- **4531** itemsTotal
+- **4515** itemsTotal
 - **95** talentEffects
 - **99** talentGroupsRefused
 - **1427** bisEntries

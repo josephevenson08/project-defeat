@@ -37,7 +37,14 @@ The last item of the October UI plan (3.1), built while the saved Wowhead pages 
 - **It follows the phase by itself.** The raids come from `sampleRaids` and the items through `isWithinDefaultPhase`, so raising `CURRENT_PHASE` opens Phase 4 here too. Only a raid's letters that are not its initials are typed (`RAID_LETTERS`, "SSC"): add "BT" only if the initials rule misses it (it does not).
 - **Items give way to people and places** (`standing` in `searchEntries.ts`), or "vashj" leads with a quest item. The order is pinned in `tests/search.spec.ts`.
 
-**Found on the way, not fixed (gear rules, one job):** `characterItemRules.ts` has no Warrior entry, so a Warrior is offered 27 wands; the Druid and Priest lists leave out Shield; and nothing stops a Mage, Priest, Druid or Paladin taking a one-hander in the off hand. The picker, Compare, the upgrade finder and the search all read it. Each class's list wants a source before it changes. In the same job: 14 catalogue items with a developer's placeholder name ("QR 10574 Plate Warrior Gloves"), offered in the gear pickers today. `domain/gear/obtainability.ts` is where they would be refused; it asks for evidence per item, and Wowhead's pages for them have not been read.
+### Gear rules: what a class can wear (2026-12-21)
+
+- **`domain/gear/classProficiency.ts` says what each class *can* use**, transcribed from wowsims/tbc at the catalogue's pinned commit. It replaced per-class lists of what a class could *not* use, which offered whatever they forgot: 27 wands to a Warrior, shields to a Druid and a Priest, plate to a Mage, and a one-hander in every class's off hand.
+- **`isItemAllowedForCharacter` takes the slot** when the item is going somewhere other than its own slot. Only the off hand needs it: a sword is legal for a Mage and a sword in the off hand is not.
+- **A spec's guide outranks the hand-written tags** (`bis/guidePicks.ts`). `roles` and `allowedSpecs` in `sampleItems.ts` refused 23 guide picks to the spec whose guide ranks them. A Fire or Frost Mage who equipped the guide's set lost its #1 legs on the next reload.
+- **16 rows that are not gear are left out of the ingest** (`EXCLUDED_NAME` in `ingest-items.mjs`): 14 "QR <quest number>" rewards, "Creature - Maiev's Glaive", and a staff marked UNUSED.
+
+**If `git status` shows hundreds of renamed copies (`<file>-<computer name>.<ext>`), it is OneDrive, not work.** This repo sits in a OneDrive folder. On 2026-12-21 a sync put older cloud versions over 131 tracked files and moved `main` back a month, keeping the current versions as renamed copies. Everything pushed was safe: compare with `origin/main`, back up, restore the branch and the files from it, and only then remove the copies.
 
 ### Track B: saving the pages (2026-12-18)
 
@@ -4317,7 +4324,7 @@ keep a muted hue. Audited: the only saturated colours anywhere are item quality 
 Every dataset is real and from a pinned source. Regenerate any of them:
 
 ```bash
-node tools/ingest/ingest-items.mjs              # 4,505 items from wowsims/tbc @3301fca5
+node tools/ingest/ingest-items.mjs              # 4,489 items from wowsims/tbc @3301fca5
 node tools/ingest/supplement-items.mjs          # +23 Wowhead-only items
 node tools/ingest/ingest-gems-enchants.mjs      # 212 gems, 79 enchants
 node tools/ingest/supplement-enchants.mjs       # +15 Wowhead-only enchants
@@ -4471,7 +4478,8 @@ node tools/ingest/fetch-icons.mjs               # the artwork itself -> public/i
   `all_items.go` has no icon field at all, and Wowhead's item *listviews* carry `displayid` rather
   than an icon name, cap out around 1,720 rows, and apply their URL category filters client-side —
   `/tbc/items/head/quality:4` and `/tbc/items/quality:4` return byte-identical HTML.
-- **`allItems` is 4,554 while `itemCatalogue.json` is 4,505.** This figure read **4,560** until
+- **`allItems` is 4,515 while `itemCatalogue.json` is 4,489** (2026-12-21, after 16 placeholder rows were left
+  out of the ingest; it was 4,531 against 4,505 the day before). This figure read **4,560** until
   2026-08-19, and the six-item drift is fully accounted for rather than merely corrected: **four**
   fictional curated items were deleted (curated 230 → 226) and **two** real ones — Choker of Vile
   Intent and The Sun King's Talisman — were given their `wowItemId`, so they now *match* an ingested

@@ -5,7 +5,7 @@ import { getRoleForSpec, tbcClasses } from '../src/domain/character/tbcClasses'
 import { dropIllegalEnchants } from '../src/domain/enchants/sampleEnchants'
 import { getItemsForSlotAndCharacter, isItemAllowedForCharacter, normalizeGearForCharacter } from '../src/domain/gear/characterItemRules'
 import { gearSlots } from '../src/domain/gear/gearSlots'
-import { allItems } from '../src/domain/gear/itemCatalogue'
+import { allItems, getItemById } from '../src/domain/gear/itemCatalogue'
 import { sumGearStats } from '../src/domain/gear/gearStats'
 import { emptyGear } from '../src/domain/gear/slotCompatibility'
 import { getVisibleGearSlotsForSpec } from '../src/domain/gear/slotVisibility'
@@ -72,13 +72,35 @@ test('every spec is offered only what its class can wear', () => {
   for (const [className, armor] of Object.entries(heaviest)) expect(seen, className).toContain(`${className} ${armor}`)
   for (const [type, classes] of Object.entries(only)) for (const className of classes) expect(seen, type).toContain(`${className} ${type}`)
 
+  // Wearing nothing is legal for everyone, or a new character is handed something it never picked.
+  for (const { className, specs } of tbcClasses) {
+    for (const spec of specs) expect(normalizeGearForCharacter(emptyGear, className, spec), `${spec} ${className}`).toEqual(emptyGear)
+  }
+
   // The same sword: either hand for Fury, the main hand only for a Mage.
   const sword = getItemsForSlotAndCharacter('Main Hand', 'Mage', 'Fire').find((item) => item.weaponType === 'Sword' && item.handType === 'One Hand')!
   expect(isItemAllowedForCharacter(sword, 'Mage', 'Fire', 'Off Hand')).toBe(false)
   expect(isItemAllowedForCharacter(sword, 'Warrior', 'Fury', 'Off Hand')).toBe(true)
 })
 
-test('no item is a placeholder', () => {
+test('nothing a guide recommends is refused, and no item is a placeholder', () => {
+  const refused: string[] = []
+  for (const list of bisLists) {
+    for (const entry of list.entries) {
+      const item = getItemById(entry.itemId ?? '')
+      if (item && !isItemAllowedForCharacter(item, list.className, list.spec, entry.slot)) refused.push(`${list.spec} ${list.className} ${entry.slot}: ${item.name}`)
+    }
+  }
+  expect(refused).toEqual([])
+
+  // So the set the guide recommends is still on after a reload, which normalises it again.
+  for (const list of bisLists) {
+    const character = { faction: 'Alliance' as const, race: racesByClass[list.className][0], className: list.className, spec: list.spec }
+    const { gear } = buildRecommendedSet(character, normalizeGearForCharacter(emptyGear, list.className, list.spec))!
+    const names = (set: typeof gear) => Object.entries(set).map(([slot, worn]) => `${slot}: ${worn.item.name}`)
+    expect(names(normalizeGearForCharacter(gear, list.className, list.spec)), `${list.spec} ${list.className}`).toEqual(names(gear))
+  }
+
   // "QR 9863 Warrior Chest" and "Creature - Maiev's Glaive" are rows in the game's item table, not gear.
   expect(allItems.filter((item) => /^QR \d|^Creature - | UNUSED$/.test(item.name)).map((item) => item.name)).toEqual([])
 })

@@ -644,7 +644,7 @@ project's history.
 
 Every dataset is now ingested from a pinned source and regenerable:
 
-- **Items** — 4,531, of which 100% carry a real WoW item ID, from `wowsims/tbc` at commit
+- **Items** — 4,515, of which 100% carry a real WoW item ID, from `wowsims/tbc` at commit
   `3301fca5`, merged with a curated layer that contributes *provenance only* (drop location, roles,
   crafting). Mechanical data is never authored by hand.
 - **BiS rankings, gem and enchant picks, tier lists** — parsed from Wowhead's own guide markup, not

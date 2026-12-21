@@ -29,6 +29,7 @@ _No doc comment at the top of this file._
 - [[domain.bis.acquisition]] — `src/domain/bis/acquisition.ts`
 - [[domain.bis.bisTypes]] — `src/domain/bis/bisTypes.ts`
 - [[domain.bis.gearChecklist]] — `src/domain/bis/gearChecklist.ts`
+- [[domain.bis.guidePicks]] — `src/domain/bis/guidePicks.ts`
 - [[domain.bis.rankedGear]] — `src/domain/bis/rankedGear.ts`
 - [[domain.bis.rankedSource]] — `src/domain/bis/rankedSource.ts`
 - [[domain.buffs.buffTypes]] — `src/domain/buffs/buffTypes.ts`
@@ -42,6 +43,7 @@ _No doc comment at the top of this file._
 - [[domain.gear.armorValues]] — `src/domain/gear/armorValues.ts`
 - [[domain.gear.catalogueTypes]] — `src/domain/gear/catalogueTypes.ts`
 - [[domain.gear.characterItemRules]] — `src/domain/gear/characterItemRules.ts`
+- [[domain.gear.classProficiency]] — `src/domain/gear/classProficiency.ts`
 - [[domain.gear.defaultGear]] — `src/domain/gear/defaultGear.ts`
 - [[domain.gear.gearStats]] — `src/domain/gear/gearStats.ts`
 - [[domain.gear.itemCatalogue]] — `src/domain/gear/itemCatalogue.ts`

@@ -24,7 +24,7 @@ From the top of the file:
 > 
 > The evidence, rather than recall:
 > 
-> - **The seven ilvl 175 weapons are the only items at that item level in a 4,505-item catalogue.**
+> - **The seven ilvl 175 weapons are the only items at that item level in a 4,489-item catalogue.**
 >   The next rung down is 164, which is Sunwell — the highest obtainable gear in all of TBC, two
 >   phases past this app's Phase 2 target of ~141. An item eleven levels above the expansion's
 >   ceiling is not gear anyone wears. They are what Kael'thas summons in phase 2 of his fight in

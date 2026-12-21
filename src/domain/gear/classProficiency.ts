@@ -1,5 +1,6 @@
 import type { TbcClass, TbcSpec } from '../character/characterTypes'
 import type { ArmorType, GearItem, WeaponType } from './itemTypes'
+import { isEmptySlotItem } from './slotCompatibility'
 
 /**
  * What each class can put on: its heaviest armour, the weapons it can hold and which of those in two
@@ -85,6 +86,7 @@ const ARMOR_WEIGHT: readonly (ArmorType | undefined)[] = ['Cloth', 'Leather', 'M
 
 /** Whether the class can use the item at all, in the slot the item is made for. */
 export function isProficient(item: GearItem, className: TbcClass): boolean {
+  if (isEmptySlotItem(item)) return true
   const { armor, oneHanded, twoHanded, ranged } = CLASS_PROFICIENCY[className]
   // Cloaks, jewellery and weapons have no weight, which is -1 here and never too heavy.
   if (ARMOR_WEIGHT.indexOf(item.armorType) > ARMOR_WEIGHT.indexOf(armor)) return false

@@ -126,13 +126,9 @@
   arrived, which is a fair reading and worth fixing before the art does.
 - The app-wide search (Ctrl K) does not cover gems, enchants, consumables, talents or profession recipes,
   and it does not forgive a misspelling: part of a name is the way to find something you cannot spell.
-- Fourteen items in the catalogue carry a developer's placeholder name ("QR 10574 Plate Warrior Gloves":
-  "QR" and a quest number). Wowhead's item table holds them, nothing marks them unobtainable here, and so
-  the gear pickers, Compare and the search all offer them. Found 2026-12-21 and not yet taken out.
-- **The rules for what a class can wear have holes** (found 2026-12-21, not yet fixed). A Warrior is offered
-  27 wands, Druids and Priests are offered shields, and classes that cannot dual wield (a Mage, a
-  Priest, a Druid) are offered one-handed weapons in the off hand. The gear picker, Compare, the upgrade
-  finder and the search all read the same rules (`domain/gear/characterItemRules.ts`), so all four show it.
+- Who an item is *for* is tagged by hand on 198 items (`roles` and `allowedSpecs` in `sampleItems.ts`), and the
+  gear pickers hide a tagged item from other specs of a class that could wear it. A spec's own guide outranks
+  the tags, so nothing a guide ranks is hidden; the tags themselves have not been audited.
 - Saved builds live in this browser's local storage only. Clearing site data loses them, and they do
   not follow you to another browser or machine — use export/import for that.
 - Recipe/material crafting detail exists on a handful of items as a proof of concept; most crafted items still need it filled in as each class's gear gets audited.

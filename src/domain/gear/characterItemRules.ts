@@ -1,3 +1,4 @@
+import { isGuidePick } from '../bis/guidePicks'
 import type { TbcClass, TbcSpec } from '../character/characterTypes'
 import { getRoleForSpec } from '../character/tbcClasses'
 import type { GearSlot } from './gearSlots'
@@ -43,12 +44,17 @@ export function isItemAllowedForCharacter(item: GearItem, className: TbcClass, s
   if (item.weaponType && NOT_OFFERED[className]?.(spec).includes(item.weaponType)) return false
 
   if (item.allowedClasses && !item.allowedClasses.includes(className)) return false
+
+  /*
+   * What is left is who the item is *for*, from the tags in `sampleItems.ts`. They were written by hand
+   * for whichever spec was being filled in that day, so a spec's own guide outranks them: Leggings of
+   * Tirisfal are tagged Arcane and are #1 for Fire and Frost, and a Fire Mage who equipped the guide's
+   * set lost them on the next reload.
+   */
+  if (isGuidePick(item, className, spec)) return true
   if (item.allowedSpecs && !item.allowedSpecs.includes(spec)) return false
-
   const role = getRoleForSpec(className, spec)
-  if (item.roles && !item.roles.includes(role) && !item.roles.includes('Hybrid')) return false
-
-  return true
+  return !item.roles || item.roles.includes(role) || item.roles.includes('Hybrid')
 }
 
 export function getItemsForSlotAndCharacter(slot: GearSlot, className: TbcClass, spec: TbcSpec) {

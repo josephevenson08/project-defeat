@@ -47,7 +47,7 @@ behind every claim of its that quotes a number.
 - **Phase 2 and only Phase 2.** 
 - Source/farming metadata fields for gear, including instance, boss, vendor, reputation, crafting profession, and notes
 - Crafted items can show full recipe detail: required profession skill level, specialization, where the recipe/pattern is obtained, and each material's own farm/source location
-- Spec-aware starter filtering for gear, relics, and enchants across every class (legal weapon types per class, dual-wield vs. single-weapon rules, class-appropriate relic type)
+- Each class is offered only what it can wear: its armour weight and lighter, its own weapon types in one hand and in two, its own ranged or relic item, and a second weapon only for those who can dual wield. The table is transcribed from wowsims/tbc (`domain/gear/classProficiency.ts`), and enchants are filtered the same way by spec
 - Spec-aware gear slot visibility for every class, including the Totem/Libram/Idol relic display for Shaman/Paladin/Druid and the hidden Ranged-vs-Relic slot swap
 - 212 gems and 91 enchants, ingested and validated, with per-spec gem and enchant recommendations from Wowhead
 - Calculated stat totals from base stats, gear, gems, socket bonuses, and enchants

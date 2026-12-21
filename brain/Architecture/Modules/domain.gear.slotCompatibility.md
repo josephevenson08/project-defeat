@@ -32,6 +32,7 @@ _No doc comment at the top of this file._
 - [[domain.builds.addonImport]] — `src/domain/builds/addonImport.ts`
 - [[domain.builds.buildSerialization]] — `src/domain/builds/buildSerialization.ts`
 - [[domain.gear.characterItemRules]] — `src/domain/gear/characterItemRules.ts`
+- [[domain.gear.classProficiency]] — `src/domain/gear/classProficiency.ts`
 - [[domain.gear.defaultGear]] — `src/domain/gear/defaultGear.ts`
 - [[domain.gear.itemCatalogue]] — `src/domain/gear/itemCatalogue.ts`
 - [[features.gear.compareItems]] — `src/features/gear/compareItems.ts`

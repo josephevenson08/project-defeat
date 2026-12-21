@@ -6,7 +6,7 @@ tags: [brain/architecture, moc]
 
 # Architecture Map
 
-260 modules across 5 layers. Every module note lists its real imports and importers, so Obsidian's graph view of this folder *is* the dependency graph.
+262 modules across 5 layers. Every module note lists its real imports and importers, so Obsidian's graph view of this folder *is* the dependency graph.
 
 ## Dependency rule
 
@@ -16,8 +16,8 @@ The one architectural invariant worth protecting: **`domain/` never imports from
 
 The modules everything else leans on — change these carefully.
 
-- [[domain.character.characterTypes]] — 61 importers
-- [[domain.gear.itemTypes]] — 37 importers
+- [[domain.character.characterTypes]] — 63 importers
+- [[domain.gear.itemTypes]] — 39 importers
 - [[domain.phase]] — 28 importers
 - [[features.character.characterTypes]] — 27 importers
 - [[features.gear.gearTypes]] — 23 importers
@@ -153,7 +153,7 @@ Per-feature panels plus the calculation functions that drive them. This is where
 - [[features.tierlists.tierFormat]] · 6 importers
 - [[features.tierlists.TierListsPanel]] · 1 importers
 
-### domain (150)
+### domain (152)
 
 Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `features` or `components`, which is what keeps the domain reusable.
 
@@ -175,6 +175,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.bis.bisRecommendationsJson.d]] · 0 importers
 - [[domain.bis.bisTypes]] · 7 importers
 - [[domain.bis.gearChecklist]] · 1 importers
+- [[domain.bis.guidePicks]] · 1 importers
 - [[domain.bis.index]] · 17 importers
 - [[domain.bis.rankedGear]] · 2 importers
 - [[domain.bis.rankedSource]] · 2 importers
@@ -192,7 +193,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.character.applyRacialTraits]] · 3 importers
 - [[domain.character.attributeConversions]] · 1 importers
 - [[domain.character.baseStats]] · 1 importers
-- [[domain.character.characterTypes]] · 61 importers
+- [[domain.character.characterTypes]] · 63 importers
 - [[domain.character.classColors]] · 10 importers
 - [[domain.character.factionColors]] · 1 importers
 - [[domain.character.races]] · 5 importers
@@ -213,17 +214,18 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.gear.catalogueJson.d]] · 0 importers
 - [[domain.gear.catalogueTypes]] · 1 importers
 - [[domain.gear.characterItemRules]] · 4 importers
+- [[domain.gear.classProficiency]] · 1 importers
 - [[domain.gear.defaultGear]] · 2 importers
 - [[domain.gear.gearSlots]] · 21 importers
 - [[domain.gear.gearStats]] · 3 importers
 - [[domain.gear.itemCatalogue]] · 15 importers
 - [[domain.gear.itemEffectsJson.d]] · 0 importers
 - [[domain.gear.itemSets]] · 5 importers
-- [[domain.gear.itemTypes]] · 37 importers
+- [[domain.gear.itemTypes]] · 39 importers
 - [[domain.gear.obtainability]] · 3 importers
 - [[domain.gear.qualityColors]] · 13 importers
 - [[domain.gear.sampleItems]] · 1 importers
-- [[domain.gear.slotCompatibility]] · 13 importers
+- [[domain.gear.slotCompatibility]] · 14 importers
 - [[domain.gear.slotVisibility]] · 3 importers
 - [[domain.gems.gemCatalogueJson.d]] · 0 importers
 - [[domain.gems.gemTypes]] · 4 importers

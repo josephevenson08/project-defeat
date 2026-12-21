@@ -695,3 +695,18 @@ What the modal was genuinely providing had to be kept deliberately: a keyboard u
 had arrived, and knew Escape would get them out. Both were re-added to the pane — focus moves in on
 open and back to the row on close — because losing them would have traded one access finding for
 another.
+
+## A rule list names what is allowed
+
+Recorded 2026-12-21, replacing the gear rules.
+
+Each class had a list of weapon types it could *not* use. Nobody wrote one for the Warrior, so a Warrior was
+offered 27 wands; the Druid's and the Priest's forgot shields; none of them mentioned armour, so a Mage was
+offered plate. **A list of what is forbidden allows everything it forgets, and nothing looks wrong until
+someone opens the picker.** The table now says what each class can use, and an omission refuses something,
+which a test that checks every guide pick will notice.
+
+That test found a second fault at once. Items also carry hand-written tags for who they are meant for, and
+those tags refused 23 guide picks to the very spec whose guide ranks them. Tags record whichever spec was
+being filled in that day; a guide is a source. **When a hand-written tag and a source disagree, the source
+wins in code**, rather than by correcting 23 tags and waiting for the 24th.
