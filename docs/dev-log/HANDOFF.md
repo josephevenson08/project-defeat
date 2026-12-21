@@ -44,7 +44,7 @@ The last item of the October UI plan (3.1), built while the saved Wowhead pages 
 - **A spec's guide outranks the hand-written tags** (`bis/guidePicks.ts`). `roles` and `allowedSpecs` in `sampleItems.ts` refused 23 guide picks to the spec whose guide ranks them. A Fire or Frost Mage who equipped the guide's set lost its #1 legs on the next reload.
 - **16 rows that are not gear are left out of the ingest** (`EXCLUDED_NAME` in `ingest-items.mjs`): 14 "QR <quest number>" rewards, "Creature - Maiev's Glaive", and a staff marked UNUSED.
 
-**If `git status` shows hundreds of renamed copies (`<file>-<computer name>.<ext>`), it is OneDrive, not work.** This repo sits in a OneDrive folder. On 2026-12-21 a sync put older cloud versions over 131 tracked files and moved `main` back a month, keeping the current versions as renamed copies. Everything pushed was safe: compare with `origin/main`, back up, restore the branch and the files from it, and only then remove the copies.
+**If `git status` shows hundreds of renamed copies (`<file>-<computer name>.<ext>`), it is OneDrive, not work.** Until 2026-12-21 this repo sat in a OneDrive folder; the working copy is now `C:\Users\josep\Projects\Project Defeat`, and the one still in OneDrive is old and not to be worked in. That day a sync put older cloud versions over 131 tracked files and moved `main` back a month, keeping the current versions as renamed copies. Everything pushed was safe: compare with `origin/main`, back up, restore the branch and the files from it, and only then remove the copies.
 
 ### Track B: saving the pages (2026-12-18)
 
@@ -4175,7 +4175,7 @@ which was not possible before.
 The Simulation tab is **still hidden**; that decision was deliberately left to the repo owner, and
 was re-confirmed on 2026-08-18.
 
-Repo: `C:\Users\josep\OneDrive - Saint Louis University\Project Defeat`, on GitHub as
+Repo: `C:\Users\josep\Projects\Project Defeat` (moved out of OneDrive on 2026-12-21), on GitHub as
 `josephevenson08/project-defeat`. Working tree is clean apart from `Untitled.canvas`, which is the
 owner’s own file — leave it alone. **Read `git log -1` for the current commit rather than trusting a
 SHA written here**; this line has named a stale one twice.
