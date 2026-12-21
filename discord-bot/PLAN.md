@@ -1,6 +1,8 @@
 # Discord bot: plan
 
-**Status: planned, not started.** Written 2026-09-30. Nothing in this folder runs yet.
+**Status: `/bis`, `/whodrops` and `/loot` are built and tested (2026-12-21); the bot has not signed in to
+Discord yet.** That needs the owner's bot token: [SETUP.md](SETUP.md) has the steps, and how to try the replies
+without Discord. `/attune`, `/farm` and `/import` are not started. Written 2026-09-30.
 
 A Discord bot that answers TBC Phase 2 questions in chat, using the same data as the Project Defeat
 website. It runs on the owner's Raspberry Pi. Players type a slash command and get a short text
@@ -237,17 +239,30 @@ Open your character in Project Defeat: <link>
 ## Build order
 
 1. **Data fixes:** ~~weapon enchants~~ (done 2026-09-30), and re-check the attunements.
-2. **Set up the bot:** project skeleton, Discord app, running on the Pi, updating itself.
-3. **`/bis`**
-4. **`/whodrops`** and **`/loot`**
+2. **Set up the bot:** ~~project skeleton~~ (done 2026-12-21), Discord app, running on the Pi, updating itself.
+3. ~~**`/bis`**~~ (done 2026-12-21)
+4. ~~**`/whodrops`** and **`/loot`**~~ (done 2026-12-21)
 5. **`/attune`**, once the attunement data is re-checked.
 6. **`/farm`**
 7. **`/import`** with Wowhead rankings first, then add more ranking sources.
 
+## Decided while building (2026-12-21)
+
+The owner can change any of these.
+
+- **A separate bot**, not new commands in TunezBot. The commands do not depend on Discord
+  (`src/commands.ts`), so they could still move there.
+- **Hunter scopes count** as weapon enchants in `/bis`: the bow is a hunter's weapon.
+- **`/loot <raid>` shows three drops a boss and "+N more"**, naming the ones the most guides want, and
+  `/loot <boss>` shows everything. Every raid and boss fits in one message; the longest is about 1,800
+  characters.
+- **Answers are visible to the channel.** "Nothing matches" and "which one did you mean" are only shown to
+  the person who asked.
+- **The build link is its own card** under `/bis`. It is about 1,500 characters, so the set and the link do
+  not fit in one 2,000-character message.
+
 ## Open decisions
 
-- A separate bot, or new commands in TunezBot?
-- Do hunter scopes count as weapon enchants in `/bis`?
-- How `/loot` handles the 2,000-character limit: "+N more", several messages, or page buttons?
 - Which extra ranking sources `/import` should use, once their terms are checked.
-- Should replies be visible to everyone in the channel, or only to the person who asked?
+- Most of the catalogue (about 2,600 of 3,400 items, all but one of them gear no guide ranks) has no
+  source recorded, so `/whodrops` says so. Filling it in needs a source.

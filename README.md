@@ -46,7 +46,7 @@ To export your character from the game, see [`addon/README.md`](addon/README.md)
 - **It is measured against real players.** Every damage spec's best case is compared with what the top 5% of that spec's players parse in Phase 2 (Warcraft Logs' 95th percentile). The model reads **1.00× to 1.81× below** that, and a test fails if any spec ever reads above it. One exception, Marksmanship, is marked in the app: its comparison comes from too few players of a spec the guides told raiders not to play.
 - **What it counts:** your gear, gems, enchants and talents (every talent is either counted, or the app says on screen why it isn't); raid buffs and boss debuffs, each reaching only the spell schools it should; the timed class cooldowns, like Death Wish, Arcane Power and Rapid Fire, averaged over the fight; pets, poisons, bleeds, seals and Windfury.
 - **What it doesn't count yet:** the rogue's two single-cast cooldowns (Cold Blood and Shadowstep), caster mana (which holds Arcane back most), and a few pets. Healer and tank numbers still run but aren't the focus. [Known limitations](docs/known-limitations.md) lists every gap.
-- **450 automated tests** run in a real browser, and every dataset comes from a pinned, named source.
+- **456 automated tests** run in a real browser, and every dataset comes from a pinned, named source.
 
 **The app stays on Phase 2 on purpose.** The game has since moved on to Black Temple, Mount Hyjal and the Zul'Aman update. Catching up is planned in [`PLAN_FOR_CURRENT_ITERATION.md`](PLAN_FOR_CURRENT_ITERATION.md), which a scheduled job researches every morning. Its groundwork is built: the phase is one setting, and rankings, tier lists and raids are keyed by it, so moving on is a data job rather than a code one. Most of its data work waits on one thing: Wowhead blocks scripted requests, and it is the source for the rankings, loot and tier lists. The same block holds up the refresh of the professions' gathering-node maps.
 
@@ -58,10 +58,11 @@ Right now I'm working on making this up to date with TBC, but it's taking a whil
 
 ## Coming next: a Discord bot
 
-A bot that answers questions and requests in Discord from the same data as the app: `/bis fury warrior` for a
-spec's BiS list, `/whodrops`, `/loot karazhan`, `/attune`, `/farm fel iron`, and `/import` to list
-upgrades from your in-game export. It will run on a Raspberry Pi. See the
-[plan](discord-bot/PLAN.md).
+A bot that answers in Discord from the same data as the app: `/bis fury warrior` for a best-in-slot list with
+enchants and a link that opens the set, `/whodrops` for where an item comes from, `/loot` for a raid or a boss.
+Those three are built and tested, and have not signed in to Discord yet. Attunements, farming spots and
+upgrades from your own character are still to come. See the [setup steps](discord-bot/SETUP.md), which start
+with trying it in a terminal, and the [plan](discord-bot/PLAN.md).
 
 ## The redesign
 
@@ -101,7 +102,7 @@ tests/        Playwright tests
 tools/        scripts that fetch and prepare game data
 public/       icons, maps, raid art and fonts the app ships
 addon/        the in-game export addon
-discord-bot/  plan for a Discord bot (not built yet)
+discord-bot/  the Discord bot: /bis, /whodrops and /loot (not running anywhere yet)
 docs/         everything else: features, roadmap, design notes, research, dev log
 brain/        generated Obsidian notes that map the codebase
 ```

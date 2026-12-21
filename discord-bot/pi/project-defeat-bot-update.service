@@ -1,0 +1,6 @@
+[Unit]
+Description=Update the Project Defeat Discord bot
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh %h/project-defeat/discord-bot/pi/update.sh

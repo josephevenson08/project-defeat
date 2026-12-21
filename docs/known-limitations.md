@@ -129,6 +129,9 @@
 - Who an item is *for* is tagged by hand on 198 items (`roles` and `allowedSpecs` in `sampleItems.ts`), and the
   gear pickers hide a tagged item from other specs of a class that could wear it. A spec's own guide outranks
   the tags, so nothing a guide ranks is hidden; the tags themselves have not been audited.
+- The Discord bot has three of its six commands and has never signed in to Discord or run on a Raspberry Pi.
+  Its `/whodrops` answers "source not recorded yet" for about 2,600 of the 3,400 items it knows, all but one
+  of them gear no guide ranks, because the app has no source for them either.
 - Saved builds live in this browser's local storage only. Clearing site data loses them, and they do
   not follow you to another browser or machine — use export/import for that.
 - Recipe/material crafting detail exists on a handful of items as a proof of concept; most crafted items still need it filled in as each class's gear gets audited.

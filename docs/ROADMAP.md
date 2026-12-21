@@ -559,7 +559,7 @@ are in `addon/README.md`).
 
 ## Phase 7: Discord Bot
 
-**Planned 2026-09-30, not started: see [`discord-bot/PLAN.md`](../discord-bot/PLAN.md).** A bot on
+**`/bis`, `/whodrops` and `/loot` built 2026-12-21, not yet signed in to Discord: see [`discord-bot/PLAN.md`](../discord-bot/PLAN.md) and [`SETUP.md`](../discord-bot/SETUP.md).** `/attune`, `/farm` and `/import` are not started. A bot on
 the owner's Raspberry Pi that answers from the same `src/domain` data as the app: `/bis <spec>`
 (weapon enchants yes, ring enchants and gems no), `/whodrops <item>`, `/loot <raid or boss>`,
 `/attune <raid>`, `/farm <skill or material>`, and `/import <string>` for upgrades from the addon

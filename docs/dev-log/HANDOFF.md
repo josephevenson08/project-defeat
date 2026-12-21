@@ -37,6 +37,15 @@ The last item of the October UI plan (3.1), built while the saved Wowhead pages 
 - **It follows the phase by itself.** The raids come from `sampleRaids` and the items through `isWithinDefaultPhase`, so raising `CURRENT_PHASE` opens Phase 4 here too. Only a raid's letters that are not its initials are typed (`RAID_LETTERS`, "SSC"): add "BT" only if the initials rule misses it (it does not).
 - **Items give way to people and places** (`standing` in `searchEntries.ts`), or "vashj" leads with a quest item. The order is pinned in `tests/search.spec.ts`.
 
+### Discord bot: `/bis`, `/whodrops`, `/loot` (2026-12-21)
+
+Built while the ZIP of saved Wowhead pages waits on the owner's other computer. In `discord-bot/`, with its own `package.json` so the website never installs discord.js.
+
+- **A command is a function from text to a `Reply`** (`src/replies/`), `src/discord.ts` turns that into a message, and `src/bot.ts` is the only file that imports discord.js. `tests/bot.spec.ts` runs all of it but `bot.ts`, asking for every spec, item, raid and boss there is. Print an answer with `npm run try --prefix discord-bot -- bis fury warrior`, after a build.
+- **It adds no data.** Names and suggestions come from the Ctrl K index, the set from `buildRecommendedSet`, and the phase from `phase.ts`, so Phase 4 reaches the bot when it reaches the app.
+- **Not proven:** signing in, the build link as a card, and the Raspberry Pi files in `pi/`. They need the owner's token; `SETUP.md` has the steps.
+- **Next:** `/farm` needs nothing new. `/attune` waits on re-checking three chains against a source. `/import` can start with Wowhead's rankings.
+
 ### Gear rules: what a class can wear (2026-12-21)
 
 - **`domain/gear/classProficiency.ts` says what each class *can* use**, transcribed from wowsims/tbc at the catalogue's pinned commit. It replaced per-class lists of what a class could *not* use, which offered whatever they forgot: 27 wands to a Warrior, shields to a Druid and a Priest, plate to a Mage, and a one-hander in every class's off hand.
@@ -404,7 +413,7 @@ The in-app browser pane opens local files as static snapshots, without icons or 
 - **Pointer parallax:** it is off below 700px on every tab, because it pushed panels 1px past the screen edge.
 - **Type checking:** `tsc --noEmit` checks nothing in this repo. `tsc -b` is the real check, and `npm run build` runs it.
 - **Obsidian vault:** `brain/` matches the code (`npm run brain` changes nothing), but it has no notes on the prototype work.
-- **Discord bot:** planned only, in `discord-bot/PLAN.md`.
+- **Discord bot:** three commands built 2026-12-21; see "Discord bot" near the top.
 
 ### Earlier, 2026-09-30 to 2026-10-05
 
