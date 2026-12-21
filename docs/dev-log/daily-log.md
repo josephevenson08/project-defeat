@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**604 commits across 140 days**, from 2026-06-25 to 2026-12-21.
+**605 commits across 140 days**, from 2026-06-25 to 2026-12-21.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,9 +13,9 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_47 commits_
+_48 commits_
 
-### Monday 21 December — 9 commits
+### Monday 21 December — 10 commits
 
 - Plan: Day 49 (Blizzard Sunwell post read, 2.5.6 build-number conflict) \[skip ci\] — [`8138b91`](https://github.com/josephevenson08/project-defeat/commit/8138b919cee827bc5fc1560025bc9a07c069125c)
 - Saved-pages checklist: addresses for twelve more Phase 4 guides — [`5efea63`](https://github.com/josephevenson08/project-defeat/commit/5efea63ba86c6ea1e1bfc284f8d84fed94b5c4e9)
@@ -26,6 +26,7 @@ _47 commits_
 - Discord bot: /bis, /whodrops and /loot — [`aec3ff1`](https://github.com/josephevenson08/project-defeat/commit/aec3ff1665f105da684e3f002fecb6f0ba5fd016)
 - Discord bot: /farm, and a link that opens a gathering route — [`ac719a3`](https://github.com/josephevenson08/project-defeat/commit/ac719a36b3d2db6a1b7a8606f7af09b8a517514c)
 - Discord bot: /import, upgrades for your own character — [`b84af6a`](https://github.com/josephevenson08/project-defeat/commit/b84af6a48541c16fef4c2bf2c08fbc1dec7bf1e1)
+- Gear newer than the lists is no longer told to make way for Phase 2 — [`eb2f72e`](https://github.com/josephevenson08/project-defeat/commit/eb2f72e566e28acc4f4c191d2c334b60ae96be45)
 
 ### Sunday 20 December — 1 commit
 
