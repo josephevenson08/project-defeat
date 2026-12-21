@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/gear/GearSheet.tsx
-lines: 264
+lines: 267
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.gear.GearSheet
 
-`src/features/gear/GearSheet.tsx` · **features** layer · 264 lines
+`src/features/gear/GearSheet.tsx` · **features** layer · 267 lines
 
 _No doc comment at the top of this file._
 
@@ -27,6 +27,7 @@ _No doc comment at the top of this file._
 - [[domain.enchants.sampleEnchants]] — `src/domain/enchants/sampleEnchants.ts`
 - [[domain.gear.itemSets]] — `src/domain/gear/itemSets.ts`
 - [[domain.gear.qualityColors]] — `src/domain/gear/qualityColors.ts`
+- [[domain.phase]] — `src/domain/phase.ts`
 - [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`
 - [[domain.stats.statRelevance]] — `src/domain/stats/statRelevance.ts`
 - [[domain.stats.statTypes]] — `src/domain/stats/statTypes.ts`

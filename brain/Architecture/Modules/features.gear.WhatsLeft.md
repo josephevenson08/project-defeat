@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/gear/WhatsLeft.tsx
-lines: 396
+lines: 404
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.gear.WhatsLeft
 
-`src/features/gear/WhatsLeft.tsx` · **features** layer · 396 lines
+`src/features/gear/WhatsLeft.tsx` · **features** layer · 404 lines
 
 _No doc comment at the top of this file._
 

@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/bis/WhereItDrops.tsx
-lines: 214
+lines: 217
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.bis.WhereItDrops
 
-`src/features/bis/WhereItDrops.tsx` · **features** layer · 214 lines
+`src/features/bis/WhereItDrops.tsx` · **features** layer · 217 lines
 
 _No doc comment at the top of this file._
 

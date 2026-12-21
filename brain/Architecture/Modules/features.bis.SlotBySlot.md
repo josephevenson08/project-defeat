@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/bis/SlotBySlot.tsx
-lines: 227
+lines: 234
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.bis.SlotBySlot
 
-`src/features/bis/SlotBySlot.tsx` · **features** layer · 227 lines
+`src/features/bis/SlotBySlot.tsx` · **features** layer · 234 lines
 
 _No doc comment at the top of this file._
 

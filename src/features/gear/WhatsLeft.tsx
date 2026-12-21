@@ -74,6 +74,8 @@ export function WhatsLeft({
 }: WhatsLeftProps) {
   const shown = session.onlyLeft ? checks.filter((check) => check.todo) : checks
   const standing = hitCap ? hitStanding(gearHit, hitCap) : undefined
+  // Later-phase gear: the list can't say it is best, so nothing here may claim that every slot is.
+  const newer = checks.filter((check) => check.newer).length
 
   const tile = (testId: string, ok: boolean, n: number, of: number | string, label: string) => (
     <div className={`gear-tile ${ok ? 'is-ok' : 'is-todo'}`} data-testid={testId}>
@@ -128,7 +130,7 @@ export function WhatsLeft({
     } else if (!check.ranked) {
       out.push(
         <span key="unranked" className="gear-flag">
-          {check.heldByTwoHander ? 'Held by your two-hander' : 'The guide ranks nothing here'}
+          {check.newer ? `Newer than the Phase ${CURRENT_PHASE} list` : check.heldByTwoHander ? 'Held by your two-hander' : 'The guide ranks nothing here'}
         </span>,
       )
     }
@@ -241,7 +243,7 @@ export function WhatsLeft({
       .map((check) => ({ check, target: targetOf(check) }))
       .filter((row): row is { check: SlotCheck; target: NonNullable<ReturnType<typeof targetOf>> } => !!row.target)
       .filter(({ target }) => !session.onlyLeft || !target.have)
-    if (!rows.length) return <p className="gear-allgood">Nothing left to get: every slot holds the best item on the list.</p>
+    if (!rows.length) return <p className="gear-allgood">Nothing left to get: every slot{newer ? ' this list can judge' : ''} holds the best item on the list.</p>
 
     const row = ({ check, target }: (typeof rows)[number], withWhere: boolean) => (
       <li key={check.slot} className={`gear-loot${target.have ? ' is-have' : ''}`} data-testid={`gear-loot-${check.slot}`}>
@@ -371,7 +373,11 @@ export function WhatsLeft({
         shown.length ? (
           bySlot()
         ) : (
-          <p className="gear-allgood">Nothing left to do: every slot is best on the list, enchanted and fully gemmed.</p>
+          <p className="gear-allgood">
+            {newer
+              ? 'Nothing left to do: every slot this list can judge is best on it, and everything is enchanted and fully gemmed.'
+              : 'Nothing left to do: every slot is best on the list, enchanted and fully gemmed.'}
+          </p>
         )
       ) : (
         byWhere()
@@ -381,6 +387,8 @@ export function WhatsLeft({
         "Best" is rank 1 on Wowhead's {character.spec} {character.className} Phase {CURRENT_PHASE} list for the slot (for the second ring and trinket, the
         best one the first leaves free). Enchants and gems are the guide's; bosses are from the app's raid loot tables, tier pieces from their
         tokens.
+        {newer > 0 &&
+          ` ${plural(newer, 'item')} you wear ${newer === 1 ? 'is' : 'are'} from a later phase than the list, so ${newer === 1 ? 'it is' : 'they are'} left out of "best" and nothing here replaces ${newer === 1 ? 'it' : 'them'}.`}
       </p>
     </div>
   )

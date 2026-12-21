@@ -710,3 +710,13 @@ That test found a second fault at once. Items also carry hand-written tags for w
 those tags refused 23 guide picks to the very spec whose guide ranks them. Tags record whichever spec was
 being filled in that day; a guide is a source. **When a hand-written tag and a source disagree, the source
 wins in code**, rather than by correcting 23 tags and waiting for the 24th.
+
+## Missing from a list is not last on it
+
+Recorded 2026-12-21, from the Discord bot's first real import.
+
+The Gear tab ranked what you wear by its place on the guide's list, and gave anything not on the list the
+worst place there is. That is right for a green ring nobody ranks. It is wrong for an item that dropped after
+the list was written, and the owner's own character wears eight of those: the app told them to replace Phase 3
+weapons with Phase 2 ones. **An absence needs a reason before it means anything.** Older and unranked is a
+judgement; newer is a gap in the source, and the app now says which.

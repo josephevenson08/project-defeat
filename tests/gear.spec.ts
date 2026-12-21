@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-import { bisLists, checklistTotals, gearChecklist, rankedListsFor } from '../src/domain/bis'
+import phase3Export from '../addon/verify/real-export.json' with { type: 'json' }
+import { bisLists, checklistTotals, gearChecklist, isNewerThanLists, rankedItems, rankedListsFor } from '../src/domain/bis'
+import { parseAddonExport } from '../src/domain/builds/addonImport'
+import { applySavedGear } from '../src/domain/builds/buildSerialization'
 import { racesByClass } from '../src/domain/character/races'
 import { getRoleForSpec, tbcClasses } from '../src/domain/character/tbcClasses'
 import { dropIllegalEnchants } from '../src/domain/enchants/sampleEnchants'
@@ -157,6 +160,79 @@ async function spendFuryToPrecision(page: Page) {
   }
   await view(page, 'Gear')
 }
+
+/*
+ * A real character in Phase 3 gear, which the Phase 2 lists don't rank. Both tabs used to read "not on the
+ * list" as "worse than everything on it", and offered Phase 2's best for each of the eight items.
+ */
+const NEWER = ['Neck', 'Shoulders', 'Wrists', 'Feet', 'Finger 2', 'Trinket 2', 'Main Hand', 'Off Hand']
+
+test('gear newer than the lists is left alone: not ranked, not a to-do, and nothing is an upgrade on it', () => {
+  const read = parseAddonExport(JSON.stringify(phase3Export))
+  if (!read.ok) throw new Error(read.error)
+  const { character } = read.build
+  const lists = rankedListsFor(bisLists.find((list) => list.className === character.className && list.spec === character.spec)!)
+  const gear = applySavedGear(emptyGear, read.build.gear)
+  const checks = gearChecklist(character, getVisibleGearSlotsForSpec(character.className, character.spec), gear, lists)
+
+  expect(checks.filter((check) => check.newer).map(({ slot }) => slot)).toEqual(NEWER)
+  for (const check of checks.filter((each) => each.newer)) expect(check, check.slot).toMatchObject({ ranked: false, best: false })
+  // Ring of Lethality is #2, and Trinket 1 is an item the catalogue doesn't have: the only two with something to get.
+  expect(checks.filter((check) => check.upgrade).map((check) => [check.slot, check.upgrade!.item.name])).toEqual([
+    ['Finger 1', 'Band of the Ranger-General'],
+    ['Trinket 1', 'Dragonspine Trophy'],
+  ])
+  expect(checklistTotals(checks)).toMatchObject({ best: 7, ranked: 9, left: 5 })
+  // Its missing enchants still count, whatever phase the weapon is from.
+  expect(checks.filter((check) => check.missingEnchant).map(({ slot }) => slot)).toEqual(['Main Hand', 'Off Hand'])
+
+  // Ranked Gear: only the ring and trinket lists hold an upgrade, and Equip never aims at the newer one of the pair.
+  const above = rankedItems(lists, gear).filter((item) => item.standing === 'above')
+  expect([...new Set(above.flatMap((item) => item.on.map(({ list }) => list.label)))].sort()).toEqual(['Rings', 'Trinkets'])
+  expect([...new Set(above.map((item) => item.target))].sort()).toEqual(['Finger 1', 'Trinket 1'])
+
+  // An older item the list doesn't rank is still below all of it, and no list ranks something newer than itself.
+  const plain = getItemsForSlotAndCharacter('Neck', character.className, character.spec).find((item) => !lists.some((list) => list.entries.some((entry) => entry.itemId === item.id)))!
+  const neck = gearChecklist(character, ['Neck'], { ...gear, Neck: { item: plain, gemIds: [] } }, lists)[0]
+  expect(neck).toMatchObject({ newer: false, ranked: true, best: false, todo: true })
+  for (const list of bisLists) for (const entry of list.entries) expect(isNewerThanLists(getItemById(entry.itemId)!), entry.itemId).toBe(false)
+})
+
+test('a Phase 3 character on the page: both tabs say which gear is newer, and offer nothing for it', async ({ page }) => {
+  await openGear(page, { dressed: false })
+  await view(page, 'Build')
+  await page.getByTestId('build-import-input').fill(JSON.stringify(phase3Export))
+  await page.getByTestId('build-import-button').click()
+  await page.getByTestId('build-import-load').click()
+
+  await view(page, 'Gear')
+  await expect(page.getByTestId('gear-count-best')).toContainText("7 of 9 slots best on Wowhead's list")
+  await slot(page, 'Neck').hover()
+  await expect(page.getByTestId('gear-tip')).toContainText("Newer than Wowhead's Phase 2 Enhancement Shaman list")
+  await page.getByTestId('view-left').click()
+  await expect(page.getByTestId('gear-tile-best')).toContainText('7 / 9')
+  for (const name of NEWER) {
+    await expect(page.getByTestId(`gear-check-${name}`), name).toContainText('Newer than the Phase 2 list')
+    await expect(page.getByTestId(`gear-fix-equip-${name}`), name).toHaveCount(0)
+  }
+  await expect(page.getByTestId('gear-left')).toContainText('8 items you wear are from a later phase than the list, so they are left out of "best"')
+  await page.getByTestId('gear-group-where').click()
+  await page.getByTestId('gear-show-left').click()
+  await expect(page.locator('.gear-loot')).toHaveCount(2)
+  // With both got, the page doesn't claim the other eight are best.
+  await page.getByRole('button', { name: /^Got it: equip Band of the Ranger-General/ }).click()
+  await page.getByRole('button', { name: /^Got it: equip Dragonspine Trophy/ }).click()
+  await expect(page.getByText('Nothing left to get: every slot this list can judge holds the best item on the list.')).toBeVisible()
+
+  await view(page, 'Ranked Gear')
+  await page.getByTestId('view-slot').click()
+  await page.getByTestId('ranked-slot-Neck').click()
+  await expect(page.locator('.ranked-head')).toContainText('what you wear is newer than this list')
+  await page.getByTestId('view-where').click()
+  await expect(page.getByTestId('ranked-summary')).toContainText('No upgrades left: you wear the top pick in every slot this list can judge')
+  await expect(page.getByTestId('bis-panel')).toContainText('You wear 8 items from a later phase than this list, and nothing on it counts as an upgrade on those.')
+  await expect(page.locator('.ranked-row.is-above')).toHaveCount(0)
+})
 
 test("every spec: the recommended set's checklist, and the hit cap its role uses", () => {
   // The prototype's caps: 9% against a level 73 boss is 142 rating, 95 with Precision 3/3.

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Panel } from '../../components/layout/Panel'
 import { ViewSwitch } from '../../components/ui/ViewSwitch'
-import { getBisListForSpec, guideFitting, rankedItems, rankedListsFor, upgradesLeft } from '../../domain/bis'
+import { getBisListForSpec, guideFitting, rankedItems, rankedListsFor, slotsNewerThanLists, upgradesLeft } from '../../domain/bis'
 import { getRoleAccentColor } from '../../domain/character/roleTheme'
 import type { CharacterProfile } from '../character/characterTypes'
 import { getRoleForSpec } from '../character/characterData'
@@ -83,6 +83,7 @@ export function RankedGearPanel({ character, gear, onEquip, session, onSession }
             character={character}
             gear={gear}
             items={items}
+            newer={slotsNewerThanLists(lists, gear).length}
             onlyUpgrades={session.onlyUpgrades}
             onOnlyUpgrades={(onlyUpgrades) => onSession({ ...session, onlyUpgrades })}
             display={display}

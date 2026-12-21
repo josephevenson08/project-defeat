@@ -1,5 +1,5 @@
 import {
-  bisRankingsFetchedAt, checkSlot, getBisListForSpec, guideFitting, listForSlot, rankedListsFor, whereFrom, whereText, wornItem, wornRank,
+  bisRankingsFetchedAt, checkSlot, getBisListForSpec, guideFitting, listForSlot, rankedListsFor, slotsNewerThanLists, whereFrom, whereText, wornItem, wornRank,
   type RankedList, type SlotPick,
 } from '../../../src/domain/bis'
 import { applySavedGear } from '../../../src/domain/builds/buildSerialization'
@@ -8,7 +8,6 @@ import { encodeBuildForLink, shareUrlFor } from '../../../src/domain/builds/shar
 import type { TbcClass, TbcSpec } from '../../../src/domain/character/characterTypes'
 import { getClassDefinition } from '../../../src/domain/character/tbcClasses'
 import type { GearSlot } from '../../../src/domain/gear/gearSlots'
-import { isWithinDefaultPhase } from '../../../src/domain/gear/itemCatalogue'
 import type { EquippedGear } from '../../../src/domain/gear/itemTypes'
 import { emptyGear } from '../../../src/domain/gear/slotCompatibility'
 import { getGearSlotDisplayName, getVisibleGearSlotsForSpec } from '../../../src/domain/gear/slotVisibility'
@@ -40,9 +39,9 @@ type Upgrade = SlotPick & { slot: GearSlot }
 /**
  * The best pick for every slot that is not on it yet. Each pick is put on before the next slot is read, the
  * weaker ring or trinket first, so a pair is never told to get the same one twice and a one-hander opens
- * the off hand. `skip` holds slots nothing can be said about: what they hold is newer than the list, or unknown.
+ * the off hand. `unknown` holds the slots whose item the app does not know, so nothing can be said about them.
  */
-function findUpgrades(character: SavedBuild['character'], worn: EquippedGear, lists: readonly RankedList[], skip: ReadonlySet<GearSlot>) {
+function findUpgrades(character: SavedBuild['character'], worn: EquippedGear, lists: readonly RankedList[], unknown: ReadonlySet<GearSlot>) {
   const slots = getVisibleGearSlotsForSpec(character.className, character.spec)
   const rank = (slot: GearSlot) => {
     const list = listForSlot(lists, slot)
@@ -58,7 +57,7 @@ function findUpgrades(character: SavedBuild['character'], worn: EquippedGear, li
   const upgrades: Upgrade[] = []
   const best: GearSlot[] = []
   for (const slot of order) {
-    if (skip.has(slot)) continue
+    if (unknown.has(slot)) continue
     const check = checkSlot(character, slot, gear, lists)
     if (check.ranked && check.best) best.push(slot)
     if (!check.upgrade) continue
@@ -91,12 +90,9 @@ export async function importCharacter(text: string, asked = ''): Promise<Reply> 
   // Slots the import could not read in full. What it left empty is not known to be empty.
   const unread = new Set(read.issues.flatMap(({ slot }) => (slot ? [slot] : [])))
   const unknown = new Set([...unread].filter((slot) => !wornItem(worn, slot)))
-  const newer = new Set(getVisibleGearSlotsForSpec(className, character.spec).filter((slot) => {
-    const item = wornItem(worn, slot)
-    return item !== undefined && !isWithinDefaultPhase(item)
-  }))
-  const { slots, upgrades, best } = findUpgrades(character, worn, lists, new Set([...unknown, ...newer]))
+  const { slots, upgrades, best } = findUpgrades(character, worn, lists, unknown)
 
+  const newer = slotsNewerThanLists(lists, worn)
   const checks = slots.filter((slot) => !unread.has(slot)).map((slot) => checkSlot(character, slot, worn, lists))
   const bare = checks.filter((check) => check.missingEnchant).map(({ slot }) => slot)
   const sockets = checks.filter((check) => check.emptySockets > 0).map((check) => `${label(check.slot)} (${check.emptySockets})`)
@@ -114,7 +110,7 @@ export async function importCharacter(text: string, asked = ''): Promise<Reply> 
   const rest = [
     ...(upgrades.length ? [] : ['Nothing on the list is better than what you wear.']),
     ...(best.length ? [`Already best: ${named(best)}`] : []),
-    ...(newer.size ? [`Too new for the list: ${named([...newer])}`] : []),
+    ...(newer.length ? [`Too new for the list: ${named(newer)}`] : []),
     ...(unknown.size ? [`Items I don't know: ${named([...unknown])}`] : []),
     ...(bare.length ? [`No enchant: ${named(bare)}`] : []),
     ...(sockets.length ? [`Empty sockets: ${sockets.join(', ')}`] : []),
@@ -129,7 +125,7 @@ export async function importCharacter(text: string, asked = ''): Promise<Reply> 
     lines: [...lines, ...(lines.length && rest.length ? [''] : []), ...rest],
     notes: [
       `Ranked by [Wowhead's Phase ${list.phase} guide](<${list.sourceUrl}>), read ${bisRankingsFetchedAt}.`,
-      ...(newer.size ? [`I only rank Phase ${CURRENT_PHASE} and earlier, so newer items are left alone.`] : []),
+      ...(newer.length ? [`I only rank Phase ${CURRENT_PHASE} and earlier, so newer items are left alone.`] : []),
       ...(level ? [level.message] : []),
     ],
     ...(url.length <= EMBED_URL_LIMIT ? { link: { label: 'Open your character in Project Defeat', url } } : {}),

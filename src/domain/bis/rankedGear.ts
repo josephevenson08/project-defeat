@@ -2,7 +2,7 @@ import type { CharacterProfile } from '../character/characterTypes'
 import { getEnchantsForSlot } from '../enchants/sampleEnchants'
 import type { GearSlot } from '../gear/gearSlots'
 import type { EquippedGear, EquippedSlot, GearItem } from '../gear/itemTypes'
-import { getItemById } from '../gear/itemCatalogue'
+import { getItemById, isWithinDefaultPhase } from '../gear/itemCatalogue'
 import { getPairedGearSlots, isEmptySlotItem, isUniqueRestricted, twoHanderOccupiesOffHand } from '../gear/slotCompatibility'
 import { getGearSlotDisplayName, getVisibleGearSlotsForSpec } from '../gear/slotVisibility'
 import { lootKind, lootSources, lootWowItemId, sampleRaids, type Raid, type RaidBoss } from '../raids'
@@ -53,9 +53,26 @@ export function wornItem(gear: EquippedGear, slot: GearSlot): GearItem | undefin
   return item && !isEmptySlotItem(item) ? item : undefined
 }
 
-/** The list's rank for what a slot holds: Infinity when it is empty or holds something the list does not rank. */
+/**
+ * An item from a later phase than the lists rank. Missing from a list says nothing about it: the list was
+ * written before it dropped, so nothing on the list counts as an upgrade on it.
+ */
+export const isNewerThanLists = (item: GearItem) => !isWithinDefaultPhase(item)
+
+/** The slots holding something the lists are too old to judge. */
+export const slotsNewerThanLists = (lists: readonly RankedList[], gear: EquippedGear): GearSlot[] =>
+  lists.flatMap((list) => list.slots).filter((slot) => {
+    const worn = wornItem(gear, slot)
+    return worn !== undefined && isNewerThanLists(worn)
+  })
+
+/**
+ * The list's rank for what a slot holds: Infinity when it is empty or holds something the list does not
+ * rank, and 0, above every rank, for something newer than the list.
+ */
 export function wornRank(list: RankedList, slot: GearSlot, gear: EquippedGear): number {
   const worn = wornItem(gear, slot)
+  if (worn && isNewerThanLists(worn)) return 0
   return (worn && list.entries.find((entry) => entry.itemId === worn.id)?.rank) || Infinity
 }
 

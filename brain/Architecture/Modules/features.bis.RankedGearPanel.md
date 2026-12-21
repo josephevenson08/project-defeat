@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/bis/RankedGearPanel.tsx
-lines: 99
+lines: 100
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.bis.RankedGearPanel
 
-`src/features/bis/RankedGearPanel.tsx` · **features** layer · 99 lines
+`src/features/bis/RankedGearPanel.tsx` · **features** layer · 100 lines
 
 _No doc comment at the top of this file._
 

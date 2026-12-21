@@ -65,6 +65,7 @@ _None._
 - [[features.gear.compareSession]] — `src/features/gear/compareSession.ts`
 - [[features.gear.GearPanel]] — `src/features/gear/GearPanel.tsx`
 - [[features.gear.gearSession]] — `src/features/gear/gearSession.ts`
+- [[features.gear.GearSheet]] — `src/features/gear/GearSheet.tsx`
 - [[features.gear.WhatsLeft]] — `src/features/gear/WhatsLeft.tsx`
 - [[features.professions.professionSources]] — `src/features/professions/professionSources.ts`
 - [[features.raidcomp.exportRosterImage]] — `src/features/raidcomp/exportRosterImage.ts`

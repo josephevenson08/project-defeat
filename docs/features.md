@@ -93,7 +93,8 @@ behind every claim of its that quotes a number.
   guide's enchant for the slot and its gem for each socket colour, with where each drops, what it costs
   to make or buy, and Equip, which puts on exactly what the card shows. What you wear is marked, and
   shown first when the list does not rank it. Rings and trinkets share one list, and a unique one cannot
-  go in both. **"Where it drops"**, behind a switch whose count is the upgrades left, lists every item
+  go in both. Nothing on the list counts as an upgrade on gear from a later phase.
+  **"Where it drops"**, behind a switch whose count is the upgrades left, lists every item
   once (a one-hander ranked for both hands is one row naming both), grouped by raid with the bosses in
   kill order and this tier's raids first, then world bosses, crafting and everything else, each said in
   the guide's words. Tier pieces sit under the boss whose token buys them, even where the loot tables
@@ -114,7 +115,8 @@ behind every claim of its that quotes a number.
   needs, each with a one-press fix (equip the best, add the guide's enchant, fill the gems the guide's
   way), "Only what's left", and the same targets **grouped by raid and boss in kill order** to plan a
   raid night. A guide that gems against a socket bonus on purpose (a Protection Warrior's) is not
-  flagged. Pressing a slot opens the slot pane beside the sheet, with every legal item, the
+  flagged. Gear from a later phase than the list says so, and nothing on the list is offered in its place.
+  Pressing a slot opens the slot pane beside the sheet, with every legal item, the
   profession-gated enchants and the gem pickers. Equip the recommended set, Empty every slot, and
   Import your character sit above it. Every spec, with its own 16 to 18 slots and its own list
 - Where every ranked pick comes from: instance, the actual boss where a loot table names one, the

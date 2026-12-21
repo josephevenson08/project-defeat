@@ -3,6 +3,7 @@ import { ItemTooltip } from '../../components/ui/ItemTooltip'
 import {
   equipBlock,
   guideFitting,
+  isNewerThanLists,
   listForSlot,
   slotsWearing,
   whereFrom,
@@ -49,7 +50,13 @@ export function SlotBySlot({ character, gear, lists, slot, onSlot, onEquip }: Sl
   const wornEntry = worn ? list?.entries.find((entry) => entry.itemId === worn.id) : undefined
   const entries = list?.entries ?? []
 
-  const wearLine = !worn ? 'this slot is empty' : wornEntry ? `you wear #${wornEntry.rank}` : "what you wear isn't on the list"
+  const wearLine = !worn
+    ? 'this slot is empty'
+    : wornEntry
+      ? `you wear #${wornEntry.rank}`
+      : isNewerThanLists(worn)
+        ? 'what you wear is newer than this list'
+        : "what you wear isn't on the list"
   const pairLine = list && list.slots.length > 1 ? ` · one list for both ${list.label.toLowerCase()} slots` : ''
   // Said when the guide ranks nothing here, and why when the data shows it: every main-hand pick two-handed.
   const mainHand = listForSlot(lists, 'Main Hand')

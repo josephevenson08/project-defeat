@@ -9,7 +9,7 @@ import { gemFitsSocket } from '../gems/gemTypes'
 import { getGemById, socketBonusIsActive } from '../gems/sampleGems'
 import { getGuideRecommendation } from './bisLists'
 import type { RankedGearEntry } from './bisTypes'
-import { equipBlock, guideFitting, listForSlot, wornItem, type RankedList } from './rankedGear'
+import { equipBlock, guideFitting, isNewerThanLists, listForSlot, wornItem, type RankedList } from './rankedGear'
 
 /**
  * The Gear tab's checklist (port step 6): every slot read against the spec's own Wowhead list and its
@@ -31,7 +31,9 @@ export type SlotCheck = {
   entry?: RankedGearEntry
   /** A two-hander in the main hand holds the off hand, so there is nothing to wear there. */
   heldByTwoHander: boolean
-  /** Counted against the list: false when the guide ranks nothing for the slot, or a two-hander holds it. */
+  /** The slot holds something from a later phase than the list, which the list can't judge. */
+  newer: boolean
+  /** Counted against the list: false when the guide ranks nothing for the slot, a two-hander holds it, or its item is newer. */
   ranked: boolean
   best: boolean
   /** The item to equip when the slot is empty or not on its best. */
@@ -82,7 +84,8 @@ export function checkSlot(character: CharacterProfile, slot: GearSlot, gear: Equ
   const list = listForSlot(lists, slot)
   const item = wornItem(gear, slot)
   const heldByTwoHander = slot === 'Off Hand' && twoHanderOccupiesOffHand(wornItem(gear, 'Main Hand'))
-  const ranked = !!list && list.entries.length > 0 && !heldByTwoHander
+  const newer = !!item && isNewerThanLists(item)
+  const ranked = !!list && list.entries.length > 0 && !heldByTwoHander && !newer
   const top = ranked && list ? bestPickFor(list, slot, gear) : undefined
   const best = !!item && !!top && top.item.id === item.id
   const worn = gear[slot]
@@ -103,6 +106,7 @@ export function checkSlot(character: CharacterProfile, slot: GearSlot, gear: Equ
     ...(item ? { item } : {}),
     ...(item && list ? { entry: list.entries.find((entry) => entry.itemId === item.id) } : {}),
     heldByTwoHander,
+    newer,
     ranked,
     best,
     ...(top && !best ? { upgrade: top } : {}),

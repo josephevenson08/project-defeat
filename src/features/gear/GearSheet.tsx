@@ -17,6 +17,7 @@ import type { EquippedGear, GearSlot } from './gearTypes'
 import { ItemIcon } from './ItemIcon'
 import { slotGlyph } from './slotGlyphs'
 import { cue } from '../../lib/motion'
+import { CURRENT_PHASE } from '../../domain/phase'
 
 type GearSheetProps = {
   character: CharacterProfile
@@ -252,7 +253,9 @@ export function GearSheet({
               tipped.list?.entries.length
                 ? tipped.entry
                   ? `Rank ${tipped.entry.rank} of ${tipped.list.entries.length} on Wowhead's ${character.spec} ${character.className} list`
-                  : `Not on Wowhead's ${character.spec} ${character.className} list for this slot`
+                  : tipped.newer
+                    ? `Newer than Wowhead's Phase ${CURRENT_PHASE} ${character.spec} ${character.className} list`
+                    : `Not on Wowhead's ${character.spec} ${character.className} list for this slot`
                 : undefined,
             )}
           />

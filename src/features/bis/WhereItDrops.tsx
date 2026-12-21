@@ -16,6 +16,8 @@ type WhereItDropsProps = {
   character: CharacterProfile
   gear: EquippedGear
   items: readonly RankedItem[]
+  /** How many slots hold something from a later phase than the list, which it can't judge. */
+  newer: number
   onlyUpgrades: boolean
   onOnlyUpgrades: (only: boolean) => void
   display: (slot: GearSlot) => string
@@ -40,7 +42,7 @@ const ranksLine = (item: RankedItem) =>
  * anything ranked above what you wear in its slot is an upgrade, and "Only upgrades" hides the rest.
  * Raid drops the loot tables don't place on a boss sit at the end of their raid, said as such.
  */
-export function WhereItDrops({ character, gear, items, onlyUpgrades, onOnlyUpgrades, display, onEquip }: WhereItDropsProps) {
+export function WhereItDrops({ character, gear, items, newer, onlyUpgrades, onOnlyUpgrades, display, onEquip }: WhereItDropsProps) {
   const tip = useHoverTip<RankedItem>()
   const onlyRef = useRef<HTMLButtonElement>(null)
   const shown = onlyUpgrades ? items.filter((item) => item.standing === 'above') : items
@@ -115,9 +117,10 @@ export function WhereItDrops({ character, gear, items, onlyUpgrades, onOnlyUpgra
       <p className="ranked-lead">
         Every item on Wowhead's {character.spec} {character.className} Phase {CURRENT_PHASE} list, grouped by where you get it, with raid bosses in kill
         order. What you wear is ticked; anything ranked above what you wear in its slot is an upgrade.
+        {newer > 0 && ` You wear ${plural(newer, 'item')} from a later phase than this list, and nothing on it counts as an upgrade on ${newer === 1 ? 'that' : 'those'}.`}
       </p>
       <div className="ranked-sum" data-testid="ranked-summary">
-        <b>{total ? `${plural(total, 'upgrade')} left` : 'No upgrades left: you wear the top pick in every slot'}</b>
+        <b>{total ? `${plural(total, 'upgrade')} left` : `No upgrades left: you wear the top pick in every slot${newer ? ' this list can judge' : ''}`}</b>
         {raidUpgrades.length > 0 && (
           <span className="ranked-chips">
             {raidUpgrades.map(({ raid, n }) => (

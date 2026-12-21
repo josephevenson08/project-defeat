@@ -45,8 +45,12 @@ Built while the ZIP of saved Wowhead pages waits on the owner's other computer. 
 - **It adds no data.** Names and suggestions come from the Ctrl K index, the set from `buildRecommendedSet`, and the phase from `phase.ts`, so Phase 4 reaches the bot when it reaches the app.
 - **Not proven:** signing in, the build link as a card, and the Raspberry Pi files in `pi/`. They need the owner's token; `SETUP.md` has the steps.
 - **`/farm` ends in a link the site had to learn:** `#farm=mining-300` (`domain/professions/farmLink.ts`), read beside `#build=` in `App.tsx`, opens Professions on that skill and scrolls to the map through the same `arrival` step as Ctrl K. Khorium's 246 spawns in Hellfire are real data: 242 sit on Fel Iron's spots, so the guide's "every mining node in Hellfire is Fel Iron" now says so.
-- **`/import` is the Gear tab's checklist in a message** (`checkSlot`), with two differences the tab could take too: it puts each pick on before reading the next slot, so two weak rings get two different upgrades, and it does not call Phase 2's best an upgrade on Phase 3 gear. It found two faults in `addonImport.ts`, both fixed: "constructor" passed as a race, and a broken gear entry threw.
+- **`/import` is the Gear tab's checklist in a message** (`checkSlot`), with one difference: it puts each pick on before reading the next slot, so two weak rings get two different upgrades. **The tab still offers the same ring for both.** It found two faults in `addonImport.ts`, both fixed: "constructor" passed as a race, and a broken gear entry threw.
 - **Next:** `/attune` waits on re-checking three chains against a source. `/import` can take a second ranking source once one's terms are checked.
+
+### Gear newer than the lists (2026-12-21)
+
+The Gear and Ranked Gear tabs offered Phase 2's best as an upgrade on Phase 3 gear, because they read "not on the list" as "worse than everything on it". `isNewerThanLists` in `rankedGear.ts` is the one rule now: `wornRank` gives such an item 0, above every rank, and a `SlotCheck` marks it `newer` and leaves it out of "best of ranked". The bot's `/import` uses the same rule. It follows `CURRENT_PHASE`, so moving the app to Phase 4 starts judging Phase 3 gear with no change here.
 
 ### Gear rules: what a class can wear (2026-12-21)
 
