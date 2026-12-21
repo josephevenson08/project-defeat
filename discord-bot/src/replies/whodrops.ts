@@ -40,6 +40,9 @@ function fromElsewhere(item: GearItem): string[] {
   return best.token ? [`Bought with: ${best.token}`, `Token drops from: ${place}`] : [`Drops from: ${place}`]
 }
 
+/** The same answer in a few words, for a list of items. */
+export const sourceOf = (item: GearItem) => fromElsewhere(item)[0].replace(/^Drops from: /, '').replace(/\.$/, '')
+
 /** `/whodrops <item>`: the boss, the vendor and price, or the profession and what it needs. */
 export async function whodrops(text: string): Promise<Reply> {
   const found = find(text, ['item'], 'item')

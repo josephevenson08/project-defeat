@@ -22,6 +22,12 @@ npm run try --prefix discord-bot -- loot prince
 npm run try --prefix discord-bot -- farm mining 150
 ```
 
+`/import` reads an export from a file here, since a terminal mangles its quotes. This one is a real character:
+
+```
+npm run try --prefix discord-bot -- import "@addon/verify/real-export.json"
+```
+
 ## 1. Create the bot on Discord
 
 1. Open <https://discord.com/developers/applications> and press **New Application**. Its name is the bot's name.

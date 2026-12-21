@@ -25,6 +25,17 @@ async function openBuild(page: Page, { dressed = true } = {}) {
 const view = (page: Page, name: string) =>
   page.getByRole('navigation', { name: 'Planner sections' }).getByRole('button', { name, exact: true }).click()
 
+test('an export with parts nobody could have worn is refused or skipped, never a crash', () => {
+  const altered = (change: object) => parseAddonExport(JSON.stringify({ ...exampleExport, ...change }))
+  // "constructor" is a property of every object, so it used to pass as a race and a class.
+  expect(altered({ race: 'constructor' })).toEqual({ ok: false, error: 'Unknown race "constructor" in the export.' })
+  expect(altered({ class: 'toString' })).toEqual({ ok: false, error: 'Unknown class "toString" in the export.' })
+  expect(altered({ race: { toString: 1 } })).toEqual({ ok: false, error: 'Unknown race "{"toString":1}" in the export.' })
+  const holed = altered({ gear: [null, 5, 'x', { slot: 1 }, exampleExport.gear[0]] })
+  if (!holed.ok) throw new Error(holed.error)
+  expect(Object.keys(holed.build.gear)).toEqual(['Head'])
+})
+
 test('the example export reads as an Orc Fury Warrior wearing all 17 slots, cleanly', () => {
   const result = parseAddonExport(JSON.stringify(exampleExport))
   expect(result.ok).toBe(true)

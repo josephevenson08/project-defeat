@@ -12,10 +12,16 @@ const STRING_OPTION = 3
 const EPHEMERAL = 64
 
 /** The slash commands as Discord wants them registered. */
-export const commandDefinitions = commands.map(({ name, description, option }) => ({
+export const commandDefinitions = commands.map(({ name, description, option, extra }) => ({
   name,
   description,
-  options: [{ type: STRING_OPTION, ...option, required: true, autocomplete: true }],
+  options: [option, ...(extra ? [extra] : [])].map((each) => ({
+    type: STRING_OPTION,
+    name: each.name,
+    description: each.description,
+    required: each === option,
+    autocomplete: each.suggest !== undefined,
+  })),
 }))
 
 export type Message = {
@@ -36,11 +42,11 @@ export const toMessage = (reply: Reply): Message => ({
 const TROUBLE: Reply = { quiet: true, lines: ['Something went wrong answering that. It has been logged.'] }
 
 /** Answers one command. A fault is logged and answered in a sentence, so Discord never shows "did not respond". */
-export async function answer(name: string, text: string, log: (error: unknown) => void = console.error): Promise<Reply> {
+export async function answer(name: string, text: string, extra = '', log: (error: unknown) => void = console.error): Promise<Reply> {
   try {
     const command = findCommand(name)
     if (!command) return { quiet: true, lines: ["I don't know that command."] }
-    return await command.reply(text)
+    return await command.reply(text, extra)
   } catch (error) {
     log(error)
     return TROUBLE
@@ -52,18 +58,20 @@ export type Interaction = {
   isAutocomplete: () => boolean
   isChatInputCommand: () => boolean
 }
-type Typing = { commandName: string; options: { getFocused: () => string }; respond: (offers: Suggestion[]) => Promise<unknown> }
+type Typing = { commandName: string; options: { getFocused: (full: true) => { name: string; value: string } }; respond: (offers: Suggestion[]) => Promise<unknown> }
 type Asking = { commandName: string; options: { getString: (name: string) => string | null }; reply: (message: Message) => Promise<unknown> }
 
 export async function handle(interaction: Interaction, log: (error: unknown) => void = console.error): Promise<void> {
   try {
     if (interaction.isAutocomplete()) {
       const typing = interaction as Interaction & Typing
-      await typing.respond(suggestions(typing.commandName, typing.options.getFocused(), log))
+      const { name, value } = typing.options.getFocused(true)
+      await typing.respond(suggestions(typing.commandName, name, value, log))
     } else if (interaction.isChatInputCommand()) {
       const asking = interaction as Interaction & Asking
-      const typed = asking.options.getString(findCommand(asking.commandName)?.option.name ?? '') ?? ''
-      await asking.reply(toMessage(await answer(asking.commandName, typed, log)))
+      const command = findCommand(asking.commandName)
+      const typed = (option?: { name: string }) => (option && asking.options.getString(option.name)) ?? ''
+      await asking.reply(toMessage(await answer(asking.commandName, typed(command?.option), typed(command?.extra), log)))
     }
   } catch (error) {
     // Discord gives a reply three seconds and refuses a late one. That is one lost answer, not a reason to stop.
@@ -71,9 +79,10 @@ export async function handle(interaction: Interaction, log: (error: unknown) => 
   }
 }
 
-export function suggestions(name: string, text: string, log: (error: unknown) => void = console.error): Suggestion[] {
+export function suggestions(name: string, option: string, text: string, log: (error: unknown) => void = console.error): Suggestion[] {
   try {
-    return findCommand(name)?.suggest(text) ?? []
+    const command = findCommand(name)
+    return [command?.option, command?.extra].find((each) => each?.name === option)?.suggest?.(text) ?? []
   } catch (error) {
     log(error)
     return []

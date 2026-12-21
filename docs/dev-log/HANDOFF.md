@@ -37,7 +37,7 @@ The last item of the October UI plan (3.1), built while the saved Wowhead pages 
 - **It follows the phase by itself.** The raids come from `sampleRaids` and the items through `isWithinDefaultPhase`, so raising `CURRENT_PHASE` opens Phase 4 here too. Only a raid's letters that are not its initials are typed (`RAID_LETTERS`, "SSC"): add "BT" only if the initials rule misses it (it does not).
 - **Items give way to people and places** (`standing` in `searchEntries.ts`), or "vashj" leads with a quest item. The order is pinned in `tests/search.spec.ts`.
 
-### Discord bot: `/bis`, `/whodrops`, `/loot`, `/farm` (2026-12-21)
+### Discord bot: `/bis`, `/whodrops`, `/loot`, `/farm`, `/import` (2026-12-21)
 
 Built while the ZIP of saved Wowhead pages waits on the owner's other computer. In `discord-bot/`, with its own `package.json` so the website never installs discord.js.
 
@@ -45,7 +45,8 @@ Built while the ZIP of saved Wowhead pages waits on the owner's other computer. 
 - **It adds no data.** Names and suggestions come from the Ctrl K index, the set from `buildRecommendedSet`, and the phase from `phase.ts`, so Phase 4 reaches the bot when it reaches the app.
 - **Not proven:** signing in, the build link as a card, and the Raspberry Pi files in `pi/`. They need the owner's token; `SETUP.md` has the steps.
 - **`/farm` ends in a link the site had to learn:** `#farm=mining-300` (`domain/professions/farmLink.ts`), read beside `#build=` in `App.tsx`, opens Professions on that skill and scrolls to the map through the same `arrival` step as Ctrl K. Khorium's 246 spawns in Hellfire are real data: 242 sit on Fel Iron's spots, so the guide's "every mining node in Hellfire is Fel Iron" now says so.
-- **Next:** `/attune` waits on re-checking three chains against a source. `/import` can start with Wowhead's rankings.
+- **`/import` is the Gear tab's checklist in a message** (`checkSlot`), with two differences the tab could take too: it puts each pick on before reading the next slot, so two weak rings get two different upgrades, and it does not call Phase 2's best an upgrade on Phase 3 gear. It found two faults in `addonImport.ts`, both fixed: "constructor" passed as a race, and a broken gear entry threw.
+- **Next:** `/attune` waits on re-checking three chains against a source. `/import` can take a second ranking source once one's terms are checked.
 
 ### Gear rules: what a class can wear (2026-12-21)
 
@@ -414,7 +415,7 @@ The in-app browser pane opens local files as static snapshots, without icons or 
 - **Pointer parallax:** it is off below 700px on every tab, because it pushed panels 1px past the screen edge.
 - **Type checking:** `tsc --noEmit` checks nothing in this repo. `tsc -b` is the real check, and `npm run build` runs it.
 - **Obsidian vault:** `brain/` matches the code (`npm run brain` changes nothing), but it has no notes on the prototype work.
-- **Discord bot:** four commands built 2026-12-21; see "Discord bot" near the top.
+- **Discord bot:** five commands built 2026-12-21; see "Discord bot" near the top.
 
 ### Earlier, 2026-09-30 to 2026-10-05
 

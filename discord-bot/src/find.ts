@@ -1,6 +1,6 @@
 import { CURRENT_PHASE } from '../../src/domain/phase'
 import { searchEntries, searchIndex, searchText, type SearchEntry, type SearchGroupId } from '../../src/domain/search'
-import type { Reply } from './reply'
+import { plain, type Reply } from './reply'
 
 /**
  * Turning what someone typed into one spec, item, raid or boss, with the same index as the app's Ctrl K.
@@ -59,8 +59,7 @@ function matches(text: string, groups: readonly SearchGroupId[]): SearchEntry[] 
 
 export type Found = { entry: SearchEntry } | { reply: Reply }
 
-/** Typed text is shown back inside a sentence, so it is kept short and without formatting marks. */
-export const quoted = (text: string) => `"${text.replace(/[^\p{L}\p{N}' :,.-]/gu, '').slice(0, 60)}"`
+export const quoted = (text: string) => `"${plain(text.replaceAll('"', ''), 60)}"`
 
 export function find(text: string, groups: readonly SearchGroupId[], what: string): Found {
   const picked = inGroups(groups).find((entry) => entry.key === text)

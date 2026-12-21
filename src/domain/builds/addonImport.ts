@@ -127,6 +127,13 @@ const PROFESSION_BY_SKILL_LINE: Record<number, Profession> = {
 /** The highest phase the planner ranks for, the app's own (`phase.ts`). Items past it are worn but never ranked. */
 const RANKED_THROUGH_PHASE: number = CURRENT_PHASE
 
+/** A token's meaning, for the table's own tokens only: "constructor" is a property of every object. */
+const lookUp = <Value>(table: Record<string, Value>, token: unknown): Value | undefined =>
+  typeof token === 'string' && Object.hasOwn(table, token) ? table[token] : undefined
+
+/** A value from the export as it reads in a message. */
+const shown = (value: unknown) => (typeof value === 'string' ? value : JSON.stringify(value))
+
 const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
 
 function slotFor(slotId: number, className: TbcClass): GearSlot | undefined {
@@ -175,14 +182,14 @@ export function parseAddonExport(raw: string): AddonImportResult {
     // silently importing the parts it recognises is how a character arrives subtly wrong.
     return {
       ok: false,
-      error: `That export is format version ${String(data.formatVersion)}; this planner reads version ${ADDON_EXPORT_VERSION}. Update the planner, or export from the matching addon.`,
+      error: `That export is format version ${shown(data.formatVersion)}; this planner reads version ${ADDON_EXPORT_VERSION}. Update the planner, or export from the matching addon.`,
     }
   }
 
-  const race = RACE_BY_TOKEN[String(data.race)]
-  const className = CLASS_BY_TOKEN[String(data.class)]
-  if (!race) return { ok: false, error: `Unknown race "${String(data.race)}" in the export.` }
-  if (!className) return { ok: false, error: `Unknown class "${String(data.class)}" in the export.` }
+  const race = lookUp(RACE_BY_TOKEN, data.race)
+  const className = lookUp(CLASS_BY_TOKEN, data.class)
+  if (!race) return { ok: false, error: `Unknown race "${shown(data.race)}" in the export.` }
+  if (!className) return { ok: false, error: `Unknown class "${shown(data.class)}" in the export.` }
 
   const issues: BuildImportIssue[] = []
 
@@ -258,7 +265,7 @@ export function parseAddonExport(raw: string): AddonImportResult {
 
   if (Array.isArray(data.gear)) {
     for (const entry of data.gear) {
-      const piece = entry as { slot?: unknown; item?: unknown; enchant?: unknown; gems?: unknown }
+      const piece = (entry ?? {}) as { slot?: unknown; item?: unknown; enchant?: unknown; gems?: unknown }
       if (!isNumber(piece.slot) || !isNumber(piece.item)) continue
 
       const slot = slotFor(piece.slot, className)

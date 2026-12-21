@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/builds/addonImport.ts
-lines: 342
+lines: 349
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.builds.addonImport
 
-`src/domain/builds/addonImport.ts` · **domain** layer · 342 lines
+`src/domain/builds/addonImport.ts` · **domain** layer · 349 lines
 
 From the top of the file:
 

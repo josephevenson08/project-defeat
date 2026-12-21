@@ -1,8 +1,12 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { commands, findCommand } from '../discord-bot/src/commands'
-import { answer, commandDefinitions, handle, toMessage, type Message } from '../discord-bot/src/discord'
-import { MESSAGE_LIMIT, messageText, type Reply } from '../discord-bot/src/reply'
+import { answer, commandDefinitions, handle, suggestions, toMessage, type Message } from '../discord-bot/src/discord'
+import { EMBED_URL_LIMIT, MESSAGE_LIMIT, messageText, type Reply } from '../discord-bot/src/reply'
+import { bisLists, rankedListsFor } from '../src/domain/bis'
 import { decodeBuildFromLink, readShareValue } from '../src/domain/builds/shareLink'
+import type { TbcClass, TbcSpec } from '../src/domain/character/characterTypes'
+import { getItemById } from '../src/domain/gear/itemCatalogue'
 import { gatheringNodes, professionsWithGatheringGuides, readFarmLink } from '../src/domain/professions'
 import { sampleRaids } from '../src/domain/raids'
 import { searchIndex } from '../src/domain/search'
@@ -13,7 +17,8 @@ import { searchIndex } from '../src/domain/search'
  * opens a page, to follow a link the bot sends.
  */
 
-const ask = (command: string, text: string) => findCommand(command)!.reply(text)
+const ask = (command: string, text: string, extra?: string) => findCommand(command)!.reply(text, extra)
+const suggest = (command: string, text: string) => findCommand(command)!.option.suggest!(text)
 const text = async (command: string, typed: string) => messageText(await ask(command, typed))
 
 test('/bis fury warrior: 17 lines, both weapons enchanted, no ring enchant, and a link that opens the same set', async () => {
@@ -107,9 +112,129 @@ test('/farm answers by skill, by profession and by ore or herb, in the words pla
   }
 
   // Picking a suggestion sends something that is answered.
-  const offered = ['', 'mining', 'herb 90', 'thor', 'fel', 'fishing'].flatMap((typed) => findCommand('farm')!.suggest(typed))
+  const offered = ['', 'mining', 'herb 90', 'thor', 'fel', 'fishing'].flatMap((typed) => suggest('farm', typed))
   expect(offered.map(({ name }) => name)).toEqual(expect.arrayContaining(['Mining, the whole climb', 'Herbalism 90', 'Thorium Ore (Mining 245)', 'Felweed (Herbalism 300)', 'Fishing 300-350']))
   for (const { value } of offered) expect((await ask('farm', value)).quiet, value).toBeUndefined()
+})
+
+/* ── /import ─────────────────────────────────────────────────────────────────────────────────── */
+
+const RACE: Record<TbcClass, string> = {
+  Warrior: 'Orc', Paladin: 'Human', Hunter: 'Orc', Rogue: 'Human', Priest: 'Human', Shaman: 'Orc', Mage: 'Human', Warlock: 'Orc', Druid: 'Tauren',
+}
+const SLOT_ID: Record<string, number> = {
+  Head: 1, Neck: 2, Shoulders: 3, Chest: 5, Waist: 6, Legs: 7, Feet: 8, Wrists: 9, Hands: 10, 'Finger 1': 11, 'Finger 2': 12,
+  'Trinket 1': 13, 'Trinket 2': 14, Back: 15, 'Main Hand': 16, 'Off Hand': 17, Ranged: 18, Relic: 18,
+}
+/** What the addon writes for a level 70 wearing these, by slot. */
+const exported = (className: TbcClass, gear: Record<string, number>, more: object = {}) =>
+  JSON.stringify({
+    format: 'project-defeat-character', formatVersion: 1, addon: '1.0.0', client: '2.5.6.69795', level: 70, race: RACE[className],
+    class: className.toUpperCase(), professions: [], talents: [], gear: Object.entries(gear).map(([slot, item]) => ({ slot: SLOT_ID[slot], item })), ...more,
+  })
+const listsOf = (className: TbcClass, spec: TbcSpec) => rankedListsFor(bisLists.find((list) => list.className === className && list.spec === spec)!)
+const furyRings = () => listsOf('Warrior', 'Fury').find(({ label }) => label === 'Rings')!.entries
+const upgradesIn = (reply: Reply) => reply.lines.filter((line) => /^[A-Z][\w ]+: /.test(line) && !/^(Already best|Too new|Items I|No enchant|Empty sockets)/.test(line))
+
+test('/import lists what is ranked above your gear, and opens your character', async () => {
+  const example = readFileSync('addon/verify/fixture-export.json', 'utf8')
+  const reply = await ask('import', example)
+  expect(reply.heading).toBe('Upgrades for Orc Fury Warrior')
+  expect(reply.quiet, "someone's own gear is only shown to them").toBe(true)
+  expect(reply.lines.slice(0, 4)).toEqual([
+    'Back: Black-Iron Battlecloak', '  World boss. You wear Vengeance Wrap (#2).',
+    'Ring 2: Ring of Reciprocity', '  World boss. You wear Ring of a Thousand Marks (#3).',
+  ])
+  expect(reply.lines).toContain('No enchant: Ranged')
+  expect(messageText(reply)).toMatch(/Already best: Head, Neck, .*Main Hand, Off Hand, Ranged/)
+
+  const link = reply.link!.url
+  const opened = await decodeBuildFromLink(readShareValue(new URL(link).hash)!)
+  if (!opened.ok) throw new Error(opened.error)
+  expect(opened.build.character).toMatchObject({ race: 'Orc', className: 'Warrior', spec: 'Fury' })
+  expect(opened.build.gear['Finger 2']?.itemId).toBe('ring-of-a-thousand-marks')
+  // The link reads back to the same answer.
+  expect((await ask('import', link)).lines).toEqual(reply.lines)
+})
+
+test('/import leaves alone what it cannot judge: newer gear, and items it does not know', async () => {
+  // A real character, in Phase 3 gear. Phase 2's best is not an upgrade on it.
+  const reply = await ask('import', readFileSync('addon/verify/real-export.json', 'utf8'))
+  expect(upgradesIn(reply)).toEqual(['Ring 1: Band of the Ranger-General'])
+  expect(reply.lines).toContain('Too new for the list: Neck, Shoulders, Wrists, Feet, Ring 2, Trinket 2, Main Hand, Off Hand')
+  expect(reply.lines).toContain("Items I don't know: Trinket 1")
+  expect(reply.lines).toContain('Empty sockets: Waist (2)')
+
+  // An enchant or gem it does not know is not a missing one.
+  const odd = await ask('import', exported('Warrior', {}, { gear: [{ slot: 1, item: 30120, enchant: 999999, gems: [999999, 999999] }] }), 'fury')
+  expect(odd.lines.join('\n')).not.toMatch(/No enchant|Empty sockets/)
+  expect(messageText(await ask('import', exported('Warrior', {}, { level: 64 }), 'fury'))).toContain('This character is level 64')
+})
+
+test('/import never suggests one ring for both hands, or a ring already worn', async () => {
+  const [first, second, third] = furyRings().map(({ wowItemId, itemId }) => ({ id: wowItemId!, name: getItemById(itemId)!.name }))
+  const rings = async (gear: Record<string, number>) => upgradesIn(await ask('import', exported('Warrior', gear), 'fury')).filter((line) => line.startsWith('Ring'))
+
+  expect((await rings({})).map((line) => line.replace(/^Ring \d: /, '').replace(/ \(.*$/, '')).sort()).toEqual([first.name, second.name].sort())
+  // The weaker one is replaced, whichever finger it is on, and the second-best stays.
+  expect(await rings({ 'Finger 1': second.id, 'Finger 2': third.id })).toEqual([expect.stringContaining(`Ring 2: ${first.name}`)])
+  expect(await rings({ 'Finger 1': third.id, 'Finger 2': second.id })).toEqual([expect.stringContaining(`Ring 1: ${first.name}`)])
+  expect(await rings({ 'Finger 1': second.id, 'Finger 2': first.id })).toEqual([])
+})
+
+test('/import asks for the spec when the talents do not say, and takes one when told', async () => {
+  const priest = exported('Priest', {})
+  const asked = await ask('import', priest)
+  expect(asked.lines.slice(1)).toEqual(['- Discipline Priest', '- Holy Priest', '- Shadow Priest'])
+  // "holy" is a Paladin too, but this is a Priest. A suggestion sends the search's own key.
+  for (const [typed, heading] of [['holy', 'Holy Priest'], ['Shadow Priest', 'Shadow Priest'], ['disc', 'Discipline Priest'], [suggest('bis', 'shadow priest')[0].value, 'Shadow Priest']]) {
+    expect((await ask('import', priest, typed)).heading, typed).toBe(`Upgrades for Human ${heading}`)
+  }
+  for (const typed of ['fury warrior', 'fury', 'holy paladin', 'nonsense']) {
+    const reply = await ask('import', priest, typed)
+    expect(reply.lines[0], typed).toBe(`That export is a Priest, and "${typed}" isn't one of its specs. Ask again with \`spec\` set to one of these:`)
+    expect(reply.lines, typed).toHaveLength(4)
+  }
+  // Told a spec, it ranks for that one even though the talents say another.
+  expect((await ask('import', readFileSync('addon/verify/fixture-export.json', 'utf8'), 'arms')).heading).toBe('Upgrades for Orc Arms Warrior')
+})
+
+test('/import fits in a message for every spec, in no gear and in the worst the guide ranks', async () => {
+  const wrong: string[] = []
+  for (const { className, spec } of bisLists) {
+    const worst = Object.fromEntries(
+      listsOf(className, spec).flatMap(({ slots, entries }) => slots.map((slot, index) => [slot, entries.at(-1 - index)?.wowItemId] as const).filter(([, id]) => id)),
+    ) as Record<string, number>
+    for (const [wearing, gear] of [['nothing', {}], ['the worst', worst]] as const) {
+      const name = `${spec} ${className} in ${wearing}`
+      const reply = await ask('import', exported(className, gear), `${spec} ${className}`)
+      const { content, embeds } = toMessage(reply)
+      if (reply.heading !== `Upgrades for ${RACE[className] === 'Tauren' ? 'Tauren' : RACE[className]} ${spec} ${className}`) wrong.push(`${name}: ${content}`)
+      if (content.length > MESSAGE_LIMIT || /\+\d+ more lines|undefined|NaN|Infinity/.test(content)) wrong.push(`${name}: ${content}`)
+      if (embeds.length !== 1 || embeds[0].url.length > EMBED_URL_LIMIT) wrong.push(`${name} has no link`)
+      if (wearing === 'nothing' && upgradesIn(reply).length < 14) wrong.push(`${name} is told of only ${upgradesIn(reply).length}`)
+    }
+  }
+  expect(wrong.slice(0, 5)).toEqual([])
+})
+
+test('/import answers a bad paste in a sentence, and repeats nothing harmful from it', async () => {
+  const good = readFileSync('addon/verify/fixture-export.json', 'utf8')
+  const nasty = '@everyone ```<@1> [x](https://evil.example)'.repeat(200)
+  for (const pasted of [
+    '', 'hello', '{}', '[]', 'null', good.slice(0, 700), good.replace('"formatVersion":1', '"formatVersion":9'),
+    exported('Mage', {}, { race: nasty }), exported('Mage', {}, { class: nasty }), exported('Mage', {}, { race: 'constructor' }), exported('Mage', {}, { class: 'constructor' }),
+    exported('Mage', {}, { race: { toString: 1 } }), exported('Mage', {}, { gear: 'none', talents: 7, professions: {} }), exported('Mage', {}, { gear: [null, 5, { slot: 1 }] }),
+    'https://josephevenson08.github.io/project-defeat/#build=1.cut-off', `#build=${nasty}`,
+  ]) {
+    const faults: unknown[] = []
+    const { content, flags } = toMessage(await answer('import', pasted, '', (error) => faults.push(error)))
+    expect(flags, content).toBe(64)
+    expect(content.length, content).toBeLessThan(1000)
+    expect(content.length).toBeGreaterThan(20)
+    expect(content).not.toMatch(/@|<|https?:\/\/|\]\(|```|native code/)
+    expect(faults, pasted.slice(0, 300)).toEqual([])
+  }
 })
 
 test('everything that can be asked gets an answer that fits in a Discord message', async () => {
@@ -148,13 +273,20 @@ test('everything that can be asked gets an answer that fits in a Discord message
 })
 
 test('Discord gets valid commands, suggestions within its limits, and never an unanswered question', async () => {
+  // The export is pasted, so only the spec beside it is typed with suggestions.
+  expect(commandDefinitions.find(({ name }) => name === 'import')!.options).toEqual([
+    expect.objectContaining({ name: 'export', required: true, autocomplete: false }),
+    expect.objectContaining({ name: 'spec', required: false, autocomplete: true }),
+  ])
+  expect(suggestions('import', 'spec', 'holy').map(({ name }) => name)).toEqual(['Holy Paladin', 'Holy Priest'])
+  expect(suggestions('import', 'export', 'holy')).toEqual([])
   for (const { name, description, options } of commandDefinitions) {
     expect(name).toMatch(/^[a-z]{1,32}$/)
     for (const { description: line } of [{ description }, ...options]) expect(line.length).toBeLessThanOrEqual(100)
   }
-  for (const command of commands) {
+  for (const command of commands.filter(({ option }) => option.suggest)) {
     for (const typed of ['', 'a', 'ho', 'the', 'of', '???']) {
-      const offers = command.suggest(typed)
+      const offers = suggest(command.name, typed)
       expect(offers.length).toBeLessThanOrEqual(25)
       for (const { name, value } of offers) expect(name.length > 0 && name.length <= 100 && value.length <= 100, name).toBe(true)
       expect(new Set(offers.map(({ value }) => value)).size).toBe(offers.length)
@@ -163,7 +295,7 @@ test('Discord gets valid commands, suggestions within its limits, and never an u
 
   // Someone types, picks what was offered, and gets the answer in the channel.
   const offered: { name: string; value: string }[][] = []
-  await handle({ isAutocomplete: () => true, isChatInputCommand: () => false, commandName: 'loot', options: { getFocused: () => 'mal' }, respond: async (offers: typeof offered[0]) => void offered.push(offers) } as never)
+  await handle({ isAutocomplete: () => true, isChatInputCommand: () => false, commandName: 'loot', options: { getFocused: () => ({ name: 'from', value: 'mal' }) }, respond: async (offers: typeof offered[0]) => void offered.push(offers) } as never)
   const prince = offered[0].find(({ name }) => name === 'Prince Malchezaar (Karazhan)')!
   const sent: Message[] = []
   const command = (name: string, typed: string) => ({
@@ -182,7 +314,7 @@ test('Discord gets valid commands, suggestions within its limits, and never an u
 
   // A fault is an answer and a log line, and a reply Discord refuses does not stop the bot.
   const logged: unknown[] = []
-  const broken = await answer('gone', 'x', (error) => logged.push(error))
+  const broken = await answer('gone', 'x', '', (error) => logged.push(error))
   expect(broken.quiet).toBe(true)
   await handle({ isAutocomplete: () => false, isChatInputCommand: () => true, commandName: 'loot', options: { getString: () => 'kara' }, reply: async () => { throw new Error('late') } } as never, (error) => logged.push(error))
   expect(logged).toHaveLength(1)
