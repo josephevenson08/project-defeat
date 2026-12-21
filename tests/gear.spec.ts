@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
 import { bisLists, checklistTotals, gearChecklist, rankedListsFor } from '../src/domain/bis'
 import { racesByClass } from '../src/domain/character/races'
-import { getRoleForSpec } from '../src/domain/character/tbcClasses'
+import { getRoleForSpec, tbcClasses } from '../src/domain/character/tbcClasses'
 import { dropIllegalEnchants } from '../src/domain/enchants/sampleEnchants'
-import { normalizeGearForCharacter } from '../src/domain/gear/characterItemRules'
+import { getItemsForSlotAndCharacter, isItemAllowedForCharacter, normalizeGearForCharacter } from '../src/domain/gear/characterItemRules'
+import { gearSlots } from '../src/domain/gear/gearSlots'
+import { allItems } from '../src/domain/gear/itemCatalogue'
 import { sumGearStats } from '../src/domain/gear/gearStats'
 import { emptyGear } from '../src/domain/gear/slotCompatibility'
 import { getVisibleGearSlotsForSpec } from '../src/domain/gear/slotVisibility'
@@ -28,6 +30,58 @@ import { buildRecommendedSet } from '../src/features/gear/equipRecommendedSet'
  * less 1% a rank of Precision, Heroic Presence and Improved Faerie Fire: 142 untalented and 95 with
  * Precision 3/3, the prototype's numbers.
  */
+
+/*
+ * Until 2026-12-21 each class had a list of what it could *not* use, and whatever a list forgot was
+ * offered: 27 wands to a Warrior, shields to a Druid and a Priest, plate to a Mage, and a sword in the
+ * off hand of every class. Two of this suite's own tests dressed a Mage and a Priest in plate and
+ * passed. The expectations here are written out rather than read from the table they check.
+ */
+test('every spec is offered only what its class can wear', () => {
+  const weights = ['Cloth', 'Leather', 'Mail', 'Plate']
+  const heaviest: Record<string, string> = {
+    Mage: 'Cloth', Priest: 'Cloth', Warlock: 'Cloth', Druid: 'Leather', Rogue: 'Leather',
+    Hunter: 'Mail', Shaman: 'Mail', Paladin: 'Plate', Warrior: 'Plate',
+  }
+  const only: Record<string, string[]> = {
+    Wand: ['Mage', 'Priest', 'Warlock'],
+    Shield: ['Paladin', 'Shaman', 'Warrior'],
+    Libram: ['Paladin'], Totem: ['Shaman'], Idol: ['Druid'],
+    Bow: ['Hunter', 'Rogue', 'Warrior'], Thrown: ['Hunter', 'Rogue', 'Warrior'],
+    Polearm: ['Hunter', 'Paladin', 'Warrior'],
+  }
+  const wrong = new Set<string>()
+  const seen = new Set<string>()
+  for (const { className, specs } of tbcClasses) {
+    for (const spec of specs) {
+      const dualWields = ['Hunter', 'Rogue', 'Warrior'].includes(className) || spec === 'Enhancement'
+      for (const slot of gearSlots) {
+        for (const item of getItemsForSlotAndCharacter(slot, className, spec)) {
+          const type = item.weaponType ?? ''
+          seen.add(`${className} ${item.armorType}`).add(`${className} ${type}`)
+          if (weights.indexOf(item.armorType ?? '') > weights.indexOf(heaviest[className])) wrong.add(`${className}: ${item.armorType}`)
+          if (only[type] && !only[type].includes(className)) wrong.add(`${className}: ${type}`)
+          if (className === 'Rogue' && item.handType === 'Two Hand') wrong.add(`Rogue: two-handed ${type}`)
+          if (slot === 'Off Hand' && !dualWields && type && !['Shield', 'Held In Off-hand', 'Other'].includes(type)) wrong.add(`${spec} ${className}: ${type} in the off hand`)
+        }
+      }
+    }
+  }
+  expect([...wrong]).toEqual([])
+  // And nothing went too far the other way: each class is still offered its own.
+  for (const [className, armor] of Object.entries(heaviest)) expect(seen, className).toContain(`${className} ${armor}`)
+  for (const [type, classes] of Object.entries(only)) for (const className of classes) expect(seen, type).toContain(`${className} ${type}`)
+
+  // The same sword: either hand for Fury, the main hand only for a Mage.
+  const sword = getItemsForSlotAndCharacter('Main Hand', 'Mage', 'Fire').find((item) => item.weaponType === 'Sword' && item.handType === 'One Hand')!
+  expect(isItemAllowedForCharacter(sword, 'Mage', 'Fire', 'Off Hand')).toBe(false)
+  expect(isItemAllowedForCharacter(sword, 'Warrior', 'Fury', 'Off Hand')).toBe(true)
+})
+
+test('no item is a placeholder', () => {
+  // "QR 9863 Warrior Chest" and "Creature - Maiev's Glaive" are rows in the game's item table, not gear.
+  expect(allItems.filter((item) => /^QR \d|^Creature - | UNUSED$/.test(item.name)).map((item) => item.name)).toEqual([])
+})
 
 /** The special-attack miss chance against the boss, in percent, as the attack table has it. */
 const SPECIAL_MISS = Math.round(computeBaseMissChance(computeSkillDiff(73)) * 1e4) / 100

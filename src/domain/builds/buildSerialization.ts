@@ -176,7 +176,7 @@ export function validateBuild(parsed: unknown): BuildImportResult {
         issues.push({ slot, message: `${slot}: item "${saved.itemId}" is no longer in the catalog.` })
         return
       }
-      if (!isItemAllowedForCharacter(item, character.className, character.spec)) {
+      if (!isItemAllowedForCharacter(item, character.className, character.spec, slot)) {
         issues.push({ slot, message: `${slot}: ${item.name} isn't legal for a ${character.spec} ${character.className}.` })
         return
       }

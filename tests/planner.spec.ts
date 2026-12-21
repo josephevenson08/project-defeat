@@ -660,7 +660,7 @@ test('class, faction, race, gems, and caster simulation flow work', async ({ pag
   await selectSlotItem(page, 'Main Hand', 'the-nexus-key')
   // Equip a head piece known to have a red socket rather than assuming the default one does — the
   // default moved when the catalogue was re-ingested, and socketing is the point of this test.
-  await selectSlotItem(page, 'Head', 'flamebane-helm')
+  await selectSlotItem(page, 'Head', 'crown-of-the-sea-witch')
   await selectSlotGem(page, 'Head', 'Red', 'Runed Living Ruby')
   await selectSlotEnchant(page, 'Head', 'Glyph of Power')
 
@@ -681,7 +681,7 @@ test('healer and tank roles produce role-specific results', async ({ page }) => 
   // Real healing gloves, replacing the invented "Healer's Grace Gloves" fixture. The enchant applied
   // below is a healing enchant, so the item under it has to carry healing power for the assertion to
   // mean anything.
-  await selectSlotItem(page, 'Hands', 'glorious-gauntlets-of-crestfall')
+  await selectSlotItem(page, 'Hands', 'gloves-of-the-avatar')
   await selectSlotEnchant(page, 'Hands', 'Gloves - Major Healing')
 
   // Gear on the planner, results on the simulation tab, and back again for the tank half.

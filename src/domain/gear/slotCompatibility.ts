@@ -19,7 +19,7 @@ export function isPairedGearSlot(slot: GearSlot) {
  * in either hand, so it has to be offered for the off hand too. Only genuine one-handers qualify:
  * two-handers, main-hand-only weapons and shields must not leak across.
  *
- * Whether the character may dual-wield at all is decided by slot visibility for the spec, not here.
+ * Whether the character may dual-wield at all is `canDualWield` in `classProficiency.ts`, not here.
  */
 function isOffHandEligible(item: GearItem) {
   return item.slot === 'Main Hand' && item.handType === 'One Hand'

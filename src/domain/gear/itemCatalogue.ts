@@ -33,7 +33,7 @@ import { isItemCompatibleWithGearSlot } from './slotCompatibility'
 /**
  * Trinket, weapon and meta-gem effects, ingested by `tools/ingest/ingest-item-effects.mjs`.
  *
- * Before these existed the ingested catalogue carried **no effect on any of its 4,505 items** — only
+ * Before these existed the ingested catalogue carried **no effect on any of its items** — only
  * the 14 hand-curated entries had one. Since not one trinket in TBC is a pure stat stick, that
  * priced the entire item class at close to zero everywhere `calculateStats` folds an effect in at its
  * uptime, including the always-visible stat rail.

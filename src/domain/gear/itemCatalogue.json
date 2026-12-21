@@ -7,7 +7,7 @@
     "license": "MIT"
   },
   "generatedBy": "tools/ingest/ingest-items.mjs",
-  "itemCount": 4505,
+  "itemCount": 4489,
   "sets": {
     "absolution-regalia": "Absolution Regalia",
     "adamantite-battlegear": "Adamantite Battlegear",
@@ -4598,22 +4598,6 @@
       "weaponSpeed": 3,
       "weaponDamageMin": 132,
       "weaponDamageMax": 227,
-      "unique": true
-    },
-    {
-      "id": "blessed-qiraji-naturalist-staff-unused",
-      "wowItemId": 21276,
-      "name": "Blessed Qiraji Naturalist Staff UNUSED",
-      "slot": "Main Hand",
-      "quality": "Epic",
-      "itemLevel": 80,
-      "phase": 0,
-      "stats": {},
-      "weaponType": "Staff",
-      "handType": "Two Hand",
-      "weaponSpeed": 3,
-      "weaponDamageMin": 192,
-      "weaponDamageMax": 289,
       "unique": true
     },
     {
@@ -14951,58 +14935,6 @@
       "armorType": "Leather"
     },
     {
-      "id": "qr-9863-druid-helm",
-      "wowItemId": 25571,
-      "name": "QR 9863 Druid Helm",
-      "slot": "Head",
-      "quality": "Uncommon",
-      "itemLevel": 105,
-      "phase": 1,
-      "stats": {
-        "stamina": 33,
-        "intellect": 22,
-        "spirit": 21,
-        "spellPower": 26,
-        "healingPower": 26,
-        "armor": 198
-      },
-      "armorType": "Leather"
-    },
-    {
-      "id": "qr-9863-shaman-legs",
-      "wowItemId": 25572,
-      "name": "QR 9863 Shaman Legs",
-      "slot": "Legs",
-      "quality": "Uncommon",
-      "itemLevel": 105,
-      "phase": 1,
-      "stats": {
-        "stamina": 33,
-        "intellect": 22,
-        "spellPower": 26,
-        "healingPower": 26,
-        "spellCritRating": 21,
-        "armor": 475
-      },
-      "armorType": "Mail"
-    },
-    {
-      "id": "qr-9863-warrior-chest",
-      "wowItemId": 25573,
-      "name": "QR 9863 Warrior Chest",
-      "slot": "Chest",
-      "quality": "Uncommon",
-      "itemLevel": 105,
-      "phase": 1,
-      "stats": {
-        "strength": 26,
-        "agility": 25,
-        "stamina": 39,
-        "armor": 970
-      },
-      "armorType": "Plate"
-    },
-    {
       "id": "greenkeepers-pantaloons",
       "wowItemId": 25574,
       "name": "Greenkeeper's Pantaloons",
@@ -15107,58 +15039,6 @@
         "armor": 441
       },
       "armorType": "Mail"
-    },
-    {
-      "id": "qr-9867-warrior-legs",
-      "wowItemId": 25580,
-      "name": "QR 9867 Warrior Legs",
-      "slot": "Legs",
-      "quality": "Uncommon",
-      "itemLevel": 105,
-      "phase": 1,
-      "stats": {
-        "strength": 26,
-        "stamina": 39,
-        "critRating": 26,
-        "armor": 849
-      },
-      "armorType": "Plate"
-    },
-    {
-      "id": "qr-9867-hunter-gloves",
-      "wowItemId": 25581,
-      "name": "QR 9867 Hunter Gloves",
-      "slot": "Hands",
-      "quality": "Uncommon",
-      "itemLevel": 105,
-      "phase": 1,
-      "stats": {
-        "agility": 16,
-        "stamina": 24,
-        "intellect": 16,
-        "attackPower": 32,
-        "armor": 339,
-        "rangedAttackPower": 32
-      },
-      "armorType": "Mail"
-    },
-    {
-      "id": "qr-9867-druid-moonkin-belt",
-      "wowItemId": 25582,
-      "name": "QR 9867 Druid Moonkin Belt",
-      "slot": "Waist",
-      "quality": "Uncommon",
-      "itemLevel": 105,
-      "phase": 1,
-      "stats": {
-        "stamina": 24,
-        "intellect": 16,
-        "spirit": 16,
-        "spellPower": 19,
-        "healingPower": 19,
-        "armor": 137
-      },
-      "armorType": "Leather"
     },
     {
       "id": "eighty-silver-links",
@@ -52678,43 +52558,6 @@
       "armorType": "Mail"
     },
     {
-      "id": "qr-10574-cloth-mage-chest",
-      "wowItemId": 30920,
-      "name": "QR 10574 Cloth Mage Chest",
-      "slot": "Chest",
-      "quality": "Uncommon",
-      "itemLevel": 114,
-      "phase": 1,
-      "stats": {
-        "stamina": 15,
-        "intellect": 11,
-        "spirit": 21,
-        "spellPower": 46,
-        "healingPower": 46,
-        "armor": 141
-      },
-      "armorType": "Cloth"
-    },
-    {
-      "id": "qr-10637-cloth-mage-legs",
-      "wowItemId": 30921,
-      "name": "QR 10637 Cloth Mage Legs",
-      "slot": "Legs",
-      "quality": "Uncommon",
-      "itemLevel": 114,
-      "phase": 1,
-      "stats": {
-        "stamina": 15,
-        "intellect": 10,
-        "spirit": 14,
-        "spellPower": 34,
-        "healingPower": 34,
-        "spellCritRating": 28,
-        "armor": 123
-      },
-      "armorType": "Cloth"
-    },
-    {
       "id": "atamal-crown",
       "wowItemId": 30922,
       "name": "Ata'mal Crown",
@@ -52928,40 +52771,6 @@
         "hitRating": 12,
         "armor": 278,
         "rangedAttackPower": 90
-      },
-      "armorType": "Leather"
-    },
-    {
-      "id": "qr-10574-leather-rogue-legs",
-      "wowItemId": 30934,
-      "name": "QR 10574 Leather Rogue Legs",
-      "slot": "Legs",
-      "quality": "Uncommon",
-      "itemLevel": 114,
-      "phase": 1,
-      "stats": {
-        "stamina": 24,
-        "attackPower": 42,
-        "critRating": 39,
-        "armor": 231,
-        "rangedAttackPower": 42
-      },
-      "armorType": "Leather"
-    },
-    {
-      "id": "qr-10637-leather-rogue-helm",
-      "wowItemId": 30935,
-      "name": "QR 10637 Leather Rogue Helm",
-      "slot": "Head",
-      "quality": "Uncommon",
-      "itemLevel": 114,
-      "phase": 1,
-      "stats": {
-        "attackPower": 78,
-        "hitRating": 16,
-        "critRating": 21,
-        "armor": 214,
-        "rangedAttackPower": 78
       },
       "armorType": "Leather"
     },
@@ -53188,23 +52997,6 @@
       "armorType": "Mail"
     },
     {
-      "id": "qr-10574-mail-hunter-helm",
-      "wowItemId": 30949,
-      "name": "QR 10574 Mail Hunter Helm",
-      "slot": "Head",
-      "quality": "Uncommon",
-      "itemLevel": 114,
-      "phase": 1,
-      "stats": {
-        "agility": 30,
-        "intellect": 18,
-        "attackPower": 60,
-        "armor": 477,
-        "rangedAttackPower": 60
-      },
-      "armorType": "Mail"
-    },
-    {
       "id": "darkhunters-cinch",
       "wowItemId": 30950,
       "name": "Darkhunter's Cinch",
@@ -53274,25 +53066,6 @@
         "attackPower": 48,
         "armor": 404,
         "rangedAttackPower": 48
-      },
-      "armorType": "Mail"
-    },
-    {
-      "id": "qr-10637-mail-hunter-bracers",
-      "wowItemId": 30954,
-      "name": "QR 10637 Mail Hunter Bracers",
-      "slot": "Wrists",
-      "quality": "Uncommon",
-      "itemLevel": 114,
-      "phase": 1,
-      "stats": {
-        "stamina": 10,
-        "intellect": 7,
-        "mp5": 3,
-        "attackPower": 46,
-        "critRating": 7,
-        "armor": 257,
-        "rangedAttackPower": 46
       },
       "armorType": "Mail"
     },
@@ -53433,22 +53206,6 @@
       "armorType": "Plate"
     },
     {
-      "id": "qr-10574-plate-warrior-gloves",
-      "wowItemId": 30963,
-      "name": "QR 10574 Plate Warrior Gloves",
-      "slot": "Hands",
-      "quality": "Uncommon",
-      "itemLevel": 114,
-      "phase": 1,
-      "stats": {
-        "strength": 16,
-        "agility": 30,
-        "stamina": 18,
-        "armor": 656
-      },
-      "armorType": "Plate"
-    },
-    {
       "id": "skybreakers-pauldrons",
       "wowItemId": 30964,
       "name": "Skybreaker's Pauldrons",
@@ -53461,22 +53218,6 @@
         "agility": 21,
         "stamina": 31,
         "armor": 787
-      },
-      "armorType": "Plate"
-    },
-    {
-      "id": "qr-10637-plate-warrior-boots",
-      "wowItemId": 30965,
-      "name": "QR 10637 Plate Warrior Boots",
-      "slot": "Feet",
-      "quality": "Uncommon",
-      "itemLevel": 114,
-      "phase": 1,
-      "stats": {
-        "strength": 16,
-        "stamina": 18,
-        "critRating": 30,
-        "armor": 722
       },
       "armorType": "Plate"
     },
@@ -69167,26 +68908,6 @@
       "extraStats": {
         "ShadowResistance": 72
       }
-    },
-    {
-      "id": "creature-maievs-glaive",
-      "wowItemId": 32407,
-      "name": "Creature - Maiev's Glaive",
-      "slot": "Main Hand",
-      "quality": "Rare",
-      "itemLevel": 115,
-      "phase": 0,
-      "stats": {
-        "stamina": 15,
-        "intellect": 15,
-        "spellPower": 121,
-        "healingPower": 121,
-        "spellHitRating": 16
-      },
-      "weaponSpeed": 1.5,
-      "weaponDamageMin": 30,
-      "weaponDamageMax": 95,
-      "unique": true
     },
     {
       "id": "nights-end",

@@ -226,8 +226,11 @@ const CLASS_MAP = {
  * Blizzard's own test and NPC-only entries. They are real rows in the item database — and Wowhead
  * serves them — but they are not obtainable, and "Tom's Legs 3" at item level 145 outranked every
  * real Tier 5 legging and became the default gear for every class.
+ *
+ * "QR 9863 Warrior Chest" is a quest reward that never got its name, only its quest's number (14 rows),
+ * "Creature - Maiev's Glaive" is what an NPC holds, and one staff ends in "UNUSED" (added 2026-12-21).
  */
-const EXCLUDED_NAME = /^Tom's Legs |^Monster - |^OLD |^zz|\[PH\]|^Deprecated|^NPC /i
+const EXCLUDED_NAME = /^Tom's Legs |^Monster - |^Creature - |^OLD |^zz|\[PH\]|^Deprecated|^NPC |^QR \d+ | UNUSED$/i
 
 const rx = {
   name: /(?:^|\{)Name: "((?:[^"\\]|\\.)*)"/,

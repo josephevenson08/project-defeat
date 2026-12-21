@@ -3,6 +3,7 @@ import { getRoleForSpec } from '../character/tbcClasses'
 import type { GearSlot } from './gearSlots'
 import type { EquippedGear, GearItem, WeaponType } from './itemTypes'
 
+import { canDualWield, isProficient, isSecondWeapon } from './classProficiency'
 import { getItemsForSlot } from './itemCatalogue'
 import { isObtainable } from './obtainability'
 import {
@@ -13,75 +14,33 @@ import {
   twoHanderOccupiesOffHand,
 } from './slotCompatibility'
 
-const enhancementExcludedWeaponTypes: readonly WeaponType[] = ['Bow', 'Gun', 'Crossbow', 'Wand', 'Libram', 'Idol', 'Shield', 'Staff', 'Sword']
-const enhancementMainHandTypes: readonly WeaponType[] = ['Axe', 'Mace', 'Fist Weapon', 'Dagger']
-const enhancementOffHandTypes: readonly WeaponType[] = ['Axe', 'Mace', 'Fist Weapon', 'Dagger']
-
-// Shamans can use Daggers, Axes, Fist Weapons, Maces, and Staves; everything else is illegal for any Shaman spec.
-const shamanIllegalWeaponTypes: readonly WeaponType[] = ['Sword', 'Polearm', 'Bow', 'Gun', 'Crossbow', 'Thrown', 'Wand', 'Libram', 'Idol']
-// Only Enhancement has the Dual Wield talent; other specs cannot put a second weapon in the off-hand slot.
-const shamanDualWieldOnlyWeaponTypes: readonly WeaponType[] = ['Axe', 'Mace', 'Fist Weapon', 'Dagger', 'Staff']
-
-// Paladins can use Axes, Maces, Swords, Polearms, and Shields; everything else is illegal for any Paladin spec.
-const paladinIllegalWeaponTypes: readonly WeaponType[] = ['Dagger', 'Fist Weapon', 'Staff', 'Bow', 'Gun', 'Crossbow', 'Thrown', 'Wand', 'Totem', 'Idol']
-
-// Priests can use Daggers, Maces, Staves, and Wands; everything else is illegal for any Priest spec.
-const priestIllegalWeaponTypes: readonly WeaponType[] = ['Axe', 'Sword', 'Fist Weapon', 'Polearm', 'Bow', 'Gun', 'Crossbow', 'Thrown', 'Totem', 'Libram', 'Idol']
-
-// Druids can use Daggers, Maces, Staves, and Fist Weapons; everything else is illegal for any Druid spec.
-const druidIllegalWeaponTypes: readonly WeaponType[] = ['Axe', 'Sword', 'Polearm', 'Bow', 'Gun', 'Crossbow', 'Thrown', 'Wand', 'Totem', 'Libram']
-
-// Hunters can use Axes, Daggers, Fist Weapons, Swords, Polearms, and Staves for melee, plus Bows/Guns/
-// Crossbows/Thrown for Ranged; no Maces, Wands, Shields, or caster off-hand items.
-const hunterIllegalWeaponTypes: readonly WeaponType[] = ['Mace', 'Wand', 'Shield', 'Held In Off-hand', 'Totem', 'Libram', 'Idol']
-
-// Mages can use Daggers, Swords, Staves, and Wands; everything else is illegal for any Mage spec.
-const mageIllegalWeaponTypes: readonly WeaponType[] = ['Axe', 'Mace', 'Fist Weapon', 'Polearm', 'Bow', 'Gun', 'Crossbow', 'Thrown', 'Shield', 'Totem', 'Libram', 'Idol']
-
-// Rogues can use Daggers, Fist Weapons, Swords, and Maces for melee (full dual-wield, no talent
-// gate needed), plus Bows/Guns/Crossbows/Thrown for Ranged; no Axes, Polearms, Staves, Wands, or Shields.
-const rogueIllegalWeaponTypes: readonly WeaponType[] = ['Axe', 'Polearm', 'Staff', 'Wand', 'Shield', 'Held In Off-hand', 'Totem', 'Libram', 'Idol']
-
-// Warlocks can use Daggers, Swords, Staves, and Wands; everything else is illegal for any Warlock spec.
-const warlockIllegalWeaponTypes: readonly WeaponType[] = ['Axe', 'Mace', 'Fist Weapon', 'Polearm', 'Bow', 'Gun', 'Crossbow', 'Thrown', 'Shield', 'Totem', 'Libram', 'Idol']
-
 /**
- * Which two-handed weapon types each class may actually wield.
- *
- * The `weaponType` lists below cannot express this on their own: TBC gives one- and two-handed
- * swords, axes and maces the **same** `weaponType`, so "Rogues may use swords" silently admitted
- * two-handed ones. A Rogue was being handed Twinblade of the Phoenix, a two-hander no Rogue can
- * equip in any expansion — and once the off-hand rule landed, that also cost them their off hand.
- * The same hole let a Mage or Warlock be offered a two-handed sword, since neither class's illegal
- * list mentions swords at all.
- *
- * Read as: everything **not** listed here is off-limits in two-handed form. Rogue is deliberately an
- * empty set rather than a missing key, because "no two-handers at all" is the actual rule.
+ * Things a spec can equip and the app does not offer it, on purpose: nobody plays them, and since a slot
+ * is refilled with its highest item level, offering them puts a caster's orb in a Rogue's hand.
  */
-const TWO_HANDED_PROFICIENCIES: Record<TbcClass, readonly WeaponType[]> = {
-  Warrior: ['Axe', 'Mace', 'Sword', 'Polearm', 'Staff'],
-  Paladin: ['Axe', 'Mace', 'Sword', 'Polearm'],
-  Hunter: ['Axe', 'Sword', 'Polearm', 'Staff'],
-  Shaman: ['Axe', 'Mace', 'Staff'],
-  Druid: ['Mace', 'Staff', 'Polearm'],
-  Priest: ['Staff'],
-  Mage: ['Staff'],
-  Warlock: ['Staff'],
-  Rogue: [],
+const NOT_OFFERED: Partial<Record<TbcClass, (spec: TbcSpec) => readonly WeaponType[]>> = {
+  Hunter: () => ['Held In Off-hand'],
+  Rogue: () => ['Held In Off-hand'],
+  Shaman: (spec) => (spec === 'Enhancement' ? ['Held In Off-hand', 'Shield', 'Staff'] : []),
 }
 
-export function isItemAllowedForCharacter(item: GearItem, className: TbcClass, spec: TbcSpec) {
+/**
+ * Whether a character can wear an item.
+ *
+ * `slot` is where it would go, for the one rule the item alone cannot answer: a one-handed sword is
+ * legal for a Mage, and a one-handed sword in a Mage's off hand is not. Left out, it is the slot the
+ * item is made for.
+ */
+export function isItemAllowedForCharacter(item: GearItem, className: TbcClass, spec: TbcSpec, slot: GearSlot = item.slot) {
   // First, and for every class alike: an item nobody can acquire is not gear. This gate is here
   // rather than in the catalogue so the items stay readable as data — raid loot and provenance can
   // still name them — while nothing can equip, default to, or be upgraded into one. See
   // `obtainability.ts` for why each entry is on that list.
   if (!isObtainable(item)) return false
 
-  // Handedness before weapon type, because the type alone cannot tell a one-handed sword from a
-  // two-handed one and every class list below is written in terms of type.
-  if (item.handType === 'Two Hand' && item.weaponType && !TWO_HANDED_PROFICIENCIES[className].includes(item.weaponType)) {
-    return false
-  }
+  if (!isProficient(item, className)) return false
+  if (slot === 'Off Hand' && isSecondWeapon(item) && !canDualWield(className, spec)) return false
+  if (item.weaponType && NOT_OFFERED[className]?.(spec).includes(item.weaponType)) return false
 
   if (item.allowedClasses && !item.allowedClasses.includes(className)) return false
   if (item.allowedSpecs && !item.allowedSpecs.includes(spec)) return false
@@ -89,44 +48,11 @@ export function isItemAllowedForCharacter(item: GearItem, className: TbcClass, s
   const role = getRoleForSpec(className, spec)
   if (item.roles && !item.roles.includes(role) && !item.roles.includes('Hybrid')) return false
 
-  if (className === 'Shaman') {
-    if (item.weaponType && shamanIllegalWeaponTypes.includes(item.weaponType)) return false
-    if (item.slot === 'Relic' && item.weaponType && item.weaponType !== 'Totem') return false
-
-    if (spec === 'Enhancement') {
-      if (item.weaponType && enhancementExcludedWeaponTypes.includes(item.weaponType)) return false
-      if (item.slot === 'Main Hand' && item.weaponType && !enhancementMainHandTypes.includes(item.weaponType)) return false
-      if (item.slot === 'Off Hand' && item.weaponType && !enhancementOffHandTypes.includes(item.weaponType)) return false
-    } else if (item.slot === 'Off Hand' && item.weaponType && shamanDualWieldOnlyWeaponTypes.includes(item.weaponType)) {
-      return false
-    }
-  }
-
-  if (className === 'Paladin') {
-    if (item.weaponType && paladinIllegalWeaponTypes.includes(item.weaponType)) return false
-    if (item.slot === 'Relic' && item.weaponType && item.weaponType !== 'Libram') return false
-  }
-
-  if (className === 'Priest' && item.weaponType && priestIllegalWeaponTypes.includes(item.weaponType)) return false
-
-  if (className === 'Druid') {
-    if (item.weaponType && druidIllegalWeaponTypes.includes(item.weaponType)) return false
-    if (item.slot === 'Relic' && item.weaponType && item.weaponType !== 'Idol') return false
-  }
-
-  if (className === 'Hunter' && item.weaponType && hunterIllegalWeaponTypes.includes(item.weaponType)) return false
-
-  if (className === 'Mage' && item.weaponType && mageIllegalWeaponTypes.includes(item.weaponType)) return false
-
-  if (className === 'Rogue' && item.weaponType && rogueIllegalWeaponTypes.includes(item.weaponType)) return false
-
-  if (className === 'Warlock' && item.weaponType && warlockIllegalWeaponTypes.includes(item.weaponType)) return false
-
   return true
 }
 
 export function getItemsForSlotAndCharacter(slot: GearSlot, className: TbcClass, spec: TbcSpec) {
-  return getItemsForSlot(slot).filter((item) => isItemAllowedForCharacter(item, className, spec))
+  return getItemsForSlot(slot).filter((item) => isItemAllowedForCharacter(item, className, spec, slot))
 }
 
 /**
@@ -165,7 +91,7 @@ export function applyWeaponSlotRules(gear: EquippedGear): EquippedGear {
  * stat total. `EMPTY_OFF_HAND` is exempt: it is a placeholder with no phase, and the off-hand refill
  * below is what decides its fate.
  */
-function isKeepable(item: GearItem, className: TbcClass, spec: TbcSpec): boolean {
+function isKeepable(item: GearItem, className: TbcClass, spec: TbcSpec, slot: GearSlot): boolean {
   /*
    * **Class legality only. The phase is no longer a reason to take something off a character.**
    *
@@ -179,7 +105,7 @@ function isKeepable(item: GearItem, className: TbcClass, spec: TbcSpec): boolean
    * filters it — so nobody can put it on by hand; this only stops the app taking off something that
    * arrived from the game, including on the next spec change.
    */
-  return isItemAllowedForCharacter(item, className, spec)
+  return isItemAllowedForCharacter(item, className, spec, slot)
 }
 
 export function normalizeGearForCharacter(gear: EquippedGear, className: TbcClass, spec: TbcSpec): EquippedGear {
@@ -187,15 +113,15 @@ export function normalizeGearForCharacter(gear: EquippedGear, className: TbcClas
   // slots would otherwise both fall back to the same highest-item-level option and produce a doubled
   // unique — a state the gear panel refuses to let a player build by hand.
   const usedUniqueIds = new Set(
-    Object.values(gear)
-      .filter((equipped) => isKeepable(equipped.item, className, spec) && isUniqueRestricted(equipped.item))
-      .map((equipped) => equipped.item.id),
+    Object.entries(gear)
+      .filter(([slot, equipped]) => isKeepable(equipped.item, className, spec, slot as GearSlot) && isUniqueRestricted(equipped.item))
+      .map(([, equipped]) => equipped.item.id),
   )
 
   const normalized = Object.fromEntries(
     Object.entries(gear).map(([slot, equippedSlot]) => {
       const gearSlot = slot as GearSlot
-      if (isKeepable(equippedSlot.item, className, spec)) return [gearSlot, equippedSlot]
+      if (isKeepable(equippedSlot.item, className, spec, gearSlot)) return [gearSlot, equippedSlot]
 
       const options = getItemsForSlotAndCharacter(gearSlot, className, spec).filter((item) => !usedUniqueIds.has(item.id))
       const fallback = getDefaultItemForSlot(gearSlot, options)
