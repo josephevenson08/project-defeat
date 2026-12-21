@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**593 commits across 137 days**, from 2026-06-25 to 2026-12-18.
+**597 commits across 140 days**, from 2026-06-25 to 2026-12-21.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,7 +13,20 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_36 commits_
+_40 commits_
+
+### Monday 21 December — 2 commits
+
+- Plan: Day 49 (Blizzard Sunwell post read, 2.5.6 build-number conflict) \[skip ci\] — [`8138b91`](https://github.com/josephevenson08/project-defeat/commit/8138b919cee827bc5fc1560025bc9a07c069125c)
+- Saved-pages checklist: addresses for twelve more Phase 4 guides — [`5efea63`](https://github.com/josephevenson08/project-defeat/commit/5efea63ba86c6ea1e1bfc284f8d84fed94b5c4e9)
+
+### Sunday 20 December — 1 commit
+
+- Plan: Day 48 (Sunwell raid PTR test window 12-18 to 12-21, still no 2.5.6 notes, question 34) \[skip ci\] — [`d8858d1`](https://github.com/josephevenson08/project-defeat/commit/d8858d1e009b04103ec12e79bfb335755eeef144)
+
+### Saturday 19 December — 1 commit
+
+- Plan: Day 47 (owner's 12-18 answers recorded, Phase 4 guide addresses found, PTR notes still missing) \[skip ci\] — [`1414230`](https://github.com/josephevenson08/project-defeat/commit/1414230af4180a3aa61b8a83e04446f3165759a1)
 
 ### Friday 18 December — 7 commits
 
