@@ -1,6 +1,6 @@
 # Project Defeat — handoff
 
-**Started 2026-08-09, substantially rewritten 2026-08-15, current to 2026-12-12 (the port complete and live; the move to the current game content is Day 40 of planning in `PLAN_FOR_CURRENT_ITERATION.md`, still waiting on the owner's answers).** A self-contained brief for picking
+**Started 2026-08-09, substantially rewritten 2026-08-15, current to 2026-12-21 (the port complete and live; the move to Phase 4 waits on Wowhead pages the owner saves by hand).** A self-contained brief for picking
 this up in a fresh chat. If `git log` disagrees with this file, trust git.
 
 **Start here:** read "Where this is right now", directly below. It covers everything needed to continue. The port's
@@ -10,11 +10,18 @@ further down this file is the record of how earlier decisions were reached, newe
 
 ---
 
-## Where this is right now (2026-12-12 — READ THIS FIRST)
+## Where this is right now (2026-12-21 — READ THIS FIRST)
 
 ### For the next chat, in one paragraph
 
-**The app is finished and live for Phase 2; the open work is deciding how it moves to the game's current content.** The redesign port is complete (steps 0 to 7 — see "Where this was on 2026-10-24" below, which this section replaces as the starting point). Since 2026-11-03 the whole of the active work has been [`PLAN_FOR_CURRENT_ITERATION.md`](../../PLAN_FOR_CURRENT_ITERATION.md), kept current by a scheduled run each morning, now on **Day 40**. **It is planning only: nothing in `src/` changes for it until the owner says go**, which is the owner's own rule and still holds. The verdict it has reached and kept: **GO for Track A** (packages 1 to 3 — one phase module, type room for Tier 6 / Zul'Aman / badges, a catalogue spot-check; none of it changes anything a player sees), **NO-GO for Track B** (the loot, badge gear, rankings, tier lists and logs for the new content) **and Track C** (raising the phase ceiling), both for the same reason: **there is still no approved, repeatable way to get the data in.** Wowhead refuses the ingest scripts, and the catalogue has no drop-source field. **There is now a clock on this: Sunwell is dated 2027-01-14**, which is about a month out, and Wowhead's overview names patch 2.5.6 for it (one source, written before the date was announced). **Ask before each push.**
+**The app is finished and live for Phase 2; the open work is moving it to Phase 4, and that waits on saved Wowhead pages.** The redesign port is complete (see "Where this was on 2026-10-24" below). The plan is [`PLAN_FOR_CURRENT_ITERATION.md`](../../PLAN_FOR_CURRENT_ITERATION.md), kept current by a scheduled run each morning (Day 49 on 2026-12-21). **Track A** (packages 1 to 3: one phase module, room in the types, a catalogue spot-check) is built and merged into `main`. **Track B** (the new loot, rankings and tier lists) needs Wowhead's pages, and Wowhead refuses the ingest scripts, so the owner saves them by hand; they are in a ZIP on the owner's other computer, to be dropped in the owner's Downloads folder. While that waits, whole-app search (Ctrl K), a Discord bot and two Gear tab fixes were built; each has a section below. **Sunwell is dated 2027-01-14**, about three weeks out. **The owner has given standing permission to commit and push finished work**; pushing `main` redeploys the live site.
+
+### Next, in order (2026-12-21)
+
+1. **When the owner says the ZIP is here:** unpack it into a new, empty folder (it is downloaded data), move the pages into `tools/ingest/saved-pages/` (ignored by git: the pages are Wowhead's, never commit them), run `node tools/ingest/saved-pages.mjs` and report which of the 47 are missing. Then packages 7 (tier lists, keeping Phase 2's beside the new ones), 6 (Phase 4 guides) and 4 (raid loot); see "Track B" below.
+2. **The Gear tab offers the same ring or trinket for both slots** when both are weak. The owner asked for this fix on 2026-12-21, then paused it; nothing is started. The bot already does it right: `findUpgrades` in `discord-bot/src/replies/import.ts` puts each pick on before reading the next slot, the weaker of the pair first, while the tab's `gearChecklist` checks every slot against the same gear.
+3. **The Discord bot needs the owner's token** in `discord-bot/.env` (never committed); `discord-bot/SETUP.md` has the steps. Signing in, the link card and the Raspberry Pi files are untested until then.
+4. The owner's open questions in the table below, and Cold Blood and Shadowstep.
 
 ### What the owner has to decide, in this order
 
@@ -73,9 +80,9 @@ The Gear and Ranked Gear tabs offered Phase 2's best as an upgrade on Phase 3 ge
 
 **Not built yet, and waits for the pages:** package 7 keeping the Phase 2 lists beside the new ones (the tier ingest still writes one set); package 6's Phase 4 guide table (the Phase 4 addresses are flat, `guide/<spec>-<class>-<role>-za-phase-4-…`, unlike Phase 2's `guide/classes/…`) and keeping Phase 2 lists; package 4's raid entries, whose NPC ids and zone ids will come from the saved pages' own addresses and data. Questions 11 (Badge of Justice rows), 12 (timed Zul'Aman loot) and 23 (date) are still open.
 
-### Track A is built, on the branch `track-a-phase-foundations` (2026-12-14)
+### Track A: built on `track-a-phase-foundations`, now in `main` (2026-12-14)
 
-**The owner answered questions 21 and 22 on 2026-12-14: Track A on a branch, started now.** Packages 1 to 3 are done there and the branch is pushed; **it is not merged into `main`**, and nothing a player sees changes on it (the phase is still 2). The plan's own advice after package 3 is to stop and report, and not to start Track B until questions 10 and 19 are answered.
+**The owner answered questions 21 and 22 on 2026-12-14: Track A on a branch, started now.** Packages 1 to 3 are done there and the branch is pushed; **it has since been merged into `main`** (the branch holds nothing `main` lacks), and nothing a player sees changes on it (the phase is still 2). The plan's own advice after package 3 is to stop and report, and not to start Track B until questions 10 and 19 are answered.
 
 - **Package 1, one phase module** (`src/domain/phase.ts`): the one place the phase is stored. Lists the five phases by the catalogue's numbering with each update's Blizzard title, raids and Anniversary date; `defaultMaxPhase`, the addon import's warning and the on-screen "Phase 2" wording all read `CURRENT_PHASE`. A test fails if any other file in `src/` stores a phase number. It also lists what reads the ceiling and what does not (gems, enchants, consumables, buffs: questions 27 to 29). Full suite 438/438 with no expected value edited.
 - **Screen text follows the phase (2026-12-18, the plan's question 33 taken as "now").** The plan's Day 44 check found package 1's claim only half true: 19 screen files still typed "Phase 2", and `WhereItDrops` chose "This tier" with `raid.phase === 2`. Swept, with nothing on screen changing: text about the ranked and tier lists reads `CURRENT_PHASE` (or the list's own `phase`), text about the Warcraft Logs figures reads `DPS_REFERENCE_PHASE` (the phase those logs were read for, stored with the read like its date), and `WhereItDrops` says "Earlier tiers" for raids two phases back. Two lines stay literal because they state a Phase 2 game fact (Seal of Blood is Horde-only; question 16). The phase test now fails on "Phase 2" typed into `src/features` or `src/components`. **Left for package 8:** `raidsSession` opens on Serpentshrine, and `raidLook` colours by raid; both need a choice when new raids appear.
@@ -109,17 +116,14 @@ The Gear and Ranked Gear tabs offered Phase 2's best as an upgrade on Phase 3 ge
 - **Reissued holiday items are a real gap in *today's* app, not only in the Phase 4 work** (question 31, Days 38 to 40). The Anniversary reissued Brewfest, Midsummer (Ahune) and now Hallow's End rewards under **new item ids at new item levels** — for example the Horseman's Signet Ring at 281911 and The Horseman's Blade at 281923, both item level 141 — and the app holds only the old records. The Ahune items date from the Phase 2 period, so a player wearing one today is wearing something the catalogue cannot name.
   - **This was found independently once before.** On 2026-09-28 the first real in-game export, from the owner's own shaman, carried trinket **281739 — Empty Mug of Direbrew** — and the import reported it as not in the catalogue. The planning run reached the same item from the other direction. Two routes to one gap is the strongest evidence in the plan for answering question 31.
 
-### The suite, checked today
+### The suite (2026-12-21)
 
-**431 of 435 pass. The 4 that failed were this checkout, not the code**, and they are worth knowing about because the next person to pull will hit the same thing:
-
-- `three` is a dependency now (the 3D scene, step 7) and `node_modules` was stale after the pull, so the Vite build failed to resolve it and took four scene tests with it. `npm install` fixes it.
-- After installing, one test still failed: `tests/scene.spec.ts`, "the scene runs behind every screen in its colour". **It does not reproduce as a code fault.** Driven by hand on this machine the canvas is present and carries `is-shown`; the renderer here is SwiftShader (software), where the first paint is slow enough to lose a 15-second wait while other tests share the machine. **Re-check it on a machine with a real graphics card before treating it as a regression.**
+**467 of 467 pass** (Edge, 4 workers, about 7.5 minutes). Two things a fresh checkout can hit: if `three` fails to resolve after a pull, run `npm install`; and `tests/scene.spec.ts` can lose its 15-second wait on a software renderer (SwiftShader) while other tests share the machine, which is not a code fault.
 
 ### Housekeeping
 
 - **Three stashes are sitting on this checkout** (`git stash list`): two are doc edits from 2026-10-16 that were never committed (step 3's port-plan section, the README table, `docs/features.md`, the brain note) and are now almost certainly stale, since the port finished and those docs were written by later sessions; one older is "weapon dps engine wiring" and is not from that session. Read them before dropping them.
-- `SOURCES-AND-LICENSES.md` is still deliberately uncommitted (the owner's call, 2026-09-24). Do not commit it.
+- `SOURCES-AND-LICENSES.md` is still deliberately uncommitted (the owner's call, 2026-09-24). Do not commit it. Also left out on purpose: `.obsidian/` workspace files, `DarkSoulsFightAI` and `adaptive_boss_demo.py`.
 - The in-game export addon (`addon/`) is built, published-ready and documented in [`addon/README.md`](../../addon/README.md). Still outstanding for CurseForge: a 400x400 avatar and a description. Everything else on their checklist is satisfied.
 
 ## Where this was on 2026-10-24 (the port, as it finished)
