@@ -2,14 +2,14 @@
 type: module
 layer: components
 source: src/components/layout/AppShell.tsx
-lines: 77
+lines: 96
 generated: true
 tags: [brain/architecture, layer/components]
 ---
 
 # components.layout.AppShell
 
-`src/components/layout/AppShell.tsx` · **components** layer · 77 lines
+`src/components/layout/AppShell.tsx` · **components** layer · 96 lines
 
 _No doc comment at the top of this file._
 

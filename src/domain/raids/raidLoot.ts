@@ -70,6 +70,11 @@ export function lootWowItemId(entry: RaidLootEntry): number | undefined {
   return entry.wowItemId ?? lootItem(entry)?.wowItemId
 }
 
+/** A key that names a drop on the page, for scrolling to it from a search result. */
+export function lootKey(entry: RaidLootEntry): string {
+  return String(lootWowItemId(entry) ?? entry.name)
+}
+
 /** Every list that ranks a drop, best rank first. */
 export function lootRanks(entry: RaidLootEntry): readonly LootRank[] {
   const id = lootWowItemId(entry)

@@ -43,6 +43,7 @@ From the top of the file:
 ## Imported by
 
 - [[App]] — `src/App.tsx`
+- [[domain.search.searchIndex]] — `src/domain/search/searchIndex.ts`
 - [[features.tierlists.AgainstTheLogs]] — `src/features/tierlists/AgainstTheLogs.tsx`
 - [[features.tierlists.SpecCard]] — `src/features/tierlists/SpecCard.tsx`
 - [[features.tierlists.SpecTip]] — `src/features/tierlists/SpecTip.tsx`

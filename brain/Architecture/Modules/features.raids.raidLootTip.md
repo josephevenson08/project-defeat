@@ -2,20 +2,20 @@
 type: module
 layer: features
 source: src/features/raids/raidLootTip.ts
-lines: 51
+lines: 47
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.raids.raidLootTip
 
-`src/features/raids/raidLootTip.ts` · **features** layer · 51 lines
+`src/features/raids/raidLootTip.ts` · **features** layer · 47 lines
 
 _No doc comment at the top of this file._
 
 ## Exports
 
-**function** — `lootKey`, `raidLootTip`
+**function** — `raidLootTip`
 
 **const** — `listName`
 

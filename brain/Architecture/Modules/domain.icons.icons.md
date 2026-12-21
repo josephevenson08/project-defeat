@@ -40,6 +40,7 @@ _None._
 - [[features.gear.fittedItemTip]] — `src/features/gear/fittedItemTip.ts`
 - [[features.gear.ItemIcon]] — `src/features/gear/ItemIcon.tsx`
 - [[features.raids.LootIcon]] — `src/features/raids/LootIcon.tsx`
+- [[features.search.SearchDialog]] — `src/features/search/SearchDialog.tsx`
 
 ## Concepts & phases
 

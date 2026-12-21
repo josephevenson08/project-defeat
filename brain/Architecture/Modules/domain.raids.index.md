@@ -2,20 +2,20 @@
 type: module
 layer: domain
 source: src/domain/raids/index.ts
-lines: 41
+lines: 42
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.raids.index
 
-`src/domain/raids/index.ts` · **domain** layer · 41 lines
+`src/domain/raids/index.ts` · **domain** layer · 42 lines
 
 _No doc comment at the top of this file._
 
 ## Exports
 
-**re-export** — `allRaids`, `AttunementChain`, `AttunementDifficulty`, `AttunementStep`, `exampleRaid`, `firstPicks`, `getAttunementChainById`, `getAttunementChainForRaid`, `getBossesDroppingItem`, `getBossesForRaid`, `getRaidBossById`, `getRaidById`, `getRaidByInstanceName`, `getWowheadList`, `isContested`, `listKey`, `lootItem`, `lootKind`, `LootKind`, `lootKindLabel`, `LootRank`, `lootRankFor`, `lootRanks`, `LootSearchResult`, `LootSource`, `lootSources`, `lootWowItemId`, `Raid`, `RaidBoss`, `RaidBossRoleNote`, `raidDropCount`, `RaidDropType`, `Raider`, `raidersFrom`, `RaidLootEntry`, `raidLootFetchedAt`, `RaidPlayerSize`, `RaidTier`, `sampleAttunements`, `sampleRaidBosses`, `sampleRaids`, `searchRaidLoot`, `setPiecesFor`, `sortLoot`, `SpecRef`, `Want`, `whereItDrops`, `whereItDropsText`, `whoWants`, `WowheadList`, `wowheadLists`
+**re-export** — `allRaids`, `AttunementChain`, `AttunementDifficulty`, `AttunementStep`, `exampleRaid`, `firstPicks`, `getAttunementChainById`, `getAttunementChainForRaid`, `getBossesDroppingItem`, `getBossesForRaid`, `getRaidBossById`, `getRaidById`, `getRaidByInstanceName`, `getWowheadList`, `isContested`, `listKey`, `lootItem`, `lootKey`, `lootKind`, `LootKind`, `lootKindLabel`, `LootRank`, `lootRankFor`, `lootRanks`, `LootSearchResult`, `LootSource`, `lootSources`, `lootWowItemId`, `Raid`, `RaidBoss`, `RaidBossRoleNote`, `raidDropCount`, `RaidDropType`, `Raider`, `raidersFrom`, `RaidLootEntry`, `raidLootFetchedAt`, `RaidPlayerSize`, `RaidTier`, `sampleAttunements`, `sampleRaidBosses`, `sampleRaids`, `searchRaidLoot`, `setPiecesFor`, `sortLoot`, `SpecRef`, `Want`, `whereItDrops`, `whereItDropsText`, `whoWants`, `WowheadList`, `wowheadLists`
 
 ## Imports
 
@@ -32,6 +32,7 @@ _No doc comment at the top of this file._
 - [[App]] — `src/App.tsx`
 - [[domain.bis.acquisition]] — `src/domain/bis/acquisition.ts`
 - [[domain.bis.rankedGear]] — `src/domain/bis/rankedGear.ts`
+- [[domain.search.searchIndex]] — `src/domain/search/searchIndex.ts`
 - [[features.bis.rankedSession]] — `src/features/bis/rankedSession.ts`
 - [[features.bis.WhereItDrops]] — `src/features/bis/WhereItDrops.tsx`
 - [[features.buffs.BuffsPanel]] — `src/features/buffs/BuffsPanel.tsx`

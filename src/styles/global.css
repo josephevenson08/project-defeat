@@ -12156,3 +12156,342 @@ button.gear-flag:focus-visible {
     justify-self: start;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Search across the whole app (Ctrl K): the top bar's button, and the dialog it opens.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.search-glyph {
+  fill: none;
+  flex: none;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2.2;
+  width: 16px;
+}
+
+.search-open {
+  align-items: center;
+  background: var(--glass-2);
+  border: 1px solid var(--rim);
+  border-radius: 999px;
+  color: var(--ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  font: 600 var(--t-xs) var(--f-body);
+  gap: 7px;
+  padding: 5px 8px 5px 11px;
+  white-space: nowrap;
+}
+
+.search-open:hover {
+  border-color: var(--glow);
+  color: var(--ink);
+}
+
+.search-open kbd,
+.search-keys kbd {
+  background: var(--glass-3);
+  border: 1px solid var(--rim);
+  border-radius: 5px;
+  color: var(--ink-2);
+  font: 600 var(--t-xs) var(--f-mono);
+  padding: 1px 5px;
+}
+
+/* The top bar's two pills sit together at its end, so the gap the bar gives its parts is too wide here. */
+.search-open + .scene-switch {
+  margin-left: -12px;
+}
+
+.search-dialog {
+  background: var(--glass-solid);
+  border: 1px solid var(--rim);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+  color: var(--ink);
+  margin: min(12vh, 110px) auto auto;
+  max-height: min(76vh, 680px);
+  max-width: none;
+  overflow: hidden;
+  padding: 0;
+  width: min(640px, calc(100vw - 32px));
+}
+
+/* Only while open: a `display` on the closed dialog would show it. */
+.search-dialog[open] {
+  display: flex;
+}
+
+.search-dialog::backdrop {
+  background: rgba(1, 5, 8, 0.72);
+}
+
+.search-box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.search-field {
+  align-items: center;
+  border-bottom: 1px solid var(--rim);
+  color: var(--ink-3);
+  display: flex;
+  gap: 10px;
+  padding: 6px 8px 6px 16px;
+}
+
+.search-field input {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  flex: 1;
+  /* 16px: anything smaller and an iPhone zooms the page in on focus. */
+  font: 400 1rem var(--f-body);
+  min-height: 44px;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+
+.search-field input::placeholder {
+  color: var(--ink-3);
+}
+
+/* The box is the only thing in the dialog that takes typing, so its focus is drawn on the line under it. */
+.search-field:focus-within {
+  border-bottom-color: var(--glow);
+}
+
+.search-close {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--ink-2);
+  cursor: pointer;
+  font: 600 var(--t-sm) var(--f-body);
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.search-close:hover {
+  background: var(--glow-soft);
+  color: var(--ink);
+}
+
+.search-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px;
+}
+
+.search-group {
+  padding: 6px 0;
+}
+
+.search-group-head {
+  background: var(--glass-solid);
+  color: var(--ink-3);
+  font: 600 var(--t-xs) var(--f-body);
+  letter-spacing: 0.08em;
+  padding: 6px 8px;
+  position: sticky;
+  text-transform: uppercase;
+  top: 0;
+  z-index: 1;
+}
+
+.search-group-head small {
+  font: 400 var(--t-xs) var(--f-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.search-row {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  min-height: 48px;
+  padding: 5px 10px 5px 8px;
+  /* The group's heading is stuck over the list, so a row reached with the arrow keys stops below it. */
+  scroll-margin: 34px 0 8px;
+}
+
+.search-row[aria-selected='true'] {
+  background: var(--glow-soft);
+  border-color: var(--glow);
+}
+
+.search-row[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.search-row[aria-disabled='true'] .search-row-text,
+.search-row[aria-disabled='true'] .loot-icon {
+  opacity: 0.6;
+}
+
+.search-row-text {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+
+.search-row-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.search-row-name mark {
+  background: var(--glow-soft);
+  border-radius: 3px;
+  color: inherit;
+}
+
+.search-row-detail {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-row-goes {
+  color: var(--ink-3);
+  flex: none;
+  font-size: var(--t-xs);
+}
+
+.search-row[aria-selected='true'] .search-row-goes {
+  color: var(--ink-2);
+}
+
+.search-portrait {
+  background: var(--glass-3) center 20% / cover no-repeat;
+  border: 1px solid var(--rim);
+  border-radius: 8px;
+  flex: none;
+  height: 32px;
+  width: 32px;
+}
+
+/* A screen has no picture of its own: a small pane in the colour of the tab it is. */
+.search-portrait-screen {
+  background: linear-gradient(var(--screen, var(--glow)) 0 7px, var(--glass-3) 7px);
+}
+
+.search-none {
+  color: var(--ink-2);
+  margin: 0;
+  padding: 26px 18px;
+}
+
+.search-keys {
+  border-top: 1px solid var(--rim-2);
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+  margin: auto 0 0;
+  padding: 8px 16px;
+}
+
+/* A jump scrolls to a part of the page, which the sticky top bar would otherwise cover. */
+.journal-page,
+.tier-card-pane,
+.compare-panel-shell {
+  scroll-margin-top: 72px;
+}
+
+/* Too narrow for more than the glass beside six sections and the scene's switch, which would push a section to a second row. */
+@media (max-width: 1180px) {
+  .topbar-bar {
+    column-gap: 14px;
+  }
+
+  .search-open {
+    padding: 6px 9px;
+  }
+
+  .search-open + .scene-switch {
+    margin-left: -6px;
+  }
+
+  .search-open kbd {
+    display: none;
+  }
+
+  .search-open-word {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+}
+
+/*
+ * The wordmark, the search and the scene's switch on one row, the sections under them. The switch was
+ * placed over the wordmark's row by hand when it was the only one there; with two, the row has to
+ * share itself out, and the switch's longer wordings ("off (reduced motion)") fold to a second line
+ * rather than run into the glass.
+ */
+@media (max-width: 900px) {
+  .topbar-bar {
+    align-items: center;
+    column-gap: 8px;
+    flex-direction: row;
+  }
+
+  .topbar-bar .brand {
+    margin-right: auto;
+  }
+
+  .topbar .tab-nav {
+    flex: 1 0 100%;
+    order: 1;
+  }
+
+  .search-open {
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    width: 44px;
+  }
+
+  /* What the wordmark (8rem at this size), the glass and two gaps leave of the row. */
+  .topbar-bar .scene-switch {
+    margin-left: 0;
+    max-width: calc(100% - 8rem - 44px - 18px);
+    position: static;
+  }
+}
+
+/* From where the sections become a grid of their own (900px) to where they have room again. */
+@media (min-width: 901px) and (max-width: 1040px) {
+  .topbar .tab-nav-button {
+    padding-inline: 7px;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  /* No keyboard to press them on. */
+  .search-open kbd,
+  .search-keys {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .search-dialog {
+    border-radius: 12px;
+    margin-top: 8px;
+    max-height: calc(100dvh - 16px);
+    width: calc(100vw - 16px);
+  }
+}

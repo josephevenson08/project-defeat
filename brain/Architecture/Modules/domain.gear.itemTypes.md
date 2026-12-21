@@ -54,6 +54,8 @@ _No doc comment at the top of this file._
 - [[domain.gems.sampleGems]] — `src/domain/gems/sampleGems.ts`
 - [[domain.raids.raidLoot]] — `src/domain/raids/raidLoot.ts`
 - [[domain.raids.raidTypes]] — `src/domain/raids/raidTypes.ts`
+- [[domain.search.searchIndex]] — `src/domain/search/searchIndex.ts`
+- [[domain.search.searchTypes]] — `src/domain/search/searchTypes.ts`
 - [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`
 - [[domain.simulation.specialAttacks]] — `src/domain/simulation/specialAttacks.ts`
 - [[features.builds.buildSummary]] — `src/features/builds/buildSummary.ts`

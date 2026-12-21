@@ -34,6 +34,8 @@ _No doc comment at the top of this file._
 
 ## Imported by
 
+- [[domain.search.searchIndex]] — `src/domain/search/searchIndex.ts`
+- [[domain.search.searchTypes]] — `src/domain/search/searchTypes.ts`
 - [[features.professions.FarmingRouteMap]] — `src/features/professions/FarmingRouteMap.tsx`
 - [[features.professions.ProfessionsPanel]] — `src/features/professions/ProfessionsPanel.tsx`
 - [[features.professions.professionsSession]] — `src/features/professions/professionsSession.ts`

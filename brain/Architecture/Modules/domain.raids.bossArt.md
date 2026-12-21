@@ -39,6 +39,7 @@ _None._
 
 - [[features.raids.BossJournal]] — `src/features/raids/BossJournal.tsx`
 - [[features.raids.ForMyRaid]] — `src/features/raids/ForMyRaid.tsx`
+- [[features.search.SearchDialog]] — `src/features/search/SearchDialog.tsx`
 
 ## Concepts & phases
 

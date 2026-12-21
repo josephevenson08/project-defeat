@@ -23,6 +23,7 @@ A gear / talent / raid comp planner for **World of Warcraft: The Burning Crusade
 - **Raids.** A boss journal for every Phase 1 and 2 raid: each boss's loot with your spec's picks, who in your raid wants each drop, a search across all five raids, and the steps to get attuned.
 - **Spec Tier Lists.** Wowhead's tier lists as a board of spec icons, a card for any spec, and a view of those tiers against what players actually parse.
 - **Professions.** The game's profession window: set your skill and every recipe on the path to 375 takes its colour, with trainer stops, reagents and each gathering range's loop on its TBC zone map. "Which two" ranks every profession by what it makes for your spec.
+- **Search everything.** Ctrl K (or the magnifying glass) finds any item, boss, raid, spec or profession and opens it where it lives, from any screen.
 - **Import from the game.** A small addon exports your character, so you can open the planner already wearing your gear.
 - **Share a build as a link.** Nothing is uploaded; the whole build rides in the URL.
 
@@ -45,11 +46,11 @@ To export your character from the game, see [`addon/README.md`](addon/README.md)
 - **It is measured against real players.** Every damage spec's best case is compared with what the top 5% of that spec's players parse in Phase 2 (Warcraft Logs' 95th percentile). The model reads **1.00× to 1.81× below** that, and a test fails if any spec ever reads above it. One exception, Marksmanship, is marked in the app: its comparison comes from too few players of a spec the guides told raiders not to play.
 - **What it counts:** your gear, gems, enchants and talents (every talent is either counted, or the app says on screen why it isn't); raid buffs and boss debuffs, each reaching only the spell schools it should; the timed class cooldowns, like Death Wish, Arcane Power and Rapid Fire, averaged over the fight; pets, poisons, bleeds, seals and Windfury.
 - **What it doesn't count yet:** the rogue's two single-cast cooldowns (Cold Blood and Shadowstep), caster mana (which holds Arcane back most), and a few pets. Healer and tank numbers still run but aren't the focus. [Known limitations](docs/known-limitations.md) lists every gap.
-- **440 automated tests** run in a real browser, and every dataset comes from a pinned, named source.
+- **448 automated tests** run in a real browser, and every dataset comes from a pinned, named source.
 
 **The app stays on Phase 2 on purpose.** The game has since moved on to Black Temple, Mount Hyjal and the Zul'Aman update. Catching up is planned in [`PLAN_FOR_CURRENT_ITERATION.md`](PLAN_FOR_CURRENT_ITERATION.md), which a scheduled job researches every morning. Its groundwork is built: the phase is one setting, and rankings, tier lists and raids are keyed by it, so moving on is a data job rather than a code one. Most of its data work waits on one thing: Wowhead blocks scripted requests, and it is the source for the rankings, loot and tier lists. The same block holds up the refresh of the professions' gathering-node maps.
 
-**Next:** the move to the current content, the simulator's remaining gaps (single-cast cooldowns, caster mana), a search across the whole app (Ctrl K), and the Discord bot below.
+**Next:** the move to the current content, the simulator's remaining gaps (single-cast cooldowns, caster mana), and the Discord bot below.
 
 ## Current dealings
 

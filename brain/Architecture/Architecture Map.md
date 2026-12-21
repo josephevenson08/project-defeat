@@ -6,7 +6,7 @@ tags: [brain/architecture, moc]
 
 # Architecture Map
 
-253 modules across 5 layers. Every module note lists its real imports and importers, so Obsidian's graph view of this folder *is* the dependency graph.
+260 modules across 5 layers. Every module note lists its real imports and importers, so Obsidian's graph view of this folder *is* the dependency graph.
 
 ## Dependency rule
 
@@ -16,16 +16,16 @@ The one architectural invariant worth protecting: **`domain/` never imports from
 
 The modules everything else leans on — change these carefully.
 
-- [[domain.character.characterTypes]] — 60 importers
-- [[domain.gear.itemTypes]] — 35 importers
-- [[domain.phase]] — 27 importers
+- [[domain.character.characterTypes]] — 61 importers
+- [[domain.gear.itemTypes]] — 37 importers
+- [[domain.phase]] — 28 importers
 - [[features.character.characterTypes]] — 27 importers
 - [[features.gear.gearTypes]] — 23 importers
-- [[domain.gear.gearSlots]] — 20 importers
+- [[domain.gear.gearSlots]] — 21 importers
 - [[domain.stats.statTypes]] — 20 importers
 - [[domain.raidcomp.index]] — 18 importers
+- [[domain.raids.index]] — 18 importers
 - [[domain.bis.index]] — 17 importers
-- [[domain.raids.index]] — 17 importers
 - [[domain.abilities.abilityTypes]] — 16 importers
 - [[domain.professions.professionTypes]] — 16 importers
 
@@ -58,11 +58,11 @@ Presentational shell and primitives. No domain knowledge — these would work un
 - [[components.ui.PhaseChip]] · 1 importers
 - [[components.ui.Provenance]] · 11 importers
 - [[components.ui.SelectField]] · 1 importers
-- [[components.ui.SpecIcon]] · 6 importers
+- [[components.ui.SpecIcon]] · 7 importers
 - [[components.ui.useHoverTip]] · 9 importers
 - [[components.ui.ViewSwitch]] · 6 importers
 
-### features (83)
+### features (86)
 
 Per-feature panels plus the calculation functions that drive them. This is where domain data becomes a number on screen.
 
@@ -81,7 +81,7 @@ Per-feature panels plus the calculation functions that drive them. This is where
 - [[features.character.characterData]] · 5 importers
 - [[features.character.CharacterStrip]] · 1 importers
 - [[features.character.characterTypes]] · 27 importers
-- [[features.gear.compareItems]] · 1 importers
+- [[features.gear.compareItems]] · 2 importers
 - [[features.gear.ComparePanel]] · 1 importers
 - [[features.gear.compareSession]] · 2 importers
 - [[features.gear.equipRecommendedSet]] · 2 importers
@@ -124,6 +124,9 @@ Per-feature panels plus the calculation functions that drive them. This is where
 - [[features.scene.sceneControl]] · 4 importers
 - [[features.scene.SceneSwitch]] · 1 importers
 - [[features.scene.waterScene]] · 0 importers
+- [[features.search.recentSearches]] · 1 importers
+- [[features.search.SearchDialog]] · 1 importers
+- [[features.search.searchWords]] · 2 importers
 - [[features.simulator.bestCase]] · 2 importers
 - [[features.simulator.BestUpgrades]] · 1 importers
 - [[features.simulator.calculateSimulation]] · 5 importers
@@ -150,7 +153,7 @@ Per-feature panels plus the calculation functions that drive them. This is where
 - [[features.tierlists.tierFormat]] · 6 importers
 - [[features.tierlists.TierListsPanel]] · 1 importers
 
-### domain (146)
+### domain (150)
 
 Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `features` or `components`, which is what keeps the domain reusable.
 
@@ -189,14 +192,14 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.character.applyRacialTraits]] · 3 importers
 - [[domain.character.attributeConversions]] · 1 importers
 - [[domain.character.baseStats]] · 1 importers
-- [[domain.character.characterTypes]] · 60 importers
+- [[domain.character.characterTypes]] · 61 importers
 - [[domain.character.classColors]] · 10 importers
 - [[domain.character.factionColors]] · 1 importers
 - [[domain.character.races]] · 5 importers
 - [[domain.character.racialTypes]] · 2 importers
 - [[domain.character.roleTheme]] · 8 importers
 - [[domain.character.sampleRacialTraits]] · 1 importers
-- [[domain.character.tbcClasses]] · 12 importers
+- [[domain.character.tbcClasses]] · 13 importers
 - [[domain.consumables.consumableCatalogueJson.d]] · 0 importers
 - [[domain.consumables.consumableTypes]] · 3 importers
 - [[domain.consumables.sampleConsumables]] · 3 importers
@@ -209,32 +212,32 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.gear.armorValues]] · 1 importers
 - [[domain.gear.catalogueJson.d]] · 0 importers
 - [[domain.gear.catalogueTypes]] · 1 importers
-- [[domain.gear.characterItemRules]] · 3 importers
+- [[domain.gear.characterItemRules]] · 4 importers
 - [[domain.gear.defaultGear]] · 2 importers
-- [[domain.gear.gearSlots]] · 20 importers
+- [[domain.gear.gearSlots]] · 21 importers
 - [[domain.gear.gearStats]] · 3 importers
-- [[domain.gear.itemCatalogue]] · 13 importers
+- [[domain.gear.itemCatalogue]] · 15 importers
 - [[domain.gear.itemEffectsJson.d]] · 0 importers
 - [[domain.gear.itemSets]] · 5 importers
-- [[domain.gear.itemTypes]] · 35 importers
-- [[domain.gear.obtainability]] · 2 importers
-- [[domain.gear.qualityColors]] · 12 importers
+- [[domain.gear.itemTypes]] · 37 importers
+- [[domain.gear.obtainability]] · 3 importers
+- [[domain.gear.qualityColors]] · 13 importers
 - [[domain.gear.sampleItems]] · 1 importers
 - [[domain.gear.slotCompatibility]] · 13 importers
 - [[domain.gear.slotVisibility]] · 3 importers
 - [[domain.gems.gemCatalogueJson.d]] · 0 importers
 - [[domain.gems.gemTypes]] · 4 importers
 - [[domain.gems.sampleGems]] · 8 importers
-- [[domain.icons.icons]] · 5 importers
+- [[domain.icons.icons]] · 6 importers
 - [[domain.icons.iconsJson.d]] · 0 importers
-- [[domain.phase]] · 27 importers
+- [[domain.phase]] · 28 importers
 - [[domain.professions.characterProfessions]] · 2 importers
 - [[domain.professions.craftingPaths]] · 2 importers
 - [[domain.professions.farmingRoutes]] · 3 importers
 - [[domain.professions.gatheringGuides]] · 2 importers
 - [[domain.professions.gatheringPlan]] · 2 importers
 - [[domain.professions.gatheringRangeTypes]] · 3 importers
-- [[domain.professions.index]] · 6 importers
+- [[domain.professions.index]] · 8 importers
 - [[domain.professions.professionPayoffs]] · 1 importers
 - [[domain.professions.professionTypes]] · 16 importers
 - [[domain.professions.professionWindow]] · 1 importers
@@ -249,11 +252,11 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.raidcomp.raidcompIcons]] · 2 importers
 - [[domain.raidcomp.raidcompIconsJson.d]] · 0 importers
 - [[domain.raidcomp.rosterTypes]] · 3 importers
-- [[domain.raids.bossArt]] · 2 importers
+- [[domain.raids.bossArt]] · 3 importers
 - [[domain.raids.bossArtJson.d]] · 0 importers
 - [[domain.raids.exampleRaids]] · 2 importers
 - [[domain.raids.gruulsLairBosses]] · 1 importers
-- [[domain.raids.index]] · 17 importers
+- [[domain.raids.index]] · 18 importers
 - [[domain.raids.karazhanBosses]] · 1 importers
 - [[domain.raids.magtheridonsLairBosses]] · 1 importers
 - [[domain.raids.raidLoot]] · 1 importers
@@ -264,6 +267,10 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.raids.sampleRaids]] · 3 importers
 - [[domain.raids.serpentshrineCavernBosses]] · 1 importers
 - [[domain.raids.tempestKeepBosses]] · 1 importers
+- [[domain.search.index]] · 3 importers
+- [[domain.search.searchEntries]] · 1 importers
+- [[domain.search.searchIndex]] · 1 importers
+- [[domain.search.searchTypes]] · 3 importers
 - [[domain.simulation.attackTable]] · 2 importers
 - [[domain.simulation.classCooldowns]] · 1 importers
 - [[domain.simulation.combatConstants]] · 12 importers
@@ -296,7 +303,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.talents.talentTypes]] · 14 importers
 - [[domain.talents.talentWindow]] · 2 importers
 - [[domain.tierlists.index]] · 6 importers
-- [[domain.tierlists.specStanding]] · 7 importers
+- [[domain.tierlists.specStanding]] · 8 importers
 - [[domain.tierlists.tierLists]] · 2 importers
 - [[domain.tierlists.tierListsJson.d]] · 0 importers
 - [[domain.tierlists.tierListTypes]] · 3 importers

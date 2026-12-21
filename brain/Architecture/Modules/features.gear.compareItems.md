@@ -37,6 +37,7 @@ _No doc comment at the top of this file._
 
 ## Imported by
 
+- [[App]] — `src/App.tsx`
 - [[features.gear.ComparePanel]] — `src/features/gear/ComparePanel.tsx`
 
 ## Concepts & phases

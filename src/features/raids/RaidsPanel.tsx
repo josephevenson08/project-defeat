@@ -29,6 +29,8 @@ type RaidsPanelProps = {
   yours?: SpecRef
   /** Goes to Raid Composition, where a raid is planned. */
   onPlanRaid: () => void
+  /** The drop the app-wide search asked for, handed over once; its raid and boss are already in the session. */
+  takeArrival: () => string | undefined
 }
 
 const PHASES = [...new Set(sampleRaids.map((raid) => raid.phase))].sort()
@@ -42,7 +44,7 @@ const PHASES = [...new Set(sampleRaids.map((raid) => raid.phase))].sort()
  * It replaced a picker screen and a rail of raids: the five raids are one row of buttons now, and a
  * search reaches any drop without knowing which raid it is in.
  */
-export function RaidsPanel({ session, onSession, yours, onPlanRaid }: RaidsPanelProps) {
+export function RaidsPanel({ session, onSession, yours, onPlanRaid, takeArrival }: RaidsPanelProps) {
   const raid = sampleRaids.find((candidate) => candidate.id === session.raidId) ?? sampleRaids[0]
   const lootFor = session.lootFor === 'all' ? undefined : (session.lootFor ?? yours)
   const tip = useHoverTip<RaidLootEntry>()
@@ -63,11 +65,12 @@ export function RaidsPanel({ session, onSession, yours, onPlanRaid }: RaidsPanel
     raidersFrom(saved && saved.size === target.playerSize && saved.groups.some((group) => group.some(Boolean)) ? saved : exampleRaid(target.playerSize))
 
   /*
-   * A drop opened from a search or a shortcut: once the page holding it has rendered, it is scrolled
-   * into view, opened if it sits in a folded list, focused and briefly marked.
+   * A drop opened from a search (this tab's or the whole app's) or a shortcut: once the page holding
+   * it has rendered, it is scrolled into view, opened if it sits in a folded list, focused and
+   * briefly marked.
    */
   useEffect(() => {
-    const key = pendingJump.current
+    const key = pendingJump.current ?? takeArrival()
     if (!key) return
     pendingJump.current = undefined
     const target = document.querySelector<HTMLElement>(`[data-loot="${CSS.escape(key)}"]`)
@@ -81,7 +84,7 @@ export function RaidsPanel({ session, onSession, yours, onPlanRaid }: RaidsPanel
     target.classList.add('loot-flash')
     const focusable = target.matches('button') ? target : target.querySelector('button')
     focusable?.focus({ preventScroll: true })
-  }, [jumpCount])
+  }, [jumpCount, takeArrival])
 
   // "/" jumps to the search, as on most loot sites, unless you are already typing somewhere.
   useEffect(() => {

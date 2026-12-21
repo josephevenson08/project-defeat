@@ -264,6 +264,16 @@ behind every claim of its that quotes a number.
   character sheet: the slot you are editing stays visible and updates as you click, so there is no
   confirmation step and nothing to close before you can see what you did. It says what to do when
   you arrive, and hands focus back to the row you came from when you leave
+- **Search across the whole app, on Ctrl K** (Cmd K on a Mac, or the button in the top bar; 2026-12-21).
+  It finds every item in the catalogue up to the app's phase, every raid drop, and every boss, raid,
+  spec and profession, plus the app's own screens. Each row names the tab it opens in: a raid drop goes
+  to its boss with the drop marked, a spec to its card on the tier board, an item no raid drops to
+  Compare against what you wear, and one your spec cannot use says so. People and places come before the
+  items named after them, so "vashj" is Lady Vashj and then her loot. It takes names without their
+  apostrophes, words in any order, the short names of raids ("SSC", "TK"), and a boss with a slot
+  ("gruul trinket"). It works from the front door and character creation too, and before you type it
+  lists the last six things you opened (kept in this browser). Raids keeps its own loot search, which
+  also ranks each drop for your spec
 - **Usable from the keyboard.** A "Skip to the main content" link opens the shell, so the section tabs
   are two presses away rather than on the far side of the whole page, and when the app
   swaps one whole screen for another — the front page for the shell, the shell for character creation —

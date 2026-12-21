@@ -568,11 +568,11 @@ Re-checking the three attunement chains for Anniversary realms still comes first
 
 ## Phase 8: UI Refresh
 
-**Folded into the port and shipped with it (2026-10-12 to 2026-10-25), except the global search.** The
+**Done. Folded into the port and shipped with it (2026-10-12 to 2026-10-25), and the global search on 2026-12-21.** The
 port plan's "What carries over from the 2 October plan" says where each item went: the tab title and
 link previews, the font preload, the colour tokens, the provenance line with dates and the phase on
 every screen came with step 0; the plain-language hit line with the Gear tab; counts in tab labels were
-dropped; global search with Ctrl K is still to do. The original plan: [`UI-REFRESH-PLAN.md`](design/UI-REFRESH-PLAN.md). Drawn from
+dropped; global search with Ctrl K came after the port. The original plan: [`UI-REFRESH-PLAN.md`](design/UI-REFRESH-PLAN.md). Drawn from
 the [gaming UI research](research/gaming-ui/README.md), which covers 25 platforms with a cited source
 for every claim. Three phases:
 
@@ -580,7 +580,9 @@ for every claim. Three phases:
    tokens, and "Import your character" in the empty planner.
 2. Show where the data comes from: a provenance chip (source, phase, "updated" date), a
    "TBC Classic · Phase 2" chip on every screen, counts in tab labels, and cap status in words.
-3. Global search with Ctrl K.
+3. Global search with Ctrl K: built 2026-12-21 (`domain/search` for the index and the ranking,
+   `features/search` for the dialog). It covers items, bosses, raids, specs, professions and the app's
+   own screens; gems, enchants, consumables, talents and recipes are not in it.
 
 Phase presets (Pre-raid, Phase 1) wait on ingesting those BiS lists, since the data holds Phase 2
 only.

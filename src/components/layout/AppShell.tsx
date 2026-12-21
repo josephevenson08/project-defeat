@@ -11,6 +11,10 @@ type AppShellProps<T extends string> = {
   onTabChange: (tab: T) => void
   /** The wordmark goes back to the front door, as the prototypes' does. */
   onHome: () => void
+  /** Opens the search across the whole app. */
+  onSearch: () => void
+  /** The search's shortcut as this keyboard prints it, for the button. */
+  searchShortcut: string
   /** Where this screen's numbers come from (a `Provenance`), on the line under the sections. */
   provenance?: ReactNode
 }
@@ -23,7 +27,7 @@ type AppShellProps<T extends string> = {
  * number is for, and, once a tab is ported, where its numbers come from. There used to be a left
  * rail too, last for the list of raids; the ported Raids tab picks its raid from its own header.
  */
-export function AppShell<T extends string>({ children, tabs, activeTab, onTabChange, onHome, provenance }: AppShellProps<T>) {
+export function AppShell<T extends string>({ children, tabs, activeTab, onTabChange, onHome, onSearch, searchShortcut, provenance }: AppShellProps<T>) {
   const mainRef = useRef<HTMLElement>(null)
   // Arriving here from the front page or from character creation moves focus into the main pane; see
   // `useScreenFocus` for why that is a mount-time question rather than a tab-change one.
@@ -57,6 +61,21 @@ export function AppShell<T extends string>({ children, tabs, activeTab, onTabCha
               Project <span>Defeat</span>
             </button>
             <TabNav tabs={tabs} activeTab={activeTab} onChange={onTabChange} />
+            <button
+              type="button"
+              className="search-open"
+              onClick={onSearch}
+              aria-haspopup="dialog"
+              aria-keyshortcuts="Control+K Meta+K"
+              data-testid="search-open"
+            >
+              <svg className="search-glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m15.5 15.5 5 5" />
+              </svg>
+              <span className="search-open-word">Search</span>
+              <kbd aria-hidden="true">{searchShortcut}</kbd>
+            </button>
             {/* The optional 3D scene (port step 7). In the bar rather than on the line under it, where on a
                 phone it took a row of its own and pushed the first screen down: here it shares the
                 wordmark's row. */}

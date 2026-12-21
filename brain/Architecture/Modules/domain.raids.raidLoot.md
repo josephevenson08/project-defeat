@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/raids/raidLoot.ts
-lines: 261
+lines: 266
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.raids.raidLoot
 
-`src/domain/raids/raidLoot.ts` · **domain** layer · 261 lines
+`src/domain/raids/raidLoot.ts` · **domain** layer · 266 lines
 
 From the top of the file:
 
@@ -22,7 +22,7 @@ From the top of the file:
 
 ## Exports
 
-**function** — `lootItem`, `lootKind`, `lootKindLabel`, `lootRankFor`, `lootRanks`, `lootSources`, `lootWowItemId`, `raidDropCount`, `raidersFrom`, `searchRaidLoot`, `setPiecesFor`, `sortLoot`, `whereItDrops`, `whereItDropsText`, `whoWants`
+**function** — `lootItem`, `lootKey`, `lootKind`, `lootKindLabel`, `lootRankFor`, `lootRanks`, `lootSources`, `lootWowItemId`, `raidDropCount`, `raidersFrom`, `searchRaidLoot`, `setPiecesFor`, `sortLoot`, `whereItDrops`, `whereItDropsText`, `whoWants`
 
 **const** — `firstPicks`, `getWowheadList`, `isContested`, `listKey`, `wowheadLists`
 

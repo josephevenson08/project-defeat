@@ -20,6 +20,7 @@ export {
   isContested,
   listKey,
   lootItem,
+  lootKey,
   lootKind,
   lootKindLabel,
   lootRankFor,

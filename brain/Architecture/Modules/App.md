@@ -2,14 +2,14 @@
 type: module
 layer: app
 source: src/App.tsx
-lines: 706
+lines: 846
 generated: true
 tags: [brain/architecture, layer/app]
 ---
 
 # App
 
-`src/App.tsx` · **app** layer · 706 lines
+`src/App.tsx` · **app** layer · 846 lines
 
 From the top of the file:
 
@@ -41,7 +41,10 @@ _Nothing exported (side-effect or style module)._
 - [[domain.builds.buildTypes]] — `src/domain/builds/buildTypes.ts`
 - [[domain.builds.shareLink]] — `src/domain/builds/shareLink.ts`
 - [[domain.enchants.sampleEnchants]] — `src/domain/enchants/sampleEnchants.ts`
+- [[domain.gear.characterItemRules]] — `src/domain/gear/characterItemRules.ts`
+- [[domain.gear.itemCatalogue]] — `src/domain/gear/itemCatalogue.ts`
 - [[domain.raids.index]] — `src/domain/raids/index.ts`
+- [[domain.search.index]] — `src/domain/search/index.ts`
 - [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`
 - [[domain.simulation.sampleEncounters]] — `src/domain/simulation/sampleEncounters.ts`
 - [[domain.talents.talentModifiers]] — `src/domain/talents/talentModifiers.ts`
@@ -59,6 +62,7 @@ _Nothing exported (side-effect or style module)._
 - [[features.character.characterData]] — `src/features/character/characterData.ts`
 - [[features.character.CharacterStrip]] — `src/features/character/CharacterStrip.tsx`
 - [[features.character.characterTypes]] — `src/features/character/characterTypes.ts`
+- [[features.gear.compareItems]] — `src/features/gear/compareItems.ts`
 - [[features.gear.ComparePanel]] — `src/features/gear/ComparePanel.tsx`
 - [[features.gear.compareSession]] — `src/features/gear/compareSession.ts`
 - [[features.gear.equipRecommendedSet]] — `src/features/gear/equipRecommendedSet.ts`
@@ -74,6 +78,8 @@ _Nothing exported (side-effect or style module)._
 - [[features.raids.raidSources]] — `src/features/raids/raidSources.ts`
 - [[features.raids.RaidsPanel]] — `src/features/raids/RaidsPanel.tsx`
 - [[features.raids.raidsSession]] — `src/features/raids/raidsSession.ts`
+- [[features.search.SearchDialog]] — `src/features/search/SearchDialog.tsx`
+- [[features.search.searchWords]] — `src/features/search/searchWords.ts`
 - [[features.simulator.calculateSimulation]] — `src/features/simulator/calculateSimulation.ts`
 - [[features.simulator.calculateStatWeights]] — `src/features/simulator/calculateStatWeights.ts`
 - [[features.simulator.findUpgrades]] — `src/features/simulator/findUpgrades.ts`

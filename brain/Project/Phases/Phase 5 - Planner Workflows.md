@@ -23,6 +23,7 @@ Upgrade planning, side-by-side gear comparison, named saves, import/export, shar
 - Empty slots round-trip. They used to import as eighteen "no longer in the catalog" warnings and come back filled from the default gear
 - Planner split into six sub-tabs instead of one ~15-screen column, with the stat rail persisting across all six
 - Stat rail scoped to the spec — 12 rows rather than 26 on a Fury Warrior — with a toggle that restores every stat
+- Search across the whole app on Ctrl K (2026-12-21): every item up to the app's phase, raid drop, boss, raid, spec, profession and screen, each opened where it lives, from any screen including the front door. Gems, enchants, consumables, talents and recipes are not in it
 - Source planning: the guide Source column parsed into structured data and joined to raid loot and the catalogue, so 90.1% of recommended items say where they come from against 32.7% before
 - Laid out for a phone: below 900px the rail becomes a band with the stats and professions behind one-line disclosures, both tab bars are a three-column grid that keeps every tab visible, every control in the rail, the tab bars, the gear popup, Raid Composition and the profession guides is a 44px target, the gear panel starts on the first screen, and no section scrolls sideways at 375px
 
@@ -44,6 +45,9 @@ Upgrade planning, side-by-side gear comparison, named saves, import/export, shar
 - [[features.builds.ShareNotice]] — `src/features/builds/ShareNotice.tsx`
 - [[features.builds.buildStorage]] — `src/features/builds/buildStorage.ts`
 - [[features.builds.BuildPanel]] — `src/features/builds/BuildPanel.tsx`
+- [[domain.search.searchIndex]] — `src/domain/search/searchIndex.ts`
+- [[domain.search.searchEntries]] — `src/domain/search/searchEntries.ts`
+- [[features.search.SearchDialog]] — `src/features/search/SearchDialog.tsx`
 
 ## Neighbours
 

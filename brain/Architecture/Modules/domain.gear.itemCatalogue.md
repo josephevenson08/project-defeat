@@ -49,6 +49,7 @@ From the top of the file:
 
 ## Imported by
 
+- [[App]] — `src/App.tsx`
 - [[components.layout.SectionPicker]] — `src/components/layout/SectionPicker.tsx`
 - [[domain.bis.bisLists]] — `src/domain/bis/bisLists.ts`
 - [[domain.bis.gearChecklist]] — `src/domain/bis/gearChecklist.ts`
@@ -59,6 +60,7 @@ From the top of the file:
 - [[domain.gear.defaultGear]] — `src/domain/gear/defaultGear.ts`
 - [[domain.professions.professionWindow]] — `src/domain/professions/professionWindow.ts`
 - [[domain.raids.raidLoot]] — `src/domain/raids/raidLoot.ts`
+- [[domain.search.searchIndex]] — `src/domain/search/searchIndex.ts`
 - [[features.builds.buildSummary]] — `src/features/builds/buildSummary.ts`
 - [[features.gear.gearData]] — `src/features/gear/gearData.ts`
 - [[features.simulator.bestCase]] — `src/features/simulator/bestCase.ts`

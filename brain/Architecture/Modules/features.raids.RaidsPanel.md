@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/raids/RaidsPanel.tsx
-lines: 240
+lines: 243
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.raids.RaidsPanel
 
-`src/features/raids/RaidsPanel.tsx` · **features** layer · 240 lines
+`src/features/raids/RaidsPanel.tsx` · **features** layer · 243 lines
 
 _No doc comment at the top of this file._
 

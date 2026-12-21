@@ -56,6 +56,12 @@ import { buffsSources } from './features/buffs/buffWords'
 import { initialTalentsSession, type TalentsSession } from './features/talents/talentsSession'
 import { talentsSources } from './features/talents/talentWords'
 import { cue } from './lib/motion'
+import { isItemAllowedForCharacter } from './domain/gear/characterItemRules'
+import { getItemById } from './domain/gear/itemCatalogue'
+import type { SearchEntry, SearchTarget } from './domain/search'
+import { comparableSlotsFor } from './features/gear/compareItems'
+import { SearchDialog } from './features/search/SearchDialog'
+import { SEARCH_SHORTCUT } from './features/search/searchWords'
 
 /**
  * The screen's colour is stamped on `<html>` as `data-tab`, not on a wrapper inside the app.
@@ -155,6 +161,21 @@ const PLANNER_VIEWS: readonly TabDefinition<PlannerView>[] = [
   { id: 'bis', label: 'Ranked Gear' },
   { id: 'build', label: 'Build' },
 ]
+
+/** Every screen the search can go to: the sections, and the planner's own. */
+function searchScreens(simulationEnabled: boolean): readonly SearchEntry[] {
+  const screen = (id: string, name: string, detail: string): SearchEntry => ({
+    key: `screen:${id}`,
+    group: 'screen',
+    name,
+    detail,
+    target: { kind: 'screen', id },
+  })
+  return visibleTabs(simulationEnabled).flatMap((tab) => [
+    screen(tab.id, tab.label, ''),
+    ...(tab.id === 'planner' ? PLANNER_VIEWS.map((view) => screen(`planner/${view.id}`, view.label, tab.label)) : []),
+  ])
+}
 
 /**
  * Rebuilds a full gear set from a saved build, normalized against the character it was saved for.
@@ -465,6 +486,115 @@ function App() {
     setIntroComplete(true)
   }, [])
 
+  /*
+   * The search across the whole app (UI refresh 3.1). It is the app's rather than a tab's because it
+   * goes to all of them, and it works from the front door and character creation too: someone who came
+   * for one trinket should not have to pick a section first.
+   */
+  const [searchOpen, setSearchOpen] = useState(false)
+  const searchReady = introComplete && !sharePending
+  const screens = useMemo(() => searchScreens(simulationEnabled), [simulationEnabled])
+
+  useEffect(() => {
+    if (!searchReady) return
+    function onKey(event: KeyboardEvent) {
+      if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey || event.key.toLowerCase() !== 'k') return
+      // Firefox puts its own search bar on this key.
+      event.preventDefault()
+      if (!event.repeat) setSearchOpen((open) => !open)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [searchReady])
+
+  /** Only an item can be out of reach, and only once there is a character to be the wrong one for it. */
+  function searchBlocked(searchTarget: SearchTarget): string | undefined {
+    if (searchTarget.kind !== 'item' || !characterChosen) return undefined
+    const item = getItemById(searchTarget.itemId)
+    const usable =
+      item && isItemAllowedForCharacter(item, character.className, character.spec) && comparableSlotsFor(character, gear).includes(searchTarget.slot)
+    return usable ? undefined : `Not for ${character.spec} ${character.className}`
+  }
+
+  // Where a search landed, for the effect below. Counted, so going to the same place twice still moves the focus.
+  const [arrival, setArrival] = useState<{ count: number; show?: string }>({ count: 0 })
+  const arrivingDrop = useRef<string>(undefined)
+  const takeArrivingDrop = useCallback(() => {
+    const loot = arrivingDrop.current
+    arrivingDrop.current = undefined
+    return loot
+  }, [])
+
+  function openSearchTarget(searchTarget: SearchTarget) {
+    setSearchOpen(false)
+    setSectionChosen(true)
+    window.scrollTo(0, 0)
+    // The part of the screen that was asked for, scrolled to if it starts below the fold.
+    let show: string | undefined
+
+    switch (searchTarget.kind) {
+      case 'screen': {
+        const [tab, view] = searchTarget.id.split('/')
+        setActiveTab(tab as AppTab)
+        if (view) setPlannerView(view as PlannerView)
+        break
+      }
+      case 'raid':
+        setActiveTab('raids')
+        setRaidsSession((current) => ({ ...current, raidId: searchTarget.raidId }))
+        break
+      case 'boss':
+      case 'drop':
+        setActiveTab('raids')
+        setRaidsSession((current) => ({
+          ...current,
+          raidId: searchTarget.raidId,
+          // The boss's own page is in "For me"; "For my raid" lists the whole raid at once.
+          view: 'me',
+          pages: { ...current.pages, [searchTarget.raidId]: searchTarget.bossId ?? 'trash' },
+        }))
+        if (searchTarget.kind === 'drop') arrivingDrop.current = searchTarget.loot
+        else show = '.journal-page'
+        break
+      case 'spec':
+        setActiveTab('tierlists')
+        setTierListsView('board')
+        setTierListsSpec({ className: searchTarget.className, spec: searchTarget.spec })
+        show = '.tier-card-pane'
+        break
+      case 'profession':
+        setActiveTab('professions')
+        setProfessionsSession((current) => ({ ...current, view: 'level', profession: searchTarget.profession }))
+        break
+      case 'item':
+        setActiveTab('planner')
+        setPlannerView('compare')
+        setCompareSession({ slot: searchTarget.slot, otherId: searchTarget.itemId })
+        show = '.compare-panel-shell'
+        break
+    }
+    setArrival(({ count }) => ({ count: count + 1, show }))
+  }
+
+  /*
+   * After a search, the keyboard and the screen reader go where the eye does. Closing the dialog hands
+   * the focus back to whatever opened it, which is right for Escape and wrong for a jump. A raid drop
+   * is left alone: Raids has already put the focus on the drop itself.
+   */
+  useEffect(() => {
+    if (!arrival.count) return
+    const main = document.getElementById('app-main')
+    if (!main || document.activeElement?.closest('[data-loot]')) return
+    main.focus({ preventScroll: true })
+    const part = arrival.show ? document.querySelector(arrival.show) : null
+    if (part && part.getBoundingClientRect().top > window.innerHeight * 0.6) part.scrollIntoView({ block: 'start' })
+  }, [arrival])
+
+  const searchDialog =
+    searchReady && searchOpen ? (
+      <SearchDialog screens={screens} blocked={searchBlocked} onOpen={openSearchTarget} onClose={() => setSearchOpen(false)} />
+    ) : null
+
   if (!introComplete || sharePending) return <LoadingIntro onComplete={completeIntro} />
 
   // The way in. Choosing a section is a real decision — gearing a character, reading a loot table and
@@ -475,6 +605,7 @@ function App() {
     return (
       <>
         {shareNoticeBanner}
+        {searchDialog}
         <SectionPicker
           onSelect={(section) => {
             setActiveTab(section)
@@ -531,18 +662,21 @@ function App() {
    */
   if ((currentTab === 'planner' || currentTab === 'simulation') && !characterChosen) {
     return (
-      <CharacterCreator
-        initial={character}
-        onComplete={(chosen) => {
-          updateCharacter(chosen)
-          setCharacterChosen(true)
-          // The planner starts at its top, like any other screen. Creation is a full-screen step of its
-          // own, and on a phone it left the page scrolled wherever its last step had reached — far
-          // enough down that the rail's own heading and "Start over" sat above the screen.
-          window.scrollTo(0, 0)
-        }}
-        onCancel={() => setSectionChosen(false)}
-      />
+      <>
+        {searchDialog}
+        <CharacterCreator
+          initial={character}
+          onComplete={(chosen) => {
+            updateCharacter(chosen)
+            setCharacterChosen(true)
+            // The planner starts at its top, like any other screen. Creation is a full-screen step of its
+            // own, and on a phone it left the page scrolled wherever its last step had reached — far
+            // enough down that the rail's own heading and "Start over" sat above the screen.
+            window.scrollTo(0, 0)
+          }}
+          onCancel={() => setSectionChosen(false)}
+        />
+      </>
     )
   }
 
@@ -581,7 +715,10 @@ function App() {
         setSectionChosen(false)
         window.scrollTo(0, 0)
       }}
+      onSearch={() => setSearchOpen(true)}
+      searchShortcut={SEARCH_SHORTCUT}
     >
+      {searchDialog}
       {shareNoticeBanner}
       {currentTab === 'planner' && (
         <>
@@ -684,6 +821,9 @@ function App() {
       )}
       {currentTab === 'raids' && (
         <RaidsPanel
+          // A jump from the app's search starts the tab afresh, which clears a loot search left open over it.
+          key={arrival.count}
+          takeArrival={takeArrivingDrop}
           session={raidsSession}
           onSession={setRaidsSession}
           yours={characterChosen ? { className: character.className, spec: character.spec } : undefined}

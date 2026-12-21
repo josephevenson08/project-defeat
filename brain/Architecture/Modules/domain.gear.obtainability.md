@@ -50,6 +50,7 @@ From the top of the file:
 
 - [[domain.gear.characterItemRules]] — `src/domain/gear/characterItemRules.ts`
 - [[domain.gear.defaultGear]] — `src/domain/gear/defaultGear.ts`
+- [[domain.search.searchIndex]] — `src/domain/search/searchIndex.ts`
 
 ## Concepts & phases
 

@@ -42,6 +42,7 @@ _None._
 - [[domain.gear.itemTypes]] — `src/domain/gear/itemTypes.ts`
 - [[domain.gear.slotCompatibility]] — `src/domain/gear/slotCompatibility.ts`
 - [[domain.gear.slotVisibility]] — `src/domain/gear/slotVisibility.ts`
+- [[domain.search.searchTypes]] — `src/domain/search/searchTypes.ts`
 - [[features.bis.rankedSession]] — `src/features/bis/rankedSession.ts`
 - [[features.gear.gearData]] — `src/features/gear/gearData.ts`
 - [[features.gear.gearTypes]] — `src/features/gear/gearTypes.ts`

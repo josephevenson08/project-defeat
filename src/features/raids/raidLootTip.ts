@@ -3,6 +3,7 @@ import { catalogueTip, slotName } from '../../components/ui/itemTipModel'
 import {
   listKey,
   lootItem,
+  lootKey,
   lootKind,
   lootKindLabel,
   lootRanks,
@@ -11,7 +12,7 @@ import {
   type SpecRef,
 } from '../../domain/raids'
 
-export { slotName }
+export { lootKey, slotName }
 
 export const listName = (spec: SpecRef) => `${spec.spec} ${spec.className}`
 
@@ -39,11 +40,6 @@ export function raidLootTip(entry: RaidLootEntry, lootFor: SpecRef | undefined):
       : undefined,
     unranked: ranks.length === 0 && item !== undefined && lootKind(entry) === 'gear',
   }
-}
-
-/** A key that names a drop on the page, for scrolling to it from a search result. */
-export function lootKey(entry: RaidLootEntry): string {
-  return String(entry.wowItemId ?? lootItem(entry)?.wowItemId ?? entry.name)
 }
 
 /** The hover and focus handlers a loot button takes from the tab's item tooltip. */

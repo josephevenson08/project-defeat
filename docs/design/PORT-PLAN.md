@@ -274,7 +274,7 @@ The owner's calls before the build (2026-10-23): **`three` plus the anime.js the
 - **2.3 the phase chip on every screen** goes into step 0.
 - **2.5 a plain-language hit line on the stat strip** went into step 6's Gear (2026-10-19): on the character sheet and in "What's left", for every spec, from `domain/simulation/hitCap.ts`.
 - **2.4 counts in tab labels:** dropped, since the decided designs don't use them.
-- **3.1 search across the whole app (Ctrl K):** after the port. Raids' search covers loot only.
+- **3.1 search across the whole app (Ctrl K):** after the port, built 2026-12-21. Raids keeps its own search, which covers loot only and ranks it.
 
 ## How each step ships
 

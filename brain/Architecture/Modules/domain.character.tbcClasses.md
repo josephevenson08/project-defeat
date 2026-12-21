@@ -30,6 +30,7 @@ _No doc comment at the top of this file._
 - [[domain.gear.characterItemRules]] — `src/domain/gear/characterItemRules.ts`
 - [[domain.raidcomp.buffCoverage]] — `src/domain/raidcomp/buffCoverage.ts`
 - [[domain.raidcomp.raidBuilds]] — `src/domain/raidcomp/raidBuilds.ts`
+- [[domain.search.searchIndex]] — `src/domain/search/searchIndex.ts`
 - [[domain.tierlists.specStanding]] — `src/domain/tierlists/specStanding.ts`
 - [[features.character.characterData]] — `src/features/character/characterData.ts`
 - [[features.raidcomp.rosterStorage]] — `src/features/raidcomp/rosterStorage.ts`
