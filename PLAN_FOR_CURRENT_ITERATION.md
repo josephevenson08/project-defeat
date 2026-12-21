@@ -12,7 +12,7 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 ## Go/no-go summary (Day 14, 2026-11-16; kept current by later runs)
 
-**Day 48 (2026-12-20): one new fact. One outlet (kami-labs.fr, 12-17, quoting a Blizzard post) says the Sunwell raid itself is open on the 2.5.6 PTR only for a test window, 2026-12-18 12:00 PST to about 12-21; nothing about class or item changes. Verdicts unchanged.** **Short answer (Day 47, 2026-12-19): the owner answered the blocking questions on 2026-12-18 (see "Owner's answers of 2026-12-18" below), so the data packages 4, 6 and 7 are now GO once the owner has saved the Wowhead pages. Track A is built, and its two small gaps were closed on 12-18. Packages 5 and 8 are still waiting. The Sunwell test realm (PTR) opened on 2026-12-15 and no patch notes for it have been read (Day 47: searched again, none found).**
+**Day 49 (2026-12-21): a build-number conflict, no new gameplay facts. Blizzard's own Fury of the Sunwell post (read, stored copy of 12-18) confirms 2027-01-14, 3 PM Pacific, no attunement and no class or item changes mentioned. warcraft.wiki.gg lists patch 2.5.6 as a service-systems patch released 2026-07-07 with no gameplay impact, while Warcraft Tavern quotes Blizzard calling the Sunwell PTR "2.5.6". Both cannot describe the same build, so the 2.5.6 label is unreliable and the Sunwell PTR changes are still unknown. Verdicts unchanged.** **Day 48 (2026-12-20): one new fact. One outlet (kami-labs.fr, 12-17, quoting a Blizzard post) says the Sunwell raid itself is open on the 2.5.6 PTR only for a test window, 2026-12-18 12:00 PST to about 12-21; nothing about class or item changes. Verdicts unchanged.** **Short answer (Day 47, 2026-12-19): the owner answered the blocking questions on 2026-12-18 (see "Owner's answers of 2026-12-18" below), so the data packages 4, 6 and 7 are now GO once the owner has saved the Wowhead pages. Track A is built, and its two small gaps were closed on 12-18. Packages 5 and 8 are still waiting. The Sunwell test realm (PTR) opened on 2026-12-15 and no patch notes for it have been read (Day 47: searched again, none found).**
 
 | Part of the job | Verdict | Why |
 | --- | --- | --- |
@@ -2899,3 +2899,32 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Warcraft Tavern, Sunwell content on the PTR (2.5.6 named; no raid-test dates): https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-content-is-now-available-on-the-tbc-anniversary-ptr/
 - Blizzard hotfixes, newest section 2026-12-15 in the copy read: https://news.blizzard.com/en-us/article/24315749/hotfixes
 - Not opened (approval needed): https://us.forums.blizzard.com/en/wow/t/sunwell-plateau-ptr-testing-december-18-21/2450836/1
+
+### Day 49: 2026-12-21
+
+**Done**
+- Reset to `origin/main` (`d8858d1`, nothing newer). `add_repo` and `register_repo_root` were not offered; the existing clone was used. Only this file changed.
+- Searched for 2.5.6 development notes, a December TBC hotfix and the Sunwell PTR test; opened the Blizzard Fury of the Sunwell post, the Icy Veins summary, the warcraft.wiki.gg "Patch 2.5.6" page and the Warcraft Tavern PTR article.
+
+**Learned**
+- **Blizzard primary source read** (worldofwarcraft.blizzard.com/news/24316572, stored copy 12-18): launch 2027-01-14, 3:00 PM PST (23:00 GMT). Six-boss Sunwell Plateau, no attunement, all bosses open, remaining Tier 6 pieces drop there. Magisters' Terrace has four bosses (Selin Fireheart, Vexallus, Priestess Delrissa, Kael'thas), Normal and Heroic. Shattered Sun Offensive unlocks Badge of Justice vendors selling epic gear and epic gems once the staging area is reinforced. Arena Season 3 ends 01-04, Season 4 starts 01-19. No PTR, class or item change is mentioned. Icy Veins (2026-12) matches it line for line, so the date and contents now have a Blizzard source and a second outlet.
+- **Conflict on "2.5.6":** warcraft.wiki.gg (stored copy 2026-11-13) says patch 2.5.6 went live 2026-07-07 as a routine update "only updates to service systems, and has no impact on gameplay systems", citing a PTR post of 06-24. Warcraft Tavern (12-20) quotes Kaivax: "we've opened the 2.5.6 PTR for testing of the forthcoming Fury of the Sunwell content". One is wrong, or Blizzard reused the number. Day 48's "the PTR is version 2.5.6" stays unverified; treat the build number as unknown.
+- Warcraft Tavern gives no raid-test window, so the kami-labs.fr dates (12-18 to 12-21) are still single-source. The window ends today.
+- Still no Sunwell PTR development notes and no TBC hotfix entry; the newest Blizzard hotfix page copy found is headed 2026-12-09.
+
+**Corrections**
+- Day 47 and 48 treated "2.5.6" as the Sunwell build; marked unreliable above. Nothing else earlier found wrong.
+
+**Still unsure**
+- Real build number and changes of the Sunwell PTR; the raid-test window; Wowhead Phase 4 guide addresses (not opened, approvals unavailable unattended); Marksmanship and Affliction guides; gem tags; Phase 4 tank and DPS letters; package 5 scope (question 34).
+
+**Next (Day 50)**
+- Check for Sunwell PTR notes or a changelist now that the raid test is over; check for a 12-21 or later hotfix; retry one Wowhead Phase 4 guide through a search result; look at whether warcraft.wiki.gg has a Sunwell-era patch page.
+
+## Sources (Day 49)
+
+- Blizzard, Fury of the Sunwell Arrives January 14 (primary): https://worldofwarcraft.blizzard.com/news/24316572
+- Icy Veins, Fury of the Sunwell all the details: https://www.icy-veins.com/wow-classic/news/fury-of-the-sunwell-arrives-on-january-14th-all-the-details/
+- warcraft.wiki.gg, Patch 2.5.6 (says service-systems patch, 2026-07-07): https://warcraft.wiki.gg/wiki/Patch_2.5.6
+- Warcraft Tavern, Sunwell content on the PTR (quotes "2.5.6 PTR"): https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-content-is-now-available-on-the-tbc-anniversary-ptr/
+- Blizzard hotfixes, newest copy headed 2026-12-09: https://news.blizzard.com/en-us/article/24315749/hotfixes
