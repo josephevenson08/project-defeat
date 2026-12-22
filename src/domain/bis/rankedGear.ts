@@ -76,6 +76,13 @@ export function wornRank(list: RankedList, slot: GearSlot, gear: EquippedGear): 
   return (worn && list.entries.find((entry) => entry.itemId === worn.id)?.rank) || Infinity
 }
 
+/** A list's slots, the one wearing its lowest-ranked item first: where the best pick goes. Ties keep slot order. */
+export const weakestFirst = (list: RankedList, gear: EquippedGear): GearSlot[] =>
+  [...list.slots].sort((a, b) => {
+    const [first, second] = [wornRank(list, a, gear), wornRank(list, b, gear)]
+    return first === second ? 0 : second - first
+  })
+
 /** The list's slots that hold this item. */
 export const slotsWearing = (list: RankedList, itemId: string, gear: EquippedGear) =>
   list.slots.filter((slot) => wornItem(gear, slot)?.id === itemId)

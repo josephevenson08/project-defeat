@@ -1,5 +1,5 @@
 import {
-  bisRankingsFetchedAt, checkSlot, getBisListForSpec, guideFitting, listForSlot, rankedListsFor, slotsNewerThanLists, whereFrom, whereText, wornItem, wornRank,
+  bisRankingsFetchedAt, checkSlot, getBisListForSpec, guideFitting, listForSlot, rankedListsFor, slotsNewerThanLists, weakestFirst, whereFrom, whereText, wornItem, wornRank,
   type RankedList, type SlotPick,
 } from '../../../src/domain/bis'
 import { applySavedGear } from '../../../src/domain/builds/buildSerialization'
@@ -43,20 +43,10 @@ type Upgrade = SlotPick & { slot: GearSlot }
  */
 function findUpgrades(character: SavedBuild['character'], worn: EquippedGear, lists: readonly RankedList[], unknown: ReadonlySet<GearSlot>) {
   const slots = getVisibleGearSlotsForSpec(character.className, character.spec)
-  const rank = (slot: GearSlot) => {
-    const list = listForSlot(lists, slot)
-    return list ? wornRank(list, slot, worn) : Infinity
-  }
-  // Paired slots sit side by side, so only their own order changes.
-  const order = [...slots].sort((a, b) => {
-    const together = listForSlot(lists, a)?.slots.includes(b)
-    const weaker = rank(a) === rank(b) ? 0 : rank(b) - rank(a)
-    return (together ? weaker : 0) || slots.indexOf(a) - slots.indexOf(b)
-  })
   const gear = { ...worn }
   const upgrades: Upgrade[] = []
   const best: GearSlot[] = []
-  for (const slot of order) {
+  for (const slot of lists.flatMap((list) => weakestFirst(list, worn))) {
     if (unknown.has(slot)) continue
     const check = checkSlot(character, slot, gear, lists)
     if (check.ranked && check.best) best.push(slot)

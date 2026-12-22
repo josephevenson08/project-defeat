@@ -116,6 +116,7 @@ behind every claim of its that quotes a number.
   way), "Only what's left", and the same targets **grouped by raid and boss in kill order** to plan a
   raid night. A guide that gems against a socket bonus on purpose (a Protection Warrior's) is not
   flagged. Gear from a later phase than the list says so, and nothing on the list is offered in its place.
+  Two weak rings or trinkets are offered two different items, the better one for the weaker slot.
   Pressing a slot opens the slot pane beside the sheet, with every legal item, the
   profession-gated enchants and the gem pickers. Equip the recommended set, Empty every slot, and
   Import your character sit above it. Every spec, with its own 16 to 18 slots and its own list

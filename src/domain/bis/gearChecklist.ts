@@ -9,7 +9,7 @@ import { gemFitsSocket } from '../gems/gemTypes'
 import { getGemById, socketBonusIsActive } from '../gems/sampleGems'
 import { getGuideRecommendation } from './bisLists'
 import type { RankedGearEntry } from './bisTypes'
-import { equipBlock, guideFitting, isNewerThanLists, listForSlot, wornItem, type RankedList } from './rankedGear'
+import { equipBlock, guideFitting, isNewerThanLists, listForSlot, weakestFirst, wornItem, type RankedList } from './rankedGear'
 
 /**
  * The Gear tab's checklist (port step 6): every slot read against the spec's own Wowhead list and its
@@ -80,6 +80,7 @@ function guideEnchantFor(character: CharacterProfile, slot: GearSlot, item: Gear
   return getEnchantsForSlot(slot, character, item).find((enchant) => enchant.id === enchantId)
 }
 
+/** One slot against the gear as it is. Two weak rings both read "get the best one" here; `gearChecklist` shares them out. */
 export function checkSlot(character: CharacterProfile, slot: GearSlot, gear: EquippedGear, lists: readonly RankedList[]): SlotCheck {
   const list = listForSlot(lists, slot)
   const item = wornItem(gear, slot)
@@ -122,14 +123,25 @@ export function checkSlot(character: CharacterProfile, slot: GearSlot, gear: Equ
   }
 }
 
-/** Every slot the character wears, in the order given. */
+/**
+ * Every slot the character wears, in the order given. Rings and trinkets are read as a pair: the weaker
+ * one is offered the best pick, and the other is read as if that were already on, so the two are never
+ * told to get the same item, and a #2 beside something worse is already the best it can be.
+ */
 export function gearChecklist(
   character: CharacterProfile,
   slots: readonly GearSlot[],
   gear: EquippedGear,
   lists: readonly RankedList[],
 ): SlotCheck[] {
-  return slots.map((slot) => checkSlot(character, slot, gear, lists))
+  const planned = { ...gear }
+  for (const list of lists.filter((each) => each.slots.length > 1)) {
+    const [weakest] = weakestFirst(list, gear)
+    const pick = checkSlot(character, weakest, gear, lists).upgrade
+    if (pick) planned[weakest] = { item: pick.item, gemIds: [] }
+  }
+  // Each slot itself is always read as worn; only its partner is as planned.
+  return slots.map((slot) => checkSlot(character, slot, { ...planned, [slot]: gear[slot] }, lists))
 }
 
 export type ChecklistTotals = {

@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/bis/rankedGear.ts
-lines: 275
+lines: 282
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.bis.rankedGear
 
-`src/domain/bis/rankedGear.ts` · **domain** layer · 275 lines
+`src/domain/bis/rankedGear.ts` · **domain** layer · 282 lines
 
 From the top of the file:
 
@@ -24,7 +24,7 @@ From the top of the file:
 
 **function** — `bestSlotFor`, `equipBlock`, `guideFitting`, `rankedItems`, `rankedListsFor`, `standingOf`, `whereFrom`, `whereText`, `wornItem`, `wornRank`
 
-**const** — `isNewerThanLists`, `listForSlot`, `raidShortName`, `raidsInOrder`, `slotsNewerThanLists`, `slotsWearing`, `upgradesLeft`
+**const** — `isNewerThanLists`, `listForSlot`, `raidShortName`, `raidsInOrder`, `slotsNewerThanLists`, `slotsWearing`, `upgradesLeft`, `weakestFirst`
 
 **type** — `EquipBlock`, `RankedItem`, `RankedList`, `RankedWhere`, `Standing`
 

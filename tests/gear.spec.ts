@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import phase3Export from '../addon/verify/real-export.json' with { type: 'json' }
 import { bisLists, checklistTotals, gearChecklist, isNewerThanLists, rankedItems, rankedListsFor } from '../src/domain/bis'
+import type { GearItem } from '../src/domain/gear/itemTypes'
 import { parseAddonExport } from '../src/domain/builds/addonImport'
 import { applySavedGear } from '../src/domain/builds/buildSerialization'
 import { racesByClass } from '../src/domain/character/races'
@@ -160,6 +161,69 @@ async function spendFuryToPrecision(page: Page) {
   }
   await view(page, 'Gear')
 }
+
+/*
+ * Rings and trinkets share one list, and each slot used to be read on its own, so two weak rings were both
+ * told to get the same #1. Every spec, both pairs, every way of wearing the listed items or nothing.
+ */
+test('two weak rings or trinkets are offered two different items, the better one for the weaker slot', () => {
+  let bothWeak = 0
+  for (const bis of bisLists) {
+    const character = { faction: 'Horde', race: 'Orc', className: bis.className, spec: bis.spec, level: 70 } as const
+    const lists = rankedListsFor(bis)
+    for (const list of lists.filter((each) => each.slots.length > 1)) {
+      const [first, second] = list.slots
+      const items: (GearItem | undefined)[] = [undefined, ...list.entries.map((entry) => getItemById(entry.itemId)!)]
+      const rank = (item?: GearItem) => list.entries.find((entry) => entry.itemId === item?.id)?.rank ?? Infinity
+      for (const a of items) for (const b of items) {
+        if (a && a === b) continue
+        const where = `${bis.spec} ${bis.className}: ${a?.name ?? 'empty'} + ${b?.name ?? 'empty'}`
+        const wear = (one?: GearItem, two?: GearItem) => ({
+          ...emptyGear,
+          ...(one ? { [first]: { item: one, gemIds: [] } } : {}),
+          ...(two ? { [second]: { item: two, gemIds: [] } } : {}),
+        })
+        const [one, two] = gearChecklist(character, list.slots, wear(a, b), lists)
+        const after = [one.upgrade?.item ?? a, two.upgrade?.item ?? b]
+        // Doing what both slots say ends on the guide's top two, with nothing left to get.
+        expect(after.map(rank).sort(), where).toEqual(list.entries.slice(0, 2).map((entry) => entry.rank))
+        expect(gearChecklist(character, list.slots, wear(after[0], after[1]), lists).map(({ best, upgrade }) => [best, upgrade]), where).toEqual([
+          [true, undefined],
+          [true, undefined],
+        ])
+        for (const check of [one, two]) expect(check.best, where).toBe(!check.upgrade)
+        if (one.upgrade && two.upgrade) {
+          bothWeak += 1
+          expect(rank(one.upgrade.item) < rank(two.upgrade.item), where).toBe(rank(a) >= rank(b))
+        }
+      }
+    }
+  }
+  expect(bothWeak).toBeGreaterThan(200)
+})
+
+test('two weak rings on the page: one press each, and both end on the best pair', async ({ page }) => {
+  await openGear(page)
+  const fury = bisLists.find((list) => list.className === 'Warrior' && list.spec === 'Fury')!
+  const rings = rankedListsFor(fury).find((list) => list.label === 'Rings')!.entries.map((entry) => getItemById(entry.itemId)!)
+  for (const [name, item] of [['Finger 1', rings.at(-1)!], ['Finger 2', rings.at(-2)!]] as const) {
+    await slot(page, name).click()
+    await page.getByLabel(name, { exact: true }).selectOption(item.id)
+    await page.keyboard.press('Escape')
+  }
+  await page.getByTestId('view-left').click()
+  await expect(page.getByTestId('gear-fix-equip-Finger 1')).toContainText(rings[0].name)
+  await expect(page.getByTestId('gear-fix-equip-Finger 2')).toContainText(rings[1].name)
+  // The second slot's first: what the other slot is offered does not move.
+  await page.getByTestId('gear-fix-equip-Finger 2').click()
+  await expect(page.getByTestId('gear-fix-equip-Finger 1')).toContainText(rings[0].name)
+  await page.getByTestId('gear-fix-equip-Finger 1').click()
+  await expect(page.getByTestId('gear-fix-equip-Finger 1')).toHaveCount(0)
+  await expect(page.getByTestId('gear-fix-equip-Finger 2')).toHaveCount(0)
+  await expect(page.getByTestId('gear-tile-best')).toContainText('17 / 17')
+  await page.getByTestId('gear-show-left').click()
+  await expect(page.getByText('Nothing left to do: every slot is best on the list, enchanted and fully gemmed.')).toBeVisible()
+})
 
 /*
  * A real character in Phase 3 gear, which the Phase 2 lists don't rank. Both tabs used to read "not on the

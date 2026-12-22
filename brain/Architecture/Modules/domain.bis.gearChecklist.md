@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/bis/gearChecklist.ts
-lines: 205
+lines: 217
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.bis.gearChecklist
 
-`src/domain/bis/gearChecklist.ts` · **domain** layer · 205 lines
+`src/domain/bis/gearChecklist.ts` · **domain** layer · 217 lines
 
 From the top of the file:
 

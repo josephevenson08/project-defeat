@@ -18,6 +18,7 @@ export {
   slotsWearing,
   standingOf,
   upgradesLeft,
+  weakestFirst,
   whereFrom,
   whereText,
   wornItem,

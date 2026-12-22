@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/bis/index.ts
-lines: 75
+lines: 76
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.bis.index
 
-`src/domain/bis/index.ts` · **domain** layer · 75 lines
+`src/domain/bis/index.ts` · **domain** layer · 76 lines
 
 _No doc comment at the top of this file._
 
@@ -17,7 +17,7 @@ _No doc comment at the top of this file._
 
 **const** — `afflictionWarlockPhase2Bis`, `arcaneMagePhase2Bis`, `armsWarriorPhase2Bis`, `assassinationRoguePhase2Bis`, `balanceDruidPhase2Bis`, `beastMasteryHunterPhase2Bis`, `combatRoguePhase2Bis`, `demonologyWarlockPhase2Bis`, `destructionWarlockPhase2Bis`, `disciplinePriestPhase2Bis`, `elementalShamanPhase2Bis`, `enhancementShamanPhase2Bis`, `feralDruidPhase2Bis`, `fireMagePhase2Bis`, `frostMagePhase2Bis`, `furyWarriorPhase2Bis`, `holyPaladinPhase2Bis`, `holyPriestPhase2Bis`, `marksmanshipHunterPhase2Bis`, `protectionPaladinPhase2Bis`, `protectionWarriorPhase2Bis`, `restorationDruidPhase2Bis`, `restorationShamanPhase2Bis`, `retributionPaladinPhase2Bis`, `shadowPriestPhase2Bis`, `subtletyRoguePhase2Bis`, `survivalHunterPhase2Bis`
 
-**re-export** — `allBisLists`, `bestPickFor`, `bestSlotFor`, `BisList`, `bisLists`, `bisRankingsFetchedAt`, `checklistTotals`, `ChecklistTotals`, `checkSlot`, `equipBest`, `equipBlock`, `EquipBlock`, `excludedByPhase`, `findRaidDrop`, `gearChecklist`, `getBisListForSpec`, `getGuideRecommendation`, `guideFitting`, `isNewerThanLists`, `ItemAcquisition`, `listForSlot`, `parseRankedSource`, `raidDropIndexSize`, `raidShortName`, `raidsInOrder`, `RankedGearEntry`, `RankedGearSource`, `RankedItem`, `rankedItems`, `RankedList`, `rankedListsFor`, `RankedWhere`, `requireBisList`, `resolveAcquisition`, `SlotCheck`, `SlotPick`, `slotsNewerThanLists`, `slotsWearing`, `Standing`, `standingOf`, `UNCLASSIFIED_INSTANCES`, `upgradesLeft`, `whereFrom`, `whereText`, `withGuideEnchant`, `withGuideGems`, `wornItem`, `wornRank`
+**re-export** — `allBisLists`, `bestPickFor`, `bestSlotFor`, `BisList`, `bisLists`, `bisRankingsFetchedAt`, `checklistTotals`, `ChecklistTotals`, `checkSlot`, `equipBest`, `equipBlock`, `EquipBlock`, `excludedByPhase`, `findRaidDrop`, `gearChecklist`, `getBisListForSpec`, `getGuideRecommendation`, `guideFitting`, `isNewerThanLists`, `ItemAcquisition`, `listForSlot`, `parseRankedSource`, `raidDropIndexSize`, `raidShortName`, `raidsInOrder`, `RankedGearEntry`, `RankedGearSource`, `RankedItem`, `rankedItems`, `RankedList`, `rankedListsFor`, `RankedWhere`, `requireBisList`, `resolveAcquisition`, `SlotCheck`, `SlotPick`, `slotsNewerThanLists`, `slotsWearing`, `Standing`, `standingOf`, `UNCLASSIFIED_INSTANCES`, `upgradesLeft`, `weakestFirst`, `whereFrom`, `whereText`, `withGuideEnchant`, `withGuideGems`, `wornItem`, `wornRank`
 
 ## Imports
 
