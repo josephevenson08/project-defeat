@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**606 commits across 140 days**, from 2026-06-25 to 2026-12-21.
+**608 commits across 141 days**, from 2026-06-25 to 2026-12-22.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,7 +13,12 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_49 commits_
+_51 commits_
+
+### Tuesday 22 December — 2 commits
+
+- Plan Day 50: Sunwell loot matched to catalogue, hotfix and PTR checks \[skip ci\] — [`7c014e3`](https://github.com/josephevenson08/project-defeat/commit/7c014e3bbf540cd39b800f5176e9f992196da8e4)
+- Two weak rings or trinkets are offered two different items — [`c045d56`](https://github.com/josephevenson08/project-defeat/commit/c045d563da0f215a9f9c39d795419098a93de2b4)
 
 ### Monday 21 December — 11 commits
 
