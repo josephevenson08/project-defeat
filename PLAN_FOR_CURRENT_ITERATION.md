@@ -12,7 +12,7 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 ## Go/no-go summary (Day 14, 2026-11-16; kept current by later runs)
 
-**Day 50 (2026-12-22): Sunwell's loot is already in the app. All 81 item names on Warcraft Tavern's Sunwell Plateau loot page (one outlet) are in the catalogue, every one tagged phase 5, so the Sunwell gear data is a source-and-ranking job, not a missing-items job. Blizzard's hotfix page now has a 12-21 section with no TBC entry. Still no Sunwell PTR notes. A Tavern "Sunwell PTR ends tonight" article found today is from April 2022 (patch 2.5.4), not this PTR. Verdicts unchanged.** **Day 49 (2026-12-21): a build-number conflict, no new gameplay facts. Blizzard's own Fury of the Sunwell post (read, stored copy of 12-18) confirms 2027-01-14, 3 PM Pacific, no attunement and no class or item changes mentioned. warcraft.wiki.gg lists patch 2.5.6 as a service-systems patch released 2026-07-07 with no gameplay impact, while Warcraft Tavern quotes Blizzard calling the Sunwell PTR "2.5.6". Both cannot describe the same build, so the 2.5.6 label is unreliable and the Sunwell PTR changes are still unknown. Verdicts unchanged.** **Day 48 (2026-12-20): one new fact. One outlet (kami-labs.fr, 12-17, quoting a Blizzard post) says the Sunwell raid itself is open on the 2.5.6 PTR only for a test window, 2026-12-18 12:00 PST to about 12-21; nothing about class or item changes. Verdicts unchanged.** **Short answer (Day 47, 2026-12-19): the owner answered the blocking questions on 2026-12-18 (see "Owner's answers of 2026-12-18" below), so the data packages 4, 6 and 7 are now GO once the owner has saved the Wowhead pages. Track A is built, and its two small gaps were closed on 12-18. Packages 5 and 8 are still waiting. The Sunwell test realm (PTR) opened on 2026-12-15 and no patch notes for it have been read (Day 47: searched again, none found).**
+**Day 51 (2026-12-23): a second outlet now agrees on Sunwell loot. Icy Veins' Sunwell loot page (last updated 2026-01-12, written for the original-game Phase 5, not marked Anniversary) lists 21 gear names for Kalecgos, Brutallus and Felmyst; all 18 gear pieces among them are in the catalogue (the three-per-boss Forgotten Conqueror/Protector/Vanquisher tokens are not gear and are not in it, as expected). Blizzard's hotfix page still has no TBC entry (newest section 12-21). The Tavern Sunwell date post (12-03) mentions no PTR, patch number or class change. Sunwell PTR notes: still none found. Launch is 22 days away. Verdicts unchanged.** **Day 50 (2026-12-22): Sunwell's loot is already in the app. All 81 item names on Warcraft Tavern's Sunwell Plateau loot page (one outlet) are in the catalogue, every one tagged phase 5, so the Sunwell gear data is a source-and-ranking job, not a missing-items job. Blizzard's hotfix page now has a 12-21 section with no TBC entry. Still no Sunwell PTR notes. A Tavern "Sunwell PTR ends tonight" article found today is from April 2022 (patch 2.5.4), not this PTR. Verdicts unchanged.** **Day 49 (2026-12-21): a build-number conflict, no new gameplay facts. Blizzard's own Fury of the Sunwell post (read, stored copy of 12-18) confirms 2027-01-14, 3 PM Pacific, no attunement and no class or item changes mentioned. warcraft.wiki.gg lists patch 2.5.6 as a service-systems patch released 2026-07-07 with no gameplay impact, while Warcraft Tavern quotes Blizzard calling the Sunwell PTR "2.5.6". Both cannot describe the same build, so the 2.5.6 label is unreliable and the Sunwell PTR changes are still unknown. Verdicts unchanged.** **Day 48 (2026-12-20): one new fact. One outlet (kami-labs.fr, 12-17, quoting a Blizzard post) says the Sunwell raid itself is open on the 2.5.6 PTR only for a test window, 2026-12-18 12:00 PST to about 12-21; nothing about class or item changes. Verdicts unchanged.** **Short answer (Day 47, 2026-12-19): the owner answered the blocking questions on 2026-12-18 (see "Owner's answers of 2026-12-18" below), so the data packages 4, 6 and 7 are now GO once the owner has saved the Wowhead pages. Track A is built, and its two small gaps were closed on 12-18. Packages 5 and 8 are still waiting. The Sunwell test realm (PTR) opened on 2026-12-15 and no patch notes for it have been read (Day 47: searched again, none found).**
 
 | Part of the job | Verdict | Why |
 | --- | --- | --- |
@@ -2972,3 +2972,30 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Warcraft Tavern, Sunwell Plateau Loot (undated, one outlet): https://www.warcrafttavern.com/tbc/guides/sunwell-plateau-loot/
 - Warcraft Tavern, Sunwell Plateau PTR Ends Tonight (2022-04-18, patch 2.5.4; not this PTR): https://warcrafttavern.com/tbc/news/sunwell-plateau-ptr-ends-tonight-tbc-classic
 - warcraft.wiki.gg, Patch 2.5.6 (search result only, not reopened): https://warcraft.wiki.gg/wiki/Patch_2.5.6
+
+### Day 51: 2026-12-23
+
+**Done**
+- Reset to `origin/main` (`f35ca5f`). `add_repo` and `register_repo_root` were not offered; the existing clone was used. Only this file changed.
+- Searched again for Sunwell PTR development notes and a TBC hotfix. Re-read Blizzard's hotfix page, the Warcraft Tavern Sunwell date post and Icy Veins' Sunwell loot page; matched Icy Veins' Kalecgos, Brutallus and Felmyst names against `src/domain/gear/itemCatalogue.json` (read-only).
+
+**Learned**
+- Blizzard hotfix page (post 24315749): newest section is still 2026-12-21, no Burning Crusade or TBC Anniversary entry. Nothing dated 12-22 or 12-23 yet.
+- Warcraft Tavern's date post (2026-12-03) gives 2027-01-14, 3:00 PM PST, and mentions no PTR, patch number, class or item change.
+- **Second outlet for Sunwell loot:** Icy Veins lists 13 Kalecgos, 10 Brutallus and 11 Felmyst entries. Of the gear names checked (18 across the three bosses), all 18 are in the catalogue. The 9 token entries (Bracers, Belts and Boots of the Forgotten Conqueror, Protector and Vanquisher) are not in the catalogue, which fits tokens not being gear. Caveat: the page is dated 2026-01-12 with a 2022 changelog and never says Anniversary, so it is original-game data and only shows the two outlets agree with each other, not that Anniversary matches. The page does not label the tokens Tier 6.
+- A Blizzard forum thread "WoW: Forever Hotfixes - December 17, 2026" appeared in search; it is a retail game and not read.
+
+**Corrections**
+- None found. Day 50's "one outlet" for Sunwell loot is now two outlets, both original-game derived.
+
+**Still unsure**
+- Real PTR build number and any class or item changes; whether Anniversary's Sunwell loot equals the original; Wowhead Phase 4 guides for 4 specs; gem tags; Phase 4 tank and DPS letters; package 5 scope (question 34); Icy Veins' remaining bosses (Kil'jaeden, Muru, Eredar Twins) not compared today.
+
+**Next (Day 52)**
+- Compare the remaining Sunwell bosses and Magisters' Terrace loot to the catalogue; recheck the hotfix page and Blizzard forums for PTR notes; with the holidays near, check for a Blizzard post about the launch-day schedule.
+
+## Sources (Day 51)
+
+- Blizzard hotfixes (newest section 2026-12-21, no TBC entries): https://worldofwarcraft.blizzard.com/news/24315749
+- Warcraft Tavern, Fury of the Sunwell Releases January 14 (2026-12-03): https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-releases-january-14-for-tbc-anniversary/
+- Icy Veins, Sunwell Plateau Loot Priority Guide (updated 2026-01-12, original-game Phase 5): https://www.icy-veins.com/tbc-classic/sunwell-plateau-loot-priority-guide
