@@ -12,7 +12,7 @@ owner says go.** The goal is to be completely sure of the data, the scope and th
 
 ## Go/no-go summary (Day 14, 2026-11-16; kept current by later runs)
 
-**Day 51 (2026-12-23): a second outlet now agrees on Sunwell loot. Icy Veins' Sunwell loot page (last updated 2026-01-12, written for the original-game Phase 5, not marked Anniversary) lists 21 gear names for Kalecgos, Brutallus and Felmyst; all 18 gear pieces among them are in the catalogue (the three-per-boss Forgotten Conqueror/Protector/Vanquisher tokens are not gear and are not in it, as expected). Blizzard's hotfix page still has no TBC entry (newest section 12-21). The Tavern Sunwell date post (12-03) mentions no PTR, patch number or class change. Sunwell PTR notes: still none found. Launch is 22 days away. Verdicts unchanged.** **Day 50 (2026-12-22): Sunwell's loot is already in the app. All 81 item names on Warcraft Tavern's Sunwell Plateau loot page (one outlet) are in the catalogue, every one tagged phase 5, so the Sunwell gear data is a source-and-ranking job, not a missing-items job. Blizzard's hotfix page now has a 12-21 section with no TBC entry. Still no Sunwell PTR notes. A Tavern "Sunwell PTR ends tonight" article found today is from April 2022 (patch 2.5.4), not this PTR. Verdicts unchanged.** **Day 49 (2026-12-21): a build-number conflict, no new gameplay facts. Blizzard's own Fury of the Sunwell post (read, stored copy of 12-18) confirms 2027-01-14, 3 PM Pacific, no attunement and no class or item changes mentioned. warcraft.wiki.gg lists patch 2.5.6 as a service-systems patch released 2026-07-07 with no gameplay impact, while Warcraft Tavern quotes Blizzard calling the Sunwell PTR "2.5.6". Both cannot describe the same build, so the 2.5.6 label is unreliable and the Sunwell PTR changes are still unknown. Verdicts unchanged.** **Day 48 (2026-12-20): one new fact. One outlet (kami-labs.fr, 12-17, quoting a Blizzard post) says the Sunwell raid itself is open on the 2.5.6 PTR only for a test window, 2026-12-18 12:00 PST to about 12-21; nothing about class or item changes. Verdicts unchanged.** **Short answer (Day 47, 2026-12-19): the owner answered the blocking questions on 2026-12-18 (see "Owner's answers of 2026-12-18" below), so the data packages 4, 6 and 7 are now GO once the owner has saved the Wowhead pages. Track A is built, and its two small gaps were closed on 12-18. Packages 5 and 8 are still waiting. The Sunwell test realm (PTR) opened on 2026-12-15 and no patch notes for it have been read (Day 47: searched again, none found).**
+**Day 52 (2026-12-24): Magisters' Terrace loot is in the catalogue too. 50 of the 51 item names on two outlets' Magisters' Terrace pages are in the catalogue, all tagged phase 5; the one gap is Orb of the Sin'dorei (a Heroic drop on every boss). Together with Day 50 and 51, the Sunwell raid, the dungeon and the Shattered Sun gear are therefore almost all catalogued already: Phase 5 is a source, ranking and ceiling job. Blizzard's hotfix page is unchanged (newest section 12-21, no TBC entry). The Sunwell PTR is dated 2026-12-15 by Warcraft Tavern (quoting Blizzard's "2.5.6 PTR"); still no development notes with class or item changes. Launch is 21 days away. Verdicts unchanged.** **Day 51 (2026-12-23): a second outlet now agrees on Sunwell loot. Icy Veins' Sunwell loot page (last updated 2026-01-12, written for the original-game Phase 5, not marked Anniversary) lists 21 gear names for Kalecgos, Brutallus and Felmyst; all 18 gear pieces among them are in the catalogue (the three-per-boss Forgotten Conqueror/Protector/Vanquisher tokens are not gear and are not in it, as expected). Blizzard's hotfix page still has no TBC entry (newest section 12-21). The Tavern Sunwell date post (12-03) mentions no PTR, patch number or class change. Sunwell PTR notes: still none found. Launch is 22 days away. Verdicts unchanged.** **Day 50 (2026-12-22): Sunwell's loot is already in the app. All 81 item names on Warcraft Tavern's Sunwell Plateau loot page (one outlet) are in the catalogue, every one tagged phase 5, so the Sunwell gear data is a source-and-ranking job, not a missing-items job. Blizzard's hotfix page now has a 12-21 section with no TBC entry. Still no Sunwell PTR notes. A Tavern "Sunwell PTR ends tonight" article found today is from April 2022 (patch 2.5.4), not this PTR. Verdicts unchanged.** **Day 49 (2026-12-21): a build-number conflict, no new gameplay facts. Blizzard's own Fury of the Sunwell post (read, stored copy of 12-18) confirms 2027-01-14, 3 PM Pacific, no attunement and no class or item changes mentioned. warcraft.wiki.gg lists patch 2.5.6 as a service-systems patch released 2026-07-07 with no gameplay impact, while Warcraft Tavern quotes Blizzard calling the Sunwell PTR "2.5.6". Both cannot describe the same build, so the 2.5.6 label is unreliable and the Sunwell PTR changes are still unknown. Verdicts unchanged.** **Day 48 (2026-12-20): one new fact. One outlet (kami-labs.fr, 12-17, quoting a Blizzard post) says the Sunwell raid itself is open on the 2.5.6 PTR only for a test window, 2026-12-18 12:00 PST to about 12-21; nothing about class or item changes. Verdicts unchanged.** **Short answer (Day 47, 2026-12-19): the owner answered the blocking questions on 2026-12-18 (see "Owner's answers of 2026-12-18" below), so the data packages 4, 6 and 7 are now GO once the owner has saved the Wowhead pages. Track A is built, and its two small gaps were closed on 12-18. Packages 5 and 8 are still waiting. The Sunwell test realm (PTR) opened on 2026-12-15 and no patch notes for it have been read (Day 47: searched again, none found).**
 
 | Part of the job | Verdict | Why |
 | --- | --- | --- |
@@ -1146,6 +1146,21 @@ Some of this text describes data that really is Phase 2 (logs, simulator referen
 - The app's Phase 5 would be mostly a ceiling and ranking change, which fits question 4 (plan the model so Sunwell slots in).
 
 **Catalogue count correction.** The file now has 4,489 items. Phase counts are 0: 179, 1: 2,677, 2: 437, 3: 540, 4: 137, 5: 519. Earlier days quoted 4,505 (phase 1: 2,691; untagged: 181). The difference is 14 phase-1 and 2 untagged items, and the file's history shows the 2026-12-21 commit "Offer each class only what it can wear" as the latest change. The cause of the 16 was not traced.
+
+### Day 52 additions: Magisters' Terrace loot against the catalogue (2026-12-24)
+
+**What was read.** Two loot lists for Magisters' Terrace: warcraft.wiki.gg's "Magisters' Terrace loot" (stored copy of 2026-10-09; original-game data, not Anniversary) and Icy Veins' dungeon guide (last changelog entry 2022-05-12; the guide never says Anniversary). Blizzard's own Sunwell post (stored copy of 12-18) names the four bosses (Selin Fireheart, Vexallus, Priestess Delrissa, Kael'thas Sunstrider) and says Normal and Heroic, and nothing about loot. Names were matched to `src/domain/gear/itemCatalogue.json` by script (read-only, punctuation ignored).
+
+**Result.** 51 distinct names (every gear piece, ring, trinket and weapon on the union of both lists). **50 are in the catalogue, all tagged phase 5.** The one missing name is **Orb of the Sin'dorei**, which both outlets list as a Heroic drop from every boss. The pet, mount and enchant formulas were left out of the count because they are not gear.
+
+**Where the two outlets disagree.**
+- Icy Veins lists Distracting Blades (Selin, Heroic) and Nightstrike (Delrissa, Normal); the wiki list has neither. Both names are in the catalogue.
+- The wiki list has a Kael'thas Heroic Netherforce Chestplate and Orb on "all bosses, Heroic" in a shared row; Icy Veins puts the Orb under each boss. Same item, different layout.
+
+**What it means.**
+- Magisters' Terrace is a source-link and ranking job like the Sunwell raid, with one small data gap (the Orb). Nothing here shows whether Anniversary drops equal the original game; both outlets are original-game data.
+- Heroic Magisters' Terrace also drops Badges of Justice, so the badge vendor on the Isle of Quel'Danas (Blizzard: "epic gear and gems", unlocked as the realm reinforces the staging area) still has no item list read.
+- Whether Orb of the Sin'dorei was left out on purpose (for example, the catalogue skips an item type) is not known; it is not traced.
 
 ### Day 45 additions: Shattered Sun rewards against the catalogue (2026-12-17)
 
@@ -2999,3 +3014,35 @@ Newest entry last. Each run appends; never rewrite earlier entries (correct them
 - Blizzard hotfixes (newest section 2026-12-21, no TBC entries): https://worldofwarcraft.blizzard.com/news/24315749
 - Warcraft Tavern, Fury of the Sunwell Releases January 14 (2026-12-03): https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-releases-january-14-for-tbc-anniversary/
 - Icy Veins, Sunwell Plateau Loot Priority Guide (updated 2026-01-12, original-game Phase 5): https://www.icy-veins.com/tbc-classic/sunwell-plateau-loot-priority-guide
+
+### Day 52: 2026-12-24
+
+**Done**
+- Reset to `origin/main` (`ec64642`). `add_repo` and `register_repo_root` were not offered; the existing clone was used. Only this file changed.
+- Rechecked the Blizzard hotfix page, searched for Sunwell PTR notes and the launch plan, read Warcraft Tavern's PTR article, Blizzard's Sunwell post, Blizzard Watch's and Icy Veins' Sunwell pieces again, and matched two Magisters' Terrace loot lists to the catalogue (read-only).
+
+**Learned**
+- Blizzard hotfix page (post 24315749): newest section still 2026-12-21, no Burning Crusade entry. Nothing dated 12-22 to 12-24.
+- Warcraft Tavern, "Fury of the Sunwell Content is Now Available on the TBC Anniversary PTR", is dated **2026-12-15**: Blizzard "opened the 2.5.6 PTR" for Isle of Quel'Danas with its dailies, the Shattered Sun Offensive and the Sunwell Plateau raid. It names no test window, no Magisters' Terrace and no class or item changes. This fits Day 44 (PTR opened 12-15) and Day 48's single-outlet claim that the raid opened for testing 12-18 (the article may describe the same PTR before the raid was turned on; not settled).
+- Blizzard forum thread "The Burning Crusade Classic Anniversary PTR Development Notes" (us.forums.blizzard.com/en/wow/t/2201610) is the **2.5.5 PTR** thread (heroic dungeon nerf reverted on the PTR, Gruul and Magtheridon test 12-12 to 12-15, arena dampening). It has no Sunwell content. A stored copy; no dates on the page. Do not mistake it for Sunwell notes.
+- Blizzard's Sunwell post (12-03): Magisters' Terrace bosses named; Season 4 starts 01-19 after maintenance; Season 3 ends 01-04; Season 4 shoulders need 2000 rating and weapons 1700 to buy; Guardian's Boots, Rings and Bracers have no requirement; unspent Arena Points convert to Honor at 1:10. Blizzard Watch (12-03) and Icy Veins repeat this with no class change.
+- Magisters' Terrace loot: 50 of 51 names are in the catalogue, all phase 5 (see "Day 52 additions"). Orb of the Sin'dorei is not.
+
+**Corrections**
+- None found. Day 51 said Next was to check Magisters' Terrace; that is now done for names only. The remaining Sunwell bosses were not compared today (Day 50's Tavern read already covered all six bosses, 81 names).
+
+**Still unsure**
+- Real PTR build number and any class or item changes; whether the Sunwell PTR raid test window was 12-18; whether Anniversary loot equals the original; the Isle of Quel'Danas badge vendor's item list; why Orb of the Sin'dorei is absent; Wowhead Phase 4 guides for 4 specs; gem tags; Phase 4 tank and DPS letters; package 5 scope (question 34).
+
+**Next (Day 53)**
+- Look for a Wowhead Anniversary read of the Quel'Danas badge vendor; recheck the hotfix page and Blizzard forums (a post-holiday notes thread is likely); check whether Orb of the Sin'dorei is an item type the catalogue skips on purpose; refresh the go/no-go line (launch 21 days away).
+
+## Sources (Day 52)
+
+- Blizzard hotfixes (newest section 2026-12-21, no TBC entries): https://worldofwarcraft.blizzard.com/news/24315749
+- Warcraft Tavern, Fury of the Sunwell Content on the TBC Anniversary PTR (2026-12-15): https://www.warcrafttavern.com/tbc/news/fury-of-the-sunwell-content-is-now-available-on-the-tbc-anniversary-ptr/
+- Blizzard, BCCA: Fury of the Sunwell Arrives January 14 (stored copy of 12-18): https://worldofwarcraft.blizzard.com/news/24316572
+- Blizzard Watch, realms move to Phase 4 on January 14, 2027 (2026-12-03): https://blizzardwatch.com/2026/12/03/the-burning-crusade-classic-anniversary-realms-move-to-phase-4-on-january-14-2027/
+- Icy Veins, Sunwell news (2026-12-03) and Magisters' Terrace guide (original-game, last change 2022): https://www.icy-veins.com/wow-classic/news/fury-of-the-sunwell-arrives-on-january-14th-all-the-details/ and https://www.icy-veins.com/tbc-classic/magisters-terrace-dungeon-guide
+- warcraft.wiki.gg, Magisters' Terrace loot (original game, stored copy of 2026-10-09): https://warcraft.wiki.gg/wiki/Magisters%27_Terrace_loot
+- Blizzard forums, TBC Anniversary PTR Development Notes (the 2.5.5 thread, not Sunwell): https://us.forums.blizzard.com/en/wow/t/2201610
