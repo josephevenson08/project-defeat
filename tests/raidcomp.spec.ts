@@ -201,7 +201,7 @@ test('on a phone, with the example seated: no sideways scroll and every control 
 
   const small = await page.evaluate(() =>
     [...document.querySelectorAll('.content button, .content input, .content select, .content summary')]
-      .filter((element) => (element as HTMLElement).offsetParent && element.getBoundingClientRect().height < 44)
+      .filter((element) => (element as HTMLElement).offsetParent && element.getBoundingClientRect().height < 43.99)
       .map((element) => `${(element.textContent?.trim() || element.getAttribute('aria-label') || element.tagName).slice(0, 24)} ${Math.round(element.getBoundingClientRect().height)}`),
   )
   expect(small, 'controls under 44px').toEqual([])

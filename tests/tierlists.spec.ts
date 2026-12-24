@@ -219,7 +219,7 @@ test('on a phone the tier lists fit, and every control is a 44px target', async 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${where}: no sideways scroll`).toBeLessThanOrEqual(0)
     const small = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>('.tier-view button, .tier-view input[type="checkbox"]')]
-        .filter((element) => element.offsetParent && element.getBoundingClientRect().height < 44)
+        .filter((element) => element.offsetParent && element.getBoundingClientRect().height < 43.99)
         .filter((element) => !(element instanceof HTMLInputElement) || !element.closest('label'))
         .map((element) => `${(element.textContent ?? '').trim().slice(0, 24)} ${Math.round(element.getBoundingClientRect().height)}`),
     )

@@ -310,7 +310,7 @@ test('on a phone Raids fits, and its controls are 44px targets', async ({ page }
       [...document.querySelectorAll<HTMLElement>('.raids-hero button, .raids-hero input, .raids-view button, .raids-view select, .raids-view summary')]
         // A button inside a sentence is an inline target, which the 44px rule exempts.
         .filter((element) => element.offsetParent && !element.classList.contains('link-button'))
-        .filter((element) => element.getBoundingClientRect().height < 44)
+        .filter((element) => element.getBoundingClientRect().height < 43.99)
         .map((element) => `${(element.textContent || element.getAttribute('aria-label') || element.tagName).trim().slice(0, 24)} ${Math.round(element.getBoundingClientRect().height)}`),
     )
     expect(small, `${where}: controls under 44px`).toEqual([])

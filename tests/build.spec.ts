@@ -155,7 +155,7 @@ test('on a phone: no sideways scroll, and every Build control is 44px', async ({
 
   const small = await page.evaluate(() =>
     [...document.querySelectorAll('.build-panel-shell button, .build-panel-shell input, .build-panel-shell textarea, .build-panel-shell summary')]
-      .filter((element) => (element as HTMLElement).offsetParent && element.getBoundingClientRect().height < 44)
+      .filter((element) => (element as HTMLElement).offsetParent && element.getBoundingClientRect().height < 43.99)
       .map((element) => `${(element.textContent?.trim() || element.getAttribute('aria-label') || element.tagName).slice(0, 24)} ${Math.round(element.getBoundingClientRect().height)}`),
   )
   expect(small, 'controls under 44px').toEqual([])

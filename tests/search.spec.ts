@@ -217,7 +217,7 @@ test('on a phone the button shares the wordmark’s row, the dialog fits, and a 
   const button = page.getByTestId('search-open')
   const box = (await button.boundingBox())!
   const brand = (await page.getByTestId('brand-home').boundingBox())!
-  expect(Math.min(box.width, box.height), 'a thumb-sized target').toBeGreaterThanOrEqual(44)
+  expect(Math.min(box.width, box.height), 'a thumb-sized target').toBeGreaterThanOrEqual(43.99)
   expect(Math.abs(box.y - brand.y)).toBeLessThan(12)
   await expect(button).toHaveAccessibleName('Search')
 
@@ -226,7 +226,7 @@ test('on a phone the button shares the wordmark’s row, the dialog fits, and a 
   const frame = (await dialog(page).boundingBox())!
   expect(frame.x).toBeGreaterThanOrEqual(0)
   expect(frame.x + frame.width).toBeLessThanOrEqual(375)
-  expect((await active(page).boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  expect((await active(page).boundingBox())!.height).toBeGreaterThanOrEqual(43.99)
   await active(page).click()
 
   await expect(page.getByRole('complementary', { name: 'Shadow Priest' })).toBeInViewport()

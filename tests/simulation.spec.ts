@@ -228,9 +228,10 @@ test('on a phone: no sideways scroll, every control 44px, and the stat bars keep
   })
   expect(moved, 'scrolls sideways').toBe(0)
 
+  // 43.99 here and in the other files: a 44px button at a fractional position can measure 43.99976.
   const small = await page.evaluate(() =>
     [...document.querySelectorAll('.content button, .content a')]
-      .filter((element) => (element as HTMLElement).offsetParent && element.getBoundingClientRect().height < 44)
+      .filter((element) => (element as HTMLElement).offsetParent && element.getBoundingClientRect().height < 43.99)
       .map((element) => `${element.textContent?.trim().slice(0, 24)} ${Math.round(element.getBoundingClientRect().height)}`),
   )
   expect(small, 'controls under 44px').toEqual([])

@@ -258,7 +258,7 @@ test('on a phone the Professions tab fits, and its controls are 44px targets', a
     await page.getByTestId(`view-${view}`).click()
     const short = await page.evaluate(() =>
       [...document.querySelectorAll('.professions-panel-shell :is(button, input, select, summary)')]
-        .filter((element) => (element as HTMLElement).offsetParent && element.getBoundingClientRect().height < 44)
+        .filter((element) => (element as HTMLElement).offsetParent && element.getBoundingClientRect().height < 43.99)
         .map((element) => `${(element.textContent || element.getAttribute('aria-label') || element.tagName).trim().slice(0, 24)} ${Math.round(element.getBoundingClientRect().height)}`),
     )
     expect(short, `${view}: controls under 44px`).toEqual([])
