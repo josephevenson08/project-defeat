@@ -720,3 +720,13 @@ worst place there is. That is right for a green ring nobody ranks. It is wrong f
 the list was written, and the owner's own character wears eight of those: the app told them to replace Phase 3
 weapons with Phase 2 ones. **An absence needs a reason before it means anything.** Older and unranked is a
 judgement; newer is a gap in the source, and the app now says which.
+
+## A fact about the live game has a date on it
+
+Recorded 2026-12-24, from checking the attunement chains for the Discord bot.
+
+The app is set in Phase 2, and its attunement chains were right for Phase 2. The game is two updates past
+that, and two of the three chains have not been needed since August. Nothing in the data was false, and the
+page still would have sent someone to do thirty quests for nothing. **What was true and what is true now are
+two fields, not one**, so each chain says both, with the day it was checked and what against. Where nobody has
+said, as for Karazhan's door, that is the answer.

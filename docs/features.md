@@ -74,7 +74,8 @@ behind every claim of its that quotes a number.
   which puts that spec's picks first with their rank on its Wowhead Phase 2 list (your spec by
   default once you have made a character). "The fight" holds the mechanics and per-role callouts;
   "About the raid" holds the facts, the way in and the step-by-step attunement chains for Karazhan,
-  Serpentshrine Cavern and Tempest Keep. **"For my raid"** shows who in the raid you saved on Raid
+  Serpentshrine Cavern and Tempest Keep, each with whether it is still needed today and what it was
+  checked against. **"For my raid"** shows who in the raid you saved on Raid
   Composition (or a clearly labelled example raid until you have one) wants each drop, most wanted
   first, a drop three or more raiders rank first marked contested, and a tier token counted through
   the set pieces it buys; press a raider for their wishlist. **A search** finds any drop across all

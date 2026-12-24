@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/raids/raidTypes.ts
-lines: 122
+lines: 130
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.raids.raidTypes
 
-`src/domain/raids/raidTypes.ts` · **domain** layer · 122 lines
+`src/domain/raids/raidTypes.ts` · **domain** layer · 130 lines
 
 _No doc comment at the top of this file._
 

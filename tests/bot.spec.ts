@@ -8,7 +8,7 @@ import { decodeBuildFromLink, readShareValue } from '../src/domain/builds/shareL
 import type { TbcClass, TbcSpec } from '../src/domain/character/characterTypes'
 import { getItemById } from '../src/domain/gear/itemCatalogue'
 import { gatheringNodes, professionsWithGatheringGuides, readFarmLink } from '../src/domain/professions'
-import { sampleRaids } from '../src/domain/raids'
+import { sampleAttunements, sampleRaids } from '../src/domain/raids'
 import { searchIndex } from '../src/domain/search'
 
 /*
@@ -76,6 +76,32 @@ test('/loot shows a raid as a table, and a boss in full', async () => {
   expect(prince).toMatch(/Gorehowl +Main Hand/)
   expect(prince).toMatch(/Helm of the Fallen Hero +Tier token/)
   expect((await ask('loot', 'gruul')).lines.slice(1)).toEqual(["- Gruul's Lair", '- Gruul the Dragonkiller'])
+})
+
+test('/attune says first whether you still need it, then the steps, in the order the app has them', async () => {
+  // Blizzard ended these two, so nobody is told to go and get ready for them.
+  for (const [typed, heading, quest] of [
+    ['ssc', 'Serpentshrine Cavern Attunement', "The Cudgel of Kar'desh"],
+    ['the eye', 'Tempest Keep Attunement', 'Trial of the Naaru: Mercy'],
+  ]) {
+    const reply = await ask('attune', typed)
+    expect(reply.heading).toBe(heading)
+    expect(reply.lines[0]).toBe("You don't need it any more: Blizzard ended it on August 27, 2026.")
+    expect(reply.lines.join('\n')).toContain(quest)
+    expect(reply.lines).not.toContain('Before you start:')
+    expect(reply.notes!.join(' ')).toMatch(/Last checked 2026-12-24\. Source: \[Blizzard.*us\.forums\.blizzard\.com/)
+  }
+  // Karazhan is not settled, and says so rather than picking a side.
+  const kara = await ask('attune', 'kara')
+  expect(kara.lines[0]).toMatch(/^You may still need it/)
+  expect(kara.lines).toContain('Before you start:')
+  expect(kara.lines.filter((line) => /^\d\. /.test(line))).toEqual(sampleAttunements[0].steps.map((step) => `${step.order}. ${step.questName}`))
+  expect(kara.lines).toContain('   Collect 10 Ghostly Essence')
+
+  // Picked up and handed in under one name: the last step is not the first one again.
+  expect((await ask('attune', 'ssc')).lines).toContain("4. Turn in to Skar'this")
+  expect((await ask('attune', 'gruul')).lines).toEqual(['None. Any level 70 can walk in.'])
+  expect(await ask('attune', 'nowhere')).toMatchObject({ quiet: true })
 })
 
 test('/farm answers by skill, by profession and by ore or herb, in the words players use', async () => {
@@ -248,7 +274,7 @@ test('everything that can be asked gets an answer that fits in a Discord message
     if (reply.quiet || content.length > MESSAGE_LIMIT || /undefined|NaN|: \n|\+\d+ more lines/.test(content)) wrong.push(`/farm ${typed}: ${content}`)
     if (!readFarmLink(new URL(embeds[0].url).hash)) wrong.push(`/farm ${typed} links to ${embeds[0].url}`)
   }
-  const groups: Record<string, string[]> = { bis: ['spec'], whodrops: ['item'], loot: ['raid', 'boss'] }
+  const groups: Record<string, string[]> = { bis: ['spec'], whodrops: ['item'], loot: ['raid', 'boss'], attune: ['raid'] }
   let asked = 0
   for (const [command, kinds] of Object.entries(groups)) {
     for (const entry of searchIndex().filter(({ group }) => kinds.includes(group))) {

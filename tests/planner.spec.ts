@@ -2076,11 +2076,31 @@ test('every attunement step says where it happens and cites what it was read fro
   }
 
   /*
-   * And it stays flagged. Two things these sources do not settle: the level the chain requires, and
-   * when Anniversary realms dropped it (secondary sources say Phase 3; no Blizzard text names Karazhan).
+   * And it stays flagged: no Blizzard text read says whether Karazhan still needs its key today. The other
+   * two are settled, by Blizzard's own words, so a flag and an unsettled `today` always go together.
    */
   expect(karazhan.needsVerification, 'sourced is not the same as verified').toBe(true)
   expect(karazhan.notes ?? '').toMatch(/Wowhead/)
+  for (const chain of sampleAttunements) {
+    expect(chain.today.needed, chain.name).toBe(chain.needsVerification ? 'unclear' : 'no')
+    expect(chain.checkedAt, chain.name).toMatch(/^2026-\d\d-\d\d$/)
+    expect(chain.sources.length, chain.name).toBeGreaterThan(1)
+    for (const { url } of chain.sources) expect(url).toMatch(/^https:\/\/[^/]*(blizzard\.com|warcraft\.wiki\.gg|warcrafttavern\.com)\//)
+    if (chain.today.needed === 'no') expect(chain.sources[0].url, chain.name).toContain('forums.blizzard.com')
+  }
+
+  /*
+   * Three things re-reading the sources on 2026-12-24 corrected. The title is "Champion of the Naaru" and
+   * takes both chains; the Arcatraz key's shards are in The Mechanar and The Botanica, and its chain never
+   * enters The Shattered Halls or The Steamvault; and the Mercy timer starts at the gauntlet, not the door.
+   */
+  const [ssc, tk] = ['serpentshrine-cavern', 'tempest-keep'].map((raidId) => getAttunementChainForRaid(raidId)!)
+  for (const chain of [ssc, tk]) expect(chain.reward).toContain('Champion of the Naaru')
+  expect(JSON.stringify([tk.steps, tk.reward])).not.toContain("Hand of A'dal")
+  const arcatraz = tk.prerequisites.find((each) => each.includes('Key to the Arcatraz'))!
+  expect(arcatraz).toMatch(/Mechanar and The Botanica/)
+  expect(arcatraz).not.toMatch(/Shattered Halls|Steamvault/)
+  expect(tk.steps[1].requirement).toMatch(/after Grand Warlock Nethekurse/)
 })
 
 test('Al’ar’s agility drops are tagged for the specs that rank them, and Tempest Keep’s heroic keys need Revered', () => {

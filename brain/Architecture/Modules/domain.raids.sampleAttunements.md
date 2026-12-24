@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/raids/sampleAttunements.ts
-lines: 251
+lines: 299
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.raids.sampleAttunements
 
-`src/domain/raids/sampleAttunements.ts` · **domain** layer · 251 lines
+`src/domain/raids/sampleAttunements.ts` · **domain** layer · 299 lines
 
 From the top of the file:
 
@@ -27,9 +27,13 @@ From the top of the file:
 > open to any level 70 raid, which is why they are where a fresh 25-player group starts.
 > 
 > All three are required during Phase 2, the phase this app targets (2026-05-14 on Anniversary realms).
-> Blizzard staff confirmed that the SSC and TK attunements stopped being required when Phase 3 opened on
-> 2026-08-27; secondary sources say Karazhan's went at the same time, but no Blizzard text names it. On
+> Blizzard ended the SSC and TK attunements when Phase 3 opened on 2026-08-27 (Kaivax, 2026-08-24). No
+> Blizzard text read names Karazhan, and the sites that do disagree, so its `today` says so. On
 > Anniversary realms an attunement counts for every character on the Battle.net account.
+> 
+> Re-checked 2026-12-24 against Blizzard's own attunement post, Warcraft Wiki's quest pages and Warcraft
+> Tavern's guides. That corrected Tempest Keep's title (it said "Hand of A'dal"), the Arcatraz key's
+> chain (it named two dungeons the chain never enters) and how the Mercy timer starts.
 
 ## Exports
 

@@ -116,6 +116,14 @@ export type AttunementChain = {
   steps: readonly AttunementStep[]
   /** What completing the chain grants. */
   reward: string
+  /**
+   * Whether anyone on Anniversary realms still needs it, as of `checkedAt`. The app is set in Phase 2,
+   * when all three were required; the game has moved on, so this is said wherever a chain is.
+   */
+  today: { needed: 'no' | 'unclear'; line: string; detail: string }
+  /** The day the chain and `today` were last read against `sources`. */
+  checkedAt: string
+  sources: readonly { name: string; url: string }[]
   needsVerification?: boolean
   notes?: string
 }

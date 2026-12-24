@@ -1,8 +1,8 @@
 # Discord bot: plan
 
-**Status: `/bis`, `/whodrops`, `/loot`, `/farm` and `/import` are built and tested (2026-12-21); the bot has not signed in to
-Discord yet.** That needs the owner's bot token: [SETUP.md](SETUP.md) has the steps, and how to try the replies
-without Discord. `/attune` is not started. Written 2026-09-30.
+**Status: all six commands are built and tested (`/attune` on 2026-12-24, the rest on 2026-12-21); the bot has not signed in
+to Discord yet.** That needs the owner's bot token: [SETUP.md](SETUP.md) has the steps, and how to try the replies
+without Discord. Written 2026-09-30.
 
 A Discord bot that answers TBC Phase 2 questions in chat, using the same data as the Project Defeat
 website. It runs on the owner's Raspberry Pi. Players type a slash command and get a short text
@@ -119,13 +119,12 @@ Last checked: <date>
 ```
 
 - Data: `src/domain/raids/sampleAttunements.ts`.
-- **Keeping it up to date matters here.** All three chains are currently flagged
-  `needsVerification`, because it isn't confirmed whether Anniversary realms changed them (for
-  example, dropping attunements in a later patch the way earlier Classic runs did). Before this
-  command ships:
-  - Re-check each chain against Wowhead and one other guide, and clear or keep each flag.
-  - Show a "Last checked" date on every reply.
-  - While a flag is still set, add a line: *"Not yet confirmed for Anniversary realms."*
+- **Built 2026-12-24**, after re-checking every chain against Blizzard's own attunement post, Warcraft Wiki and
+  Warcraft Tavern. It opens with whether you still need the attunement, since that is the question now:
+  Blizzard ended Serpentshrine Cavern's and Tempest Keep's on 2026-08-27 (Kaivax, 2026-08-24), and no
+  Blizzard text read says what happened to Karazhan's, so that one answers "you may still need it".
+- Every reply shows the date it was last checked and links its first source. Change `today` and `checkedAt` in
+  the data file, and the site and the bot both follow.
 
 ### 4. `/loot <raid or boss>`
 
@@ -238,11 +237,11 @@ Open your character in Project Defeat: <link>
 
 ## Build order
 
-1. **Data fixes:** ~~weapon enchants~~ (done 2026-09-30), and re-check the attunements.
+1. ~~**Data fixes:** weapon enchants~~ (done 2026-09-30), ~~the attunements~~ (re-checked 2026-12-24).
 2. **Set up the bot:** ~~project skeleton~~ (done 2026-12-21), Discord app, running on the Pi, updating itself.
 3. ~~**`/bis`**~~ (done 2026-12-21)
 4. ~~**`/whodrops`** and **`/loot`**~~ (done 2026-12-21)
-5. **`/attune`**, once the attunement data is re-checked.
+5. ~~**`/attune`**~~ (done 2026-12-24)
 6. ~~**`/farm`**~~ (done 2026-12-21)
 7. **`/import`** ~~with Wowhead rankings first~~ (done 2026-12-21), then add more ranking sources.
 

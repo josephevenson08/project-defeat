@@ -1,7 +1,7 @@
 import { getAttunementChainForRaid, getBossesForRaid, raidDropCount, sampleAttunements, sampleRaids, type Raid } from '../../domain/raids'
 
 /**
- * The journal's first page: the raid's facts, how to get there, whether you can get in, the
+ * The journal's first page: the raid's facts, how to get there, whether you can get in then and now, the
  * attunement chain step by step, and which other raid's attunement passes through this one.
  */
 export function RaidAbout({ raid }: { raid: Raid }) {
@@ -45,6 +45,11 @@ export function RaidAbout({ raid }: { raid: Raid }) {
       <p>
         <strong>Can I get in?</strong> {raid.attunement}
       </p>
+      {chain && (
+        <p data-testid="attunement-today">
+          <strong>Still needed today?</strong> {chain.today.line} {chain.today.detail}
+        </p>
+      )}
       {feeds.length > 0 && (
         <p>
           <strong>Part of an attunement:</strong>{' '}
@@ -89,6 +94,18 @@ export function RaidAbout({ raid }: { raid: Raid }) {
           </ol>
           <p>
             <strong>Reward:</strong> {chain.reward}
+          </p>
+          <p data-testid="attunement-sources">
+            <strong>Checked {chain.checkedAt} against:</strong>{' '}
+            {chain.sources.map(({ name, url }, index) => (
+              <span key={url}>
+                {index > 0 && '; '}
+                <a href={url} target="_blank" rel="noreferrer noopener">
+                  {name}
+                </a>
+              </span>
+            ))}
+            .
           </p>
         </section>
       )}

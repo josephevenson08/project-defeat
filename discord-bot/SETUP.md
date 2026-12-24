@@ -20,6 +20,7 @@ npm run try --prefix discord-bot -- bis fury warrior
 npm run try --prefix discord-bot -- whodrops dragonspine
 npm run try --prefix discord-bot -- loot prince
 npm run try --prefix discord-bot -- farm mining 150
+npm run try --prefix discord-bot -- attune karazhan
 ```
 
 `/import` reads an export from a file here, since a terminal mangles its quotes. This one is a real character:

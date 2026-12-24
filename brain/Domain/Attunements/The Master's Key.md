@@ -9,14 +9,14 @@ tags: [brain/domain, domain/attunement]
 
 Unlocks [[Karazhan]] · 8 steps
 
-Eight quests that cross two continents and four dungeons, and the longest attunement in Phase 2 by some distance. The quest chain itself is not the expensive part — three of its steps need dungeon keys or attunements you must already hold, and the last one is a full Black Morass clear where an escort NPC has to survive eighteen waves.
+Eight quests that cross two continents and four dungeons. The quest chain itself is not the expensive part — three of its steps need dungeon keys or attunements you must already hold, and the last one is a full Black Morass clear where Medivh has to survive eighteen waves.
 
 ## Before you start
 
-- Level 70. Karazhan itself opens at 68, but the chain sends you through level-70 dungeons.
-- The Shadow Labyrinth Key, from Talon King Ikiss in Sethekk Halls — needed for the first fragment.
-- The Key to the Arcatraz, itself a quest chain, for the third fragment.
-- Attunement to the Black Morass (the Caverns of Time chain through Old Hillsbrad), for the final step.
+- Level 68 to start. The quests and their dungeons are level 70.
+- The Shadow Labyrinth Key, from Talon King Ikiss in Sethekk Halls, for the first fragment. One person in the group is enough, or a rogue with 350 Lockpicking.
+- The Key to the Arcatraz, itself a quest chain through Netherstorm, The Mechanar and The Botanica, for the third fragment. One person is enough, or a rogue with 350 Lockpicking. Everyone needs to fly to reach the door.
+- Access to The Black Morass, by finishing the Caverns of Time quests through Old Hillsbrad (Escape from Durnholde), for the final step.
 - A group for four level-70 dungeons: Shadow Labyrinth, The Steamvault, The Arcatraz and The Black Morass.
 
 ## Steps
@@ -38,7 +38,7 @@ Eight quests that cross two continents and four dungeons, and the longest attune
    Clear Shadow Labyrinth to Murmur and take the First Key Fragment from the arcane container in his chamber, then return to Khadgar.
 6. **Loot the remaining two fragments** — The Steamvault (Zangarmarsh) and The Arcatraz (Netherstorm) (Normal)
    _Quest: The Second and Third Fragments_
-   Take the Second Key Fragment from an arcane container in Coilfang Reservoir — The Steamvault, in the water by Hydromancer Thespia — and the Third from an arcane container in Tempest Keep, on the upper floor of The Arcatraz. Return both to Khadgar.
+   Take the Second Key Fragment from an arcane container in The Steamvault, in the pool just before Hydromancer Thespia's room, and the Third from an arcane container in The Arcatraz, in the right-hand corner of the first room past the staircase. Return both to Khadgar.
 7. **Have Medivh charge the key** — The Black Morass (Caverns of Time, Tanaris) (Normal)
    _Quest: The Master's Touch_
    Take the Restored Apprentice's Key into the Black Morass and defend Medivh through all eighteen waves. He enables the key when the portal closes.
@@ -48,7 +48,7 @@ Eight quests that cross two continents and four dungeons, and the longest attune
 
 ## Reward
 
-The Master's Key — permanent access to Karazhan, and the gate every later Phase 2 attunement is built on. On Anniversary realms it counts for every character on your account.
+The Master's Key — permanent access to Karazhan. Serpentshrine Cavern's attunement passes through here too, at Nightbane. On Anniversary realms it counts for every character on your account.
 
 Related: [[Attunement]]
 

@@ -1,6 +1,6 @@
 # Project Defeat — handoff
 
-**Started 2026-08-09, substantially rewritten 2026-08-15, current to 2026-12-22 (the port complete and live; the move to Phase 4 waits on Wowhead pages the owner saves by hand).** A self-contained brief for picking
+**Started 2026-08-09, substantially rewritten 2026-08-15, current to 2026-12-24 (the port complete and live; the move to Phase 4 waits on Wowhead pages the owner saves by hand).** A self-contained brief for picking
 this up in a fresh chat. If `git log` disagrees with this file, trust git.
 
 **Start here:** read "Where this is right now", directly below. It covers everything needed to continue. The port's
@@ -10,17 +10,18 @@ further down this file is the record of how earlier decisions were reached, newe
 
 ---
 
-## Where this is right now (2026-12-22 — READ THIS FIRST)
+## Where this is right now (2026-12-24 — READ THIS FIRST)
 
 ### For the next chat, in one paragraph
 
 **The app is finished and live for Phase 2; the open work is moving it to Phase 4, and that waits on saved Wowhead pages.** The redesign port is complete (see "Where this was on 2026-10-24" below). The plan is [`PLAN_FOR_CURRENT_ITERATION.md`](../../PLAN_FOR_CURRENT_ITERATION.md), kept current by a scheduled run each morning (Day 49 on 2026-12-21). **Track A** (packages 1 to 3: one phase module, room in the types, a catalogue spot-check) is built and merged into `main`. **Track B** (the new loot, rankings and tier lists) needs Wowhead's pages, and Wowhead refuses the ingest scripts, so the owner saves them by hand; they are in a ZIP on the owner's other computer, to be dropped in the owner's Downloads folder. While that waits, whole-app search (Ctrl K), a Discord bot and three Gear tab fixes were built; each has a section below. **Sunwell is dated 2027-01-14**, about three weeks out. **The owner has given standing permission to commit and push finished work**; pushing `main` redeploys the live site.
 
-### Next, in order (2026-12-22)
+### Next, in order (2026-12-24)
 
 1. **When the owner says the ZIP is here:** unpack it into a new, empty folder (it is downloaded data), move the pages into `tools/ingest/saved-pages/` (ignored by git: the pages are Wowhead's, never commit them), run `node tools/ingest/saved-pages.mjs` and report which of the 47 are missing. Then packages 7 (tier lists, keeping Phase 2's beside the new ones), 6 (Phase 4 guides) and 4 (raid loot); see "Track B" below.
 2. **The Discord bot needs the owner's token** in `discord-bot/.env` (never committed); `discord-bot/SETUP.md` has the steps. Signing in, the link card and the Raspberry Pi files are untested until then.
-3. The owner's open questions in the table below, and Cold Blood and Shadowstep.
+3. **Does Karazhan's door still need The Master's Key?** Only someone in the game can settle it. The answer goes in `today` in `sampleAttunements.ts`, and the site and the bot follow.
+4. The owner's open questions in the table below, and Cold Blood and Shadowstep.
 
 ### What the owner has to decide, in this order
 
@@ -43,6 +44,12 @@ The last item of the October UI plan (3.1), built while the saved Wowhead pages 
 - **It follows the phase by itself.** The raids come from `sampleRaids` and the items through `isWithinDefaultPhase`, so raising `CURRENT_PHASE` opens Phase 4 here too. Only a raid's letters that are not its initials are typed (`RAID_LETTERS`, "SSC"): add "BT" only if the initials rule misses it (it does not).
 - **Items give way to people and places** (`standing` in `searchEntries.ts`), or "vashj" leads with a quest item. The order is pinned in `tests/search.spec.ts`.
 
+### Attunements re-checked, and the bot's `/attune` (2026-12-24)
+
+- **All three chains were read again** against Blizzard's attunement post, Warcraft Wiki's quest pages and Warcraft Tavern. Corrected: Tempest Keep's title is "Champion of the Naaru", and needs Serpentshrine's chain too (it said "Hand of A'dal"); the Arcatraz key's chain runs through The Mechanar and The Botanica, not The Shattered Halls and The Steamvault; the Mercy timer starts at the gauntlet, and the axe comes from the Executioner; Karazhan's chain opens at 68; the Blackened Urn's dungeons are Heroic. "Every raider gets a signet" had no source and is gone.
+- **Each chain now has `today`, `checkedAt` and `sources`.** The app is set in Phase 2, when all three were required, and the game has moved on, so both the raid's About page and `/attune` say whether it is still needed. Serpentshrine and Tempest Keep: no, since 2026-08-27, from [Kaivax's post](https://us.forums.blizzard.com/en/wow/t/new-raids-open-at-300-pm-pdt-on-august-27/2340643/44). That settles what `PLAN_FOR_CURRENT_ITERATION.md` still lists as "Tavern summary only".
+- **Karazhan stays flagged.** One site says it opened with the others, another says its key is the one still needed, and Kaivax's posts in that thread never name it. A test keeps the flag and an "unclear" `today` together.
+
 ### Discord bot: `/bis`, `/whodrops`, `/loot`, `/farm`, `/import` (2026-12-21)
 
 Built while the ZIP of saved Wowhead pages waits on the owner's other computer. In `discord-bot/`, with its own `package.json` so the website never installs discord.js.
@@ -52,7 +59,7 @@ Built while the ZIP of saved Wowhead pages waits on the owner's other computer. 
 - **Not proven:** signing in, the build link as a card, and the Raspberry Pi files in `pi/`. They need the owner's token; `SETUP.md` has the steps.
 - **`/farm` ends in a link the site had to learn:** `#farm=mining-300` (`domain/professions/farmLink.ts`), read beside `#build=` in `App.tsx`, opens Professions on that skill and scrolls to the map through the same `arrival` step as Ctrl K. Khorium's 246 spawns in Hellfire are real data: 242 sit on Fel Iron's spots, so the guide's "every mining node in Hellfire is Fel Iron" now says so.
 - **`/import` is the Gear tab's checklist in a message** (`checkSlot`), except that it also puts each main-hand pick on before reading the off hand, so a one-hander opens it. It found two faults in `addonImport.ts`, both fixed: "constructor" passed as a race, and a broken gear entry threw.
-- **Next:** `/attune` waits on re-checking three chains against a source. `/import` can take a second ranking source once one's terms are checked.
+- **Next:** `/import` can take a second ranking source once one's terms are checked.
 
 ### Two weak rings or trinkets (2026-12-22)
 
@@ -119,9 +126,9 @@ The Gear and Ranked Gear tabs offered Phase 2's best as an upgrade on Phase 3 ge
 - **Reissued holiday items are a real gap in *today's* app, not only in the Phase 4 work** (question 31, Days 38 to 40). The Anniversary reissued Brewfest, Midsummer (Ahune) and now Hallow's End rewards under **new item ids at new item levels** — for example the Horseman's Signet Ring at 281911 and The Horseman's Blade at 281923, both item level 141 — and the app holds only the old records. The Ahune items date from the Phase 2 period, so a player wearing one today is wearing something the catalogue cannot name.
   - **This was found independently once before.** On 2026-09-28 the first real in-game export, from the owner's own shaman, carried trinket **281739 — Empty Mug of Direbrew** — and the import reported it as not in the catalogue. The planning run reached the same item from the other direction. Two routes to one gap is the strongest evidence in the plan for answering question 31.
 
-### The suite (2026-12-22)
+### The suite (2026-12-24)
 
-**469 of 469 pass** (Edge, 4 workers, about 7.5 minutes). Two things a fresh checkout can hit: if `three` fails to resolve after a pull, run `npm install`; and `tests/scene.spec.ts` can lose its 15-second wait on a software renderer (SwiftShader) while other tests share the machine, which is not a code fault.
+**470 tests** (Edge, 4 workers, 4.5 to 8 minutes depending on what else is running). The last full run was 469 of 470; the one failure was the test's own rounding, fixed and rerun since: a 44px button at a fractional position can measure 43.99976, so the nine 44px checks now ask for 43.99. Two things a fresh checkout can hit: if `three` fails to resolve after a pull, run `npm install`; and `tests/scene.spec.ts` can lose its 15-second wait on a software renderer (SwiftShader) while other tests share the machine, which is not a code fault.
 
 ### Housekeeping
 

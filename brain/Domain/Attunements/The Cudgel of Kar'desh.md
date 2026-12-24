@@ -16,7 +16,7 @@ A short chain by TBC standards — two raid items and a walk back to a heroic du
 - Level 70.
 - Revered with Cenarion Expedition, for the Reservoir Key that opens the Heroic Coilfang dungeons. On Anniversary realms the key is shared across your account: once one character is Revered, the others buy it at Friendly.
 - A raid group able to kill Gruul the Dragonkiller (25-player).
-- A Karazhan group with someone who holds the Blackened Urn, which requires Honored with The Violet Eye and the Medivh's Journal quest chain.
+- A Karazhan group with someone who holds the Blackened Urn, which requires Honored with The Violet Eye and the Medivh's Journal quest chain. One person holding it is enough.
 
 ## Steps
 
@@ -24,7 +24,7 @@ A short chain by TBC standards — two raid items and a walk back to a heroic du
    _Quest: The Cudgel of Kar'desh_
    Clear Heroic The Slave Pens as far as Mennu the Betrayer, then talk to the caged naga Skar'this the Heretic just past him and accept the quest.
 2. **Loot the Earthen Signet** — Gruul's Lair (Blade's Edge Mountains) (Raid)
-   Kill Gruul the Dragonkiller and loot the Earthen Signet from his corpse. It is a guaranteed drop, and every eligible raider gets one.
+   With the quest in your log, kill Gruul the Dragonkiller and loot the Earthen Signet from his corpse. Gruul and Nightbane can be done in either order.
 3. **Loot the Blazing Signet** — Karazhan (Deadwind Pass) (Raid)
    Summon Nightbane on Medivh's Terrace with the Blackened Urn and kill him, then loot the Blazing Signet. Nightbane is optional content, so most groups schedule this deliberately rather than stumbling into it.
 4. **Turn in to Skar'this** — The Slave Pens, Coilfang Reservoir (Zangarmarsh) (Heroic)
@@ -33,7 +33,7 @@ A short chain by TBC standards — two raid items and a walk back to a heroic du
 
 ## Reward
 
-The Mark of Vashj — permanent access to Serpentshrine Cavern. On Anniversary realms it counts for every character on your account.
+The Mark of Vashj — permanent access to Serpentshrine Cavern. With Tempest Keep's attunement done as well, the title "Champion of the Naaru". On Anniversary realms it counts for every character on your account.
 
 Related: [[Attunement]]
 

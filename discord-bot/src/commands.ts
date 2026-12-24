@@ -1,4 +1,5 @@
 import { suggest, type Suggestion } from './find'
+import { attune } from './replies/attune'
 import { bis } from './replies/bis'
 import { farm, suggestFarm } from './replies/farm'
 import { importCharacter } from './replies/import'
@@ -41,6 +42,12 @@ export const commands: readonly Command[] = [
     description: 'What a raid or one boss drops',
     option: { name: 'from', description: 'A raid or a boss, like Karazhan, SSC or Prince', suggest: (text) => suggest(text, ['raid', 'boss']) },
     reply: loot,
+  },
+  {
+    name: 'attune',
+    description: 'Whether a raid still needs an attunement, and the steps',
+    option: { name: 'raid', description: 'A raid, like Karazhan, SSC or TK', suggest: (text) => suggest(text, ['raid']) },
+    reply: attune,
   },
   {
     name: 'farm',

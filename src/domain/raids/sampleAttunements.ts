@@ -15,22 +15,36 @@ import type { AttunementChain } from './raidTypes'
  * open to any level 70 raid, which is why they are where a fresh 25-player group starts.
  *
  * All three are required during Phase 2, the phase this app targets (2026-05-14 on Anniversary realms).
- * Blizzard staff confirmed that the SSC and TK attunements stopped being required when Phase 3 opened on
- * 2026-08-27; secondary sources say Karazhan's went at the same time, but no Blizzard text names it. On
+ * Blizzard ended the SSC and TK attunements when Phase 3 opened on 2026-08-27 (Kaivax, 2026-08-24). No
+ * Blizzard text read names Karazhan, and the sites that do disagree, so its `today` says so. On
  * Anniversary realms an attunement counts for every character on the Battle.net account.
+ *
+ * Re-checked 2026-12-24 against Blizzard's own attunement post, Warcraft Wiki's quest pages and Warcraft
+ * Tavern's guides. That corrected Tempest Keep's title (it said "Hand of A'dal"), the Arcatraz key's
+ * chain (it named two dungeons the chain never enters) and how the Mercy timer starts.
  */
+
+const BLIZZARD_GUIDE = {
+  name: 'Blizzard, "Get Attuned and Face the Overlords of Outland"',
+  url: 'https://news.blizzard.com/en-us/article/23716331/get-attuned-and-face-the-overlords-of-outland',
+}
+const BLIZZARD_REMOVAL = {
+  name: "Blizzard's Kaivax on the forums, 2026-08-24",
+  url: 'https://us.forums.blizzard.com/en/wow/t/new-raids-open-at-300-pm-pdt-on-august-27/2340643/44',
+}
+
 export const sampleAttunements: readonly AttunementChain[] = [
   {
     id: 'karazhan-attunement',
     raidId: 'karazhan',
     name: "The Master's Key",
     summary:
-      "Eight quests that cross two continents and four dungeons, and the longest attunement in Phase 2 by some distance. The quest chain itself is not the expensive part — three of its steps need dungeon keys or attunements you must already hold, and the last one is a full Black Morass clear where an escort NPC has to survive eighteen waves.",
+      "Eight quests that cross two continents and four dungeons. The quest chain itself is not the expensive part — three of its steps need dungeon keys or attunements you must already hold, and the last one is a full Black Morass clear where Medivh has to survive eighteen waves.",
     prerequisites: [
-      'Level 70. Karazhan itself opens at 68, but the chain sends you through level-70 dungeons.',
-      'The Shadow Labyrinth Key, from Talon King Ikiss in Sethekk Halls — needed for the first fragment.',
-      'The Key to the Arcatraz, itself a quest chain, for the third fragment.',
-      'Attunement to the Black Morass (the Caverns of Time chain through Old Hillsbrad), for the final step.',
+      'Level 68 to start. The quests and their dungeons are level 70.',
+      'The Shadow Labyrinth Key, from Talon King Ikiss in Sethekk Halls, for the first fragment. One person in the group is enough, or a rogue with 350 Lockpicking.',
+      'The Key to the Arcatraz, itself a quest chain through Netherstorm, The Mechanar and The Botanica, for the third fragment. One person is enough, or a rogue with 350 Lockpicking. Everyone needs to fly to reach the door.',
+      'Access to The Black Morass, by finishing the Caverns of Time quests through Old Hillsbrad (Escape from Durnholde), for the final step.',
       'A group for four level-70 dungeons: Shadow Labyrinth, The Steamvault, The Arcatraz and The Black Morass.',
     ],
     steps: [
@@ -42,7 +56,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
           "Accept from Archmage Alturus at the foot of Karazhan's steps, then use the Violet Scrying Crystal at the Underground Well and the Underground Pond in the Master's Cellar and return to him.",
         location: 'Deadwind Pass',
         difficulty: 'Outdoor',
-        notes: 'Wowhead quest 9824. Given alongside Restless Activity, and the cellar is the same trip, so they are done together rather than in sequence.',
+        notes: 'Wowhead quest 9824. Given alongside Restless Activity, and the cellar is the same trip, so they are done together rather than in sequence. Blizzard\'s own guide starts one step earlier, with Apprentice Tasserel in Shattrath\'s Lower City, who sends you to Alturus.',
       },
       {
         order: 2,
@@ -87,7 +101,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
         questName: 'The Second and Third Fragments',
         title: 'Loot the remaining two fragments',
         requirement:
-          'Take the Second Key Fragment from an arcane container in Coilfang Reservoir — The Steamvault, in the water by Hydromancer Thespia — and the Third from an arcane container in Tempest Keep, on the upper floor of The Arcatraz. Return both to Khadgar.',
+          "Take the Second Key Fragment from an arcane container in The Steamvault, in the pool just before Hydromancer Thespia's room, and the Third from an arcane container in The Arcatraz, in the right-hand corner of the first room past the staircase. Return both to Khadgar.",
         location: 'The Steamvault (Zangarmarsh) and The Arcatraz (Netherstorm)',
         difficulty: 'Normal',
         notes:
@@ -102,7 +116,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
         location: 'The Black Morass (Caverns of Time, Tanaris)',
         difficulty: 'Normal',
         notes:
-          'Wowhead quest 9836. The step that fails groups: Medivh has to survive, so a wipe on the last waves costs the whole run rather than a corpse walk.',
+          'Wowhead quest 9836. The step that fails groups: if Medivh dies the event starts over, so a wipe on the last waves costs the whole run rather than a corpse walk.',
       },
       {
         order: 8,
@@ -116,10 +130,22 @@ export const sampleAttunements: readonly AttunementChain[] = [
       },
     ],
     reward:
-      "The Master's Key — permanent access to Karazhan, and the gate every later Phase 2 attunement is built on. On Anniversary realms it counts for every character on your account.",
+      "The Master's Key — permanent access to Karazhan. Serpentshrine Cavern's attunement passes through here too, at Nightbane. On Anniversary realms it counts for every character on your account.",
+    today: {
+      needed: 'unclear',
+      line: 'You may still need it: nobody has confirmed whether the door still wants the key.',
+      detail:
+        "When Blizzard ended Serpentshrine Cavern's and Tempest Keep's attunements on August 27, 2026, it did not mention Karazhan, and the sites that do disagree. Bring someone who has The Master's Key.",
+    },
+    checkedAt: '2026-12-24',
+    sources: [
+      BLIZZARD_GUIDE,
+      { name: 'Warcraft Wiki, The Master\'s Key', url: "https://warcraft.wiki.gg/wiki/The_Master's_Key" },
+      { name: 'Warcraft Tavern, Karazhan attunement', url: 'https://www.warcrafttavern.com/tbc/guides/karazhan-attunement/' },
+    ],
     needsVerification: true,
     notes:
-      'Quest names, ids, givers and objectives read from Wowhead\'s TBC Classic quest pages (9824, 9825, 9826, 9829, 9831, 9832, 9836, 9837) and cross-checked against the Icy Veins attunement guide, which agrees on the order and the fragment locations. Flagged because two things are not settled by those sources: the exact level the chain requires (Karazhan opens at 68, and the quests are listed as level 70), and when Anniversary realms dropped it. It was required in Phase 2; secondary sources report it removed when Phase 3 opened on 2026-08-27, but no Blizzard text names Karazhan.',
+      'Quest names, ids, givers and objectives were read from Wowhead\'s TBC Classic quest pages (9824, 9825, 9826, 9829, 9831, 9832, 9836, 9837), and the order, level and fragment locations agree with Blizzard\'s guide, Warcraft Wiki and Warcraft Tavern. What is not settled is whether Karazhan still needs its key since Phase 3 opened on 2026-08-27: one site says it opened with the others, another says its key is the one still needed, and no Blizzard text read names it.',
   },
   {
     id: 'serpentshrine-cavern-attunement',
@@ -131,7 +157,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
       'Level 70.',
       'Revered with Cenarion Expedition, for the Reservoir Key that opens the Heroic Coilfang dungeons. On Anniversary realms the key is shared across your account: once one character is Revered, the others buy it at Friendly.',
       'A raid group able to kill Gruul the Dragonkiller (25-player).',
-      'A Karazhan group with someone who holds the Blackened Urn, which requires Honored with The Violet Eye and the Medivh\'s Journal quest chain.',
+      'A Karazhan group with someone who holds the Blackened Urn, which requires Honored with The Violet Eye and the Medivh\'s Journal quest chain. One person holding it is enough.',
     ],
     steps: [
       {
@@ -147,7 +173,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
       {
         order: 2,
         title: 'Loot the Earthen Signet',
-        requirement: "Kill Gruul the Dragonkiller and loot the Earthen Signet from his corpse. It is a guaranteed drop, and every eligible raider gets one.",
+        requirement: "With the quest in your log, kill Gruul the Dragonkiller and loot the Earthen Signet from his corpse. Gruul and Nightbane can be done in either order.",
         location: "Gruul's Lair (Blade's Edge Mountains)",
         difficulty: 'Raid',
       },
@@ -158,7 +184,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
           "Summon Nightbane on Medivh's Terrace with the Blackened Urn and kill him, then loot the Blazing Signet. Nightbane is optional content, so most groups schedule this deliberately rather than stumbling into it.",
         location: 'Karazhan (Deadwind Pass)',
         difficulty: 'Raid',
-        notes: 'The Blackened Urn itself comes from the Medivh\'s Journal chain, which needs Honored with The Violet Eye plus runs through Sethekk Halls and The Shattered Halls.',
+        notes: 'The Blackened Urn itself comes from the Medivh\'s Journal chain, which needs Honored with The Violet Eye plus Heroic runs of Sethekk Halls (Darkweaver Syth) and The Shattered Halls (Grand Warlock Nethekurse).',
       },
       {
         order: 4,
@@ -170,22 +196,34 @@ export const sampleAttunements: readonly AttunementChain[] = [
         difficulty: 'Heroic',
       },
     ],
-    reward: 'The Mark of Vashj — permanent access to Serpentshrine Cavern. On Anniversary realms it counts for every character on your account.',
-    needsVerification: true,
+    reward:
+      'The Mark of Vashj — permanent access to Serpentshrine Cavern. With Tempest Keep\'s attunement done as well, the title "Champion of the Naaru". On Anniversary realms it counts for every character on your account.',
+    today: {
+      needed: 'no',
+      line: "You don't need it any more: Blizzard ended it on August 27, 2026.",
+      detail: 'Since then a raid can also skip straight to Lady Vashj.',
+    },
+    checkedAt: '2026-12-24',
+    sources: [
+      BLIZZARD_REMOVAL,
+      BLIZZARD_GUIDE,
+      { name: "Warcraft Wiki, The Cudgel of Kar'desh", url: 'https://warcraft.wiki.gg/wiki/The_Cudgel_of_Kar%27desh' },
+      { name: 'Warcraft Tavern, Serpentshrine Cavern attunement', url: 'https://www.warcrafttavern.com/tbc/guides/serpentshrine-cavern-attunement/' },
+    ],
     notes:
-      "Step order and requirements are cross-checked against two guide sources. The Reservoir Key stayed at Revered with Cenarion Expedition through Phase 2 (Warcraft Tavern's attunement and Cenarion Expedition guides). Blizzard staff confirmed this attunement stopped being required when Phase 3 opened on 2026-08-27.",
+      "The Reservoir Key stayed at Revered with Cenarion Expedition through Phase 2 (Warcraft Tavern's attunement and Cenarion Expedition guides); Blizzard lowered Heroic keys to Honored on 2026-10-22. No source read says whether every raider on the quest gets a signet from one kill, so this no longer says so.",
   },
   {
     id: 'tempest-keep-attunement',
     raidId: 'tempest-keep',
     name: 'The Trial of the Naaru',
     summary:
-      'The long one. Four heroic dungeon trials plus a Magtheridon kill, all gated behind the Cipher of Damnation questline in Shadowmoon Valley and the Arcatraz key. Budget several evenings, and note that three of the four trials are heroic-only, so the whole raid needs keys and gear before this can start.',
+      'The long one. Three trials across four Heroic dungeons and then a Magtheridon kill, all gated behind the Cipher of Damnation questline in Shadowmoon Valley, about 25 quests, and the Arcatraz key. Budget several evenings, and note that every trial but the last is Heroic only, so the whole group needs keys and gear before this can start.',
     prerequisites: [
       'Level 70.',
-      'The Cipher of Damnation questline in Shadowmoon Valley completed — A\'dal will not offer the trials until it is done.',
-      'Key to the Arcatraz, which itself requires the Shattered Halls, Steamvault, and Botanica/Mechanar key chains.',
-      'Heroic keys for Hellfire Citadel, Coilfang Reservoir, Auchindoun, and Tempest Keep (Revered with each of the relevant factions in Phase 2).',
+      'The Cipher of Damnation questline in Shadowmoon Valley completed — A\'dal will not offer the trials until it is done. It starts with The Hand of Gul\'dan, from Earthmender Sophurus (Alliance, Wildhammer Stronghold) or Earthmender Splinthoof (Horde, Shadowmoon Village).',
+      'The Key to the Arcatraz, or a rogue with 350 Lockpicking. The key comes from A\'dal at the end of the Netherstorm chain that starts with Assisting the Consortium, for shards from the last bosses of The Mechanar and The Botanica.',
+      'Heroic keys for Hellfire Citadel, Coilfang Reservoir, Auchindoun, and Tempest Keep (Revered with each of the relevant factions in Phase 2; Honored since October 22, 2026).',
       'A raid group able to kill Magtheridon (25-player).',
     ],
     steps: [
@@ -193,7 +231,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
         order: 1,
         questName: 'The Tempest Key',
         title: "Speak to Khadgar and A'dal",
-        requirement: "Take 'The Tempest Key' from Khadgar in Shattrath City, which sends you to A'dal to begin the trials.",
+        requirement: "Finishing The Cipher of Damnation brings a letter to see Khadgar in Shattrath City. Take 'The Tempest Key' from him, which sends you to A'dal to begin the trials.",
         location: 'Shattrath City (Terokkar Forest)',
         difficulty: 'Outdoor',
       },
@@ -202,7 +240,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
         questName: 'Trial of the Naaru: Mercy',
         title: 'Save the prisoners in Shattered Halls',
         requirement:
-          'Clear Heroic The Shattered Halls and kill Warchief Kargath Bladefist before the Shattered Hand Executioner kills any of the three caged prisoners. The timer starts on entry, so this is a speed run, not a careful clear.',
+          'Reach the Shattered Hand Executioner in Heroic The Shattered Halls before he has killed all three prisoners, kill him, and loot the Unused Axe of the Executioner. The timer starts at the gauntlet after Grand Warlock Nethekurse, so clear up to there at your own pace and hurry from then on.',
         location: 'The Shattered Halls, Hellfire Citadel',
         difficulty: 'Heroic',
       },
@@ -210,7 +248,7 @@ export const sampleAttunements: readonly AttunementChain[] = [
         order: 3,
         questName: 'Trial of the Naaru: Strength',
         title: 'Two heroic final bosses',
-        requirement: 'Kill Warlord Kalithresh in Heroic The Steamvault and Murmur in Heroic Shadow Labyrinth.',
+        requirement: "Loot Kalithresh's Trident from Warlord Kalithresh in Heroic The Steamvault and Murmur's Essence from Murmur in Heroic Shadow Labyrinth. Both are needed, in either order.",
         location: 'The Steamvault (Coilfang Reservoir) and Shadow Labyrinth (Auchindoun)',
         difficulty: 'Heroic',
       },
@@ -230,14 +268,24 @@ export const sampleAttunements: readonly AttunementChain[] = [
         requirement: "Kill Magtheridon in Magtheridon's Lair and return to A'dal.",
         location: "Magtheridon's Lair, Hellfire Citadel",
         difficulty: 'Raid',
-        notes: 'Completing this step also grants the "Hand of A\'dal" title.',
       },
     ],
     reward:
-      "The Tempest Key (access to The Eye), the Phoenix-fire Band, and the \"Hand of A'dal\" title. On Anniversary realms the attunement counts for every character on your account.",
-    needsVerification: true,
+      "The Tempest Key (access to The Eye) and the Phoenix-fire Band. With Serpentshrine Cavern's attunement done as well, the title \"Champion of the Naaru\". On Anniversary realms the attunement counts for every character on your account.",
+    today: {
+      needed: 'no',
+      line: "You don't need it any more: Blizzard ended it on August 27, 2026.",
+      detail: "Since then a raid can also skip straight to Kael'thas Sunstrider.",
+    },
+    checkedAt: '2026-12-24',
+    sources: [
+      BLIZZARD_REMOVAL,
+      BLIZZARD_GUIDE,
+      { name: 'Warcraft Wiki, The Tempest Key', url: 'https://warcraft.wiki.gg/wiki/The_Tempest_Key_(quest)' },
+      { name: 'Warcraft Tavern, Tempest Keep attunement', url: 'https://www.warcrafttavern.com/tbc/guides/tempest-keep-the-eye-attunement/' },
+    ],
     notes:
-      "Step order and objectives are cross-checked against two guide sources. The heroic keys needed Revered with each faction through Phase 2, not Honored as this file said until 2026-10-11. Blizzard staff confirmed this attunement stopped being required when Phase 3 opened on 2026-08-27. Unverified for Anniversary realms: whether the Cipher of Damnation prerequisite is still enforced before A'dal offers the trials, and whether the Hand of A'dal title is still awarded on this patch.",
+      'The Heroic keys needed Revered with each faction through Phase 2, not Honored as this file said until 2026-10-11. The title was "Hand of A\'dal" here until 2026-12-24; Blizzard and Warcraft Wiki both say "Champion of the Naaru", for this chain and Serpentshrine Cavern\'s together. Warcraft Wiki gives two lengths for the Mercy timer, so none is stated.',
   },
 ]
 

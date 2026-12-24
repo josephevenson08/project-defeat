@@ -202,9 +202,16 @@ test('About the raid: the attunement chain, and Tempest Keep’s heroic keys nee
   await expect(pageTitle(page)).toHaveText('About Tempest Keep: The Eye')
   await expect(page.getByTestId('attunement-chain')).toContainText('The Trial of the Naaru')
   await expect(page.getByTestId('raid-about')).toContainText('Revered with each of the relevant factions')
+  // Whether it still matters, and what it was checked against.
+  await expect(page.getByTestId('attunement-today')).toContainText("Still needed today? You don't need it any more: Blizzard ended it on August 27, 2026.")
+  await expect(page.getByTestId('attunement-sources')).toContainText('Checked 2026-12-24 against:')
+  await expect(page.getByTestId('attunement-sources').getByRole('link').first()).toHaveAttribute('href', /us\.forums\.blizzard\.com/)
+  await expect(page.locator('.journal-about .journal-verify')).toHaveCount(0)
 
   // Karazhan's bosses carry the owner's art on the banner.
   await page.getByTestId('raid-pick-karazhan').click()
+  await page.getByTestId('journal-page-about').click()
+  await expect(page.getByTestId('attunement-today')).toContainText('You may still need it')
   await page.getByTestId('journal-page-prince-malchezaar').click()
   await expect(page.locator('.journal-banner')).not.toHaveClass(/journal-banner-plain/)
 })
