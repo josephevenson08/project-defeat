@@ -2,7 +2,7 @@
 
 Every day with a commit, newest first, one line per commit — straight from `git log`.
 
-**608 commits across 141 days**, from 2026-06-25 to 2026-12-22.
+**612 commits across 143 days**, from 2026-06-25 to 2026-12-24.
 
 For *why* something was done and what it turned up, read [`HANDOFF.md`](HANDOFF.md): it is the
 narrative this is the index into. Each hash below links to the full commit, whose message usually
@@ -13,7 +13,17 @@ explains the change in more detail than its title.
 
 ## December 2026
 
-_51 commits_
+_55 commits_
+
+### Thursday 24 December — 3 commits
+
+- Plan Day 52: Magisters' Terrace loot matched to catalogue, PTR and hotfix checks \[skip ci\] — [`9a26694`](https://github.com/josephevenson08/project-defeat/commit/9a26694849b1ed28fca821f859234fd66c0b273b)
+- Tests: a 44px button that measures 43.99976 is 44px — [`020a6d5`](https://github.com/josephevenson08/project-defeat/commit/020a6d5dfe328f1edce046e978399c3d1369d1ee)
+- Discord bot: /attune, and the attunement chains re-checked — [`3fbbe14`](https://github.com/josephevenson08/project-defeat/commit/3fbbe141c1bad9f4260c84888bece1e919acd67c)
+
+### Wednesday 23 December — 1 commit
+
+- Plan: Day 51 log, Sunwell loot second-outlet check \[skip ci\] — [`ec64642`](https://github.com/josephevenson08/project-defeat/commit/ec64642cd5fa8bcaf074790faf8624f3db25ca35)
 
 ### Tuesday 22 December — 2 commits
 
