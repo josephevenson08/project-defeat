@@ -4,6 +4,7 @@ import { bisLists, checklistTotals, gearChecklist, isNewerThanLists, rankedItems
 import type { GearItem } from '../src/domain/gear/itemTypes'
 import { parseAddonExport } from '../src/domain/builds/addonImport'
 import { applySavedGear } from '../src/domain/builds/buildSerialization'
+import type { CharacterProfile } from '../src/domain/character/characterTypes'
 import { racesByClass } from '../src/domain/character/races'
 import { getRoleForSpec, tbcClasses } from '../src/domain/character/tbcClasses'
 import { dropIllegalEnchants } from '../src/domain/enchants/sampleEnchants'
@@ -18,6 +19,7 @@ import { RATING_PER_PERCENT } from '../src/domain/simulation/combatConstants'
 import { hitCapFor } from '../src/domain/simulation/hitCap'
 import { defaultSimulationTarget } from '../src/domain/simulation/sampleEncounters'
 import { getTalentData } from '../src/domain/talents/sampleTalents'
+import talentBuilds from '../src/domain/talents/talentBuilds.json' with { type: 'json' }
 import { buildRecommendedSet } from '../src/features/gear/equipRecommendedSet'
 
 /*
@@ -361,6 +363,21 @@ test("every spec: the recommended set's checklist, and the hit cap its role uses
     target: defaultSimulationTarget,
   })
   expect(totem?.cap).toBe(Math.round(12 * RATING_PER_PERCENT.spellHit))
+
+  /*
+   * A talent that helps the spec's own spells hit comes off it as well (2027-01-01). Until then an Arcane
+   * Mage and a Shadow Priest were told to find 202 rating, when 10% of the 16 is Arcane Focus or Shadow Focus.
+   */
+  const buildOf = (className: string, spec: string) =>
+    talentBuilds.builds.find((build) => build.className === className && build.spec === spec)!.points as Record<number, number>
+  const capOf = (character: CharacterProfile) =>
+    hitCapFor({ character, role: 'Caster DPS', gear: emptyGear, talentPoints: buildOf(character.className, character.spec), activeBuffIds: [], activeTargetDebuffIds: [], target: defaultSimulationTarget })!
+  const arcane = capOf({ faction: 'Alliance', race: 'Human', className: 'Mage', spec: 'Arcane' })
+  expect(arcane.sources).toEqual([{ kind: 'talent', name: 'Arcane Focus', percent: 10 }])
+  expect(arcane.cap).toBe(76)
+  expect(capOf({ faction: 'Horde', race: 'Undead', className: 'Priest', spec: 'Shadow' }).cap).toBe(76)
+  // Elemental Precision 3/3 gives a Fire Mage 3%; the Arcane build above has it too, and Arcane Blast gets nothing from it.
+  expect(capOf({ faction: 'Alliance', race: 'Human', className: 'Mage', spec: 'Fire' })).toMatchObject({ leftPercent: 13, cap: 164 })
 })
 
 test('the sheet: 17 slots in the game\'s layout with real icons, the gear\'s stats and Hit 140', async ({ page }) => {

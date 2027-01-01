@@ -53,11 +53,21 @@ const SIMULATION_ROLES: ReadonlySet<CharacterRole> = new Set<CharacterRole>(['Ph
  * - **The estimate is now measured rather than asserted to be roughly right.** `dpsReference.ts`
  *   holds the logs' 95th percentile for all 20 DPS specs (Warcraft Logs, Phase 2; archon.gg's same
  *   figure until 2026-11-02, mislabelled "averages" here), and a test compares every spec at best case
- *   against them. The model reads **1.00x to 1.81x low**, Marksmanship aside (below), — a range this file has now got
- *   wrong four times by not moving when the model improved, so the test brackets it on both sides
- *   and fails on an improvement, which is the only thing that has reliably forced this prose to keep
- *   up. The last two were Kill Command and Feral's bleeds, both on 2026-08-27. No spec may read
- *   *above* its reference — a spec that does is double-counting something, caught twice.
+ *   against them. Fifteen specs read **1.01x to 1.72x low** and four read above, Marksmanship aside
+ *   (both below). This file got that range wrong four times by not moving when the model improved, so
+ *   the test brackets it on both sides and fails on an improvement, which is the only thing that has
+ *   reliably forced this prose to keep up.
+ *
+ *   **Fire, Frost, Balance and Elemental read above the 95th percentile since 2027-01-01** (Frost
+ *   furthest, 1.43x), when the spell talents of every caster were priced and partial resists were taken
+ *   off. Until then *no* spec was allowed above its reference, because one that was had been counting
+ *   something twice, caught twice. This was checked for that and is not it: wowsims' stored results are
+ *   above the same percentiles for the same four, in weaker gear, and on wowsims' own stats this model
+ *   reads below wowsims over a minute; over five, Fire alone reads 8% above, where theirs runs out of
+ *   mana (`tests/planner.spec.ts`, which now demands both of any spec above the logs).
+ *   What is left is what a best case is: every buff, no movement, and mana that never runs out. The
+ *   caster estimate has no mana budget outside the warlock's, so these four are the ones to read as a
+ *   ceiling rather than a parse.
  *
  *   **Warlock Demonology was the worst spec, and what it was missing is the same thing the hunter
  *   was: a pet.** The Felguard has been modelled since 2026-08-29 (`warlockPet.ts`), for the one spec
@@ -72,10 +82,10 @@ const SIMULATION_ROLES: ReadonlySet<CharacterRole> = new Set<CharacterRole>(['Ph
  *   Frenzy alone takes it over. Its reference carries `thin` with that reason, so the check skips it,
  *   the trust range leaves it out and the panel says why. A second exemption has to be argued the
  *   same way, never added to make a test pass. **Subtlety (1,276 parses) and Assassination (2,013)
- *   are thinner still and sit at 1.00x and 1.01x**: the next change to either will cross.
+ *   are thinner still and both sit at 1.01x**: the next change to either will cross.
  *
  *   **The third time was not a double count, and Subtlety was then the closest, at 1.02x** (on the
- *   Warcraft Logs figures with the physical debuffs, 2026-11-02, it is again, at 1.00x). Rogue Dual
+ *   Warcraft Logs figures with the physical debuffs, 2026-11-02, it is again, at 1.01x). Rogue Dual
  *   Wield Specialization took Subtlety to 1,295 against 1,292 (2026-10-29), and it adds exactly half
  *   the off hand and moves nothing else. The cause was the build: wowsims' Subtlety preset is a
  *   Combat-majority Hemorrhage build, which a log would file as Combat, so it was being compared with
@@ -177,10 +187,9 @@ const SIMULATION_ROLES: ReadonlySet<CharacterRole> = new Set<CharacterRole>(['Ph
  *   than the coverage figure. Talent groups are still refused by name, each with a reason — but the
  *   **count is asserted from the data rather than written here**, because the figure that used to sit
  *   in this sentence went stale the moment the ingest changed, which is this file's own recurring
- *   failure. The **per-spell** ones — Ignite, every "Improved &lt;nuke&gt;" — need a per-spell
- *   coefficient, and most specs cast one spell here. The warlock's have one since 2026-12-14
- *   (`spellTalents.ts`), and the other classes' can use the same table. A school is no longer what they wait on: every
- *   damaging ability records one, and the school-scoped talents and target debuffs reach it.
+ *   failure. The **per-spell** ones — Ignite, every "Improved &lt;nuke&gt;" — are priced in a table of
+ *   their own (`spellTalents.ts`), the warlock's since 2026-12-14 and the mage's, shaman's, priest's and
+ *   druid's since 2027-01-01. What is refused now is what needs a timeline, and melee abilities' talents.
  * - **The stat-pipeline group is no longer among them** (2026-08-20). Toughness, Vitality, Divine
  *   Strength, Sinister Calling, Arcane Mind and the Intellect- and Spirit-to-spell-power talents now
  *   reach `calculateStats`, so they move the stat rail, the gear rankings and the upgrade finder as

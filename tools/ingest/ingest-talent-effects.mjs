@@ -698,19 +698,28 @@ const SHAMAN_EXTRACTORS = [
 
 const SHAMAN_SKIPPED = [
   [['Toughness', 'Anticipation', 'Shield Specialization'], 'Tank-facing armour, dodge and block. Expressible, but talents reach the damage path only.'],
-  [['Elemental Fury', 'Concussion', 'Call of Thunder'], 'Spell-side talents with nowhere to attach: Elemental Fury raises spell *crit damage*, which has no field, and Concussion and Call of Thunder are scoped to named Nature spells, which TalentModifiers has no per-spell field for. (This used to say no spell school was recorded; abilities record one now, and Demonic Sacrifice, the one school-scoped talent ingested, reads it. The reason before that, that calculateCasterDps took no talents, stopped being true on 2026-08-19.)'],
   [['Shamanistic Rage', { talent: 'Stormstrike', part: 'Nature debuff' }], 'Shamanistic Rage is an activated cooldown needing a usage policy. Stormstrike\'s strike is in Enhancement\'s rotation as a special attack; what is not modelled is the debuff it leaves, the next two Nature hits on the target taking 20% more.'],
-  [['Call of Flame', 'Improved Lightning Shield', 'Lightning Mastery', 'Lightning Overload', 'Improved Healing Wave', 'Healing Way', 'Improved Chain Heal', 'Earth Shield'], "Change particular spells (Fire totems, Lightning Shield, Lightning Bolt's cast time and its second bolt, Healing Wave, Chain Heal) or teach Earth Shield. TalentModifiers has no per-spell field for them, so none applies, even to Lightning Bolt and Chain Heal, which the Elemental and Restoration estimates cast."],
+  [['Call of Flame', 'Improved Lightning Shield', 'Improved Healing Wave', 'Healing Way', 'Improved Chain Heal', 'Earth Shield'], 'Change particular spells no damage estimate casts (Fire totems, Lightning Shield, Healing Wave), strengthen Chain Heal, which the healer path prices with no talents, or teach Earth Shield.'],
   [['Unrelenting Storm', 'Ancestral Knowledge', 'Tidal Focus'], "Mana the healer estimate tracks: regeneration from Intellect, maximum mana, and cheaper heals. Its mana figures price Chain Heal at base cost and read regeneration from MP5 and Spirit alone, and StatBlock has no Mana field. Upstream writes Unrelenting Storm and Ancestral Knowledge in talents.go."],
   [['Elemental Devastation'], 'A proc: melee crit after a spell crit. It needs a timeline.'],
   [['Elemental Warding', 'Elemental Shields', 'Spirit Weapons', "Nature's Guardian"], 'Survival: damage taken, the chance to be crit, parry, and a heal at low health. A damage dealer or healer has no incoming-damage stream here.'],
   [['Guardian Totems', 'Enhancing Totems', 'Improved Weapon Totems', 'Restorative Totems'], 'Strengthen totems. The Buffs tab carries Strength of Earth, Grace of Air, Windfury and Mana Spring Totem at their untalented values, and has no Stoneskin or Windwall Totem.'],
   [['Elemental Weapons'], 'Strengthens weapon imbues. Windfury Weapon is in the Enhancement estimate at its untalented value.'],
   [['Mental Quickness', "Nature's Blessing"], 'Spell power from attack power and from Intellect. Upstream writes both in talents.go, so they are expressible as stat conversions; not yet ingested.'],
-  [['Purification', 'Tidal Mastery', 'Elemental Precision'], 'Scoped to kinds of spell rather than to the character: +10% healing (there is no healing multiplier field), crit for healing and Lightning spells, and hit for Fire, Frost and Nature spells. Upstream does not write them in talents.go.'],
+  [['Purification'], '+10% healing, and there is no healing multiplier field.'],
 ]
 
+/**
+ * Talents priced per spell in `src/domain/simulation/spellTalents.ts`, by hand from the pinned spell
+ * files and the tooltips, because this ingest reads only `talents.go`. Listed so the estimate's caveat
+ * stops naming them, and a test holds the two lists to the same talents. The warlock's came first
+ * (2026-12-14), then the mage's, shaman's, priest's and druid's (2027-01-01).
+ */
+const pricedPerSpell = (talents) =>
+  talents.map((talent) => ({ talent, note: 'It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`).' }))
+
 const SHAMAN_NOT_READ = {
+  spell: pricedPerSpell(['Lightning Mastery', 'Concussion', 'Call of Thunder', 'Tidal Mastery', 'Elemental Fury', 'Elemental Precision', 'Lightning Overload']),
   ability: [{ talent: 'Stormstrike', spec: 'Enhancement' }, { talent: 'Dual Wield', spec: 'Enhancement', note: 'The Enhancement estimate swings both hands.' }],
   // One-charge cooldowns, priced as one better cast per use in `classCooldowns.ts` (2026-12-12).
   cooldown: [
@@ -776,6 +785,16 @@ const DRUID_EXTRACTORS = [
 ]
 
 const DRUID_STAT_EXTRACTORS = [
+  // Refused until 2027-01-01 as "reduces the chance to be crit", half of what its tooltip says: "Increases all attributes by 3% and…".
+  ...['strength', 'agility', 'stamina', 'intellect', 'spirit'].map((stat) => ({
+    talent: 'Survival of the Fittest',
+    kind: 'statFactor',
+    stat,
+    unit: 'fraction per rank',
+    re: /bonus := ([\d.]+) \* float64\(druid\.Talents\.SurvivalOfTheFittest\)/,
+    value: (m) => Number(m[1]),
+    caveat: 'The attributes only: the lower chance to be crit has nothing to change here.',
+  })),
   {
     talent: 'Living Spirit',
     kind: 'statFactor',
@@ -837,20 +856,20 @@ const DRUID_BLEED_EXTRACTORS = [
 
 const DRUID_SKIPPED = [
   [['Subtlety'], 'Reduces threat, which nothing here scores.'],
-  [['Survival of the Fittest'], 'Reduces the chance to be crit, which the damage path does not model.'],
   [[{ talent: 'Heart of the Wild', part: 'Stamina and attack power halves' }, 'Furor'], 'Heart of the Wild\'s Intellect half is ingested; its Stamina and attack power halves are gated on the shapeshift form, and this app has no form model (Feral is modelled as a cat throughout, without the form\'s own terms). Furor is a form-entry resource effect.'],
   [['Moonkin Form', 'Tree of Life'], 'Shapeshifts with party-wide effects; neither the form nor the party is modelled.'],
   [['Omen of Clarity', 'Primal Fury'], 'Proc-driven energy and combo points, needing a timeline.'],
-  [['Starlight Wrath', 'Focused Starlight', 'Improved Moonfire', 'Vengeance', 'Moonfury', 'Wrath of Cenarius', 'Insect Swarm', 'Brambles'], "Change particular Balance spells (Starfire's and Wrath's cast time, crit, crit damage, damage and coefficient, Moonfire, Thorns, Entangling Roots) or teach Insect Swarm. TalentModifiers has no per-spell field for them, so none applies, even to Starfire, which the Balance estimate casts."],
+  [['Improved Moonfire', 'Insect Swarm', 'Brambles'], 'Change or teach spells no estimate casts: Moonfire, Insect Swarm, Thorns and Entangling Roots. The Balance estimate casts Starfire alone.'],
   [['Feral Aggression', 'Shredding Attacks', 'Savage Fury', 'Predatory Instincts', 'Mangle'], "Change particular cat abilities (Ferocious Bite's damage, Shred's energy cost, Claw, Rake and Mangle's damage, crit damage in forms) or teach Mangle. The Feral estimate prices Shred and Rake at their base figures, takes no crit damage from talents, and casts neither Mangle nor Ferocious Bite."],
   [['Improved Rejuvenation', 'Empowered Touch', 'Improved Regrowth', 'Swiftmend', 'Empowered Rejuvenation', 'Gift of Nature'], 'Strengthen particular heals (Rejuvenation, Healing Touch, Regrowth, heals over time) or teach Swiftmend; Gift of Nature raises all healing. None has a field: Empowered Rejuvenation reaches Lifebloom, which the Restoration estimate casts, and is still not applied, and there is no healing multiplier.'],
   [['Dreamstate'], "Mana regeneration from Intellect, which the healer estimate's mana figures do not read: they read MP5 and Spirit. Upstream writes it in talents.go; not yet ingested."],
-  [["Nature's Grace", "Nature's Swiftness", 'Force of Nature'], 'A faster cast after a spell crit, an instant cast, and treants on a cooldown. Each needs a timeline, and nothing here models the treants.'],
+  [["Nature's Swiftness", 'Force of Nature'], 'An instant cast, and treants on a cooldown. The Balance estimate prices neither: no Balance build takes the first, and nothing here models the treants.'],
   [['Feral Swiftness', 'Nurturing Instinct', 'Improved Leader of the Pack'], "Survival: dodge in forms, healing taken, and a heal on crit. A damage dealer has no incoming-damage stream here, and Nurturing Instinct's healing from Agility is for heals no Feral estimate casts."],
   [['Improved Mark of the Wild'], 'Strengthens Gift of the Wild, which the Buffs tab carries at its untalented value.'],
 ]
 
 const DRUID_NOT_READ = {
+  spell: pricedPerSpell(['Starlight Wrath', 'Focused Starlight', 'Vengeance', 'Moonfury', 'Wrath of Cenarius', "Nature's Grace"]),
   ability: [],
   buff: [{ talent: 'Leader of the Pack', buff: 'leader-of-the-pack' }, { talent: 'Faerie Fire (Feral)', debuff: 'faerie-fire' }, { talent: 'Improved Faerie Fire', debuff: 'improved-faerie-fire' }],
   utility: ['Moonglow', "Nature's Grasp", "Improved Nature's Grasp", 'Control of Nature', "Nature's Reach", 'Celestial Focus', 'Feral Instinct', 'Brutal Impact', 'Feral Charge', 'Primal Tenacity', "Nature's Focus", 'Natural Shapeshifter', 'Tranquil Spirit', 'Improved Tranquility'],
@@ -1064,17 +1083,15 @@ const MAGE_STAT_EXTRACTORS = [
 ]
 
 const MAGE_SKIPPED = [
-  [['Ignite', "Winter's Chill"], 'Per-spell and school-scoped: Ignite is a burn left by Fire crits, and Winter\'s Chill a stacking debuff Frost spells keep up (the Buffs tab carries the debuff itself). Each needs a timeline or a per-spell field TalentModifiers does not have.'],
-  [['Empowered Fireball', 'Empowered Frostbolt'], 'Raise one spell\'s coefficient; the generic cast profile has no per-spell coefficient to raise.'],
-  [['Arcane Subtlety', 'Arcane Focus', 'Elemental Precision'], "Hit and resistance scoped to schools: Arcane Focus is Arcane hit, Elemental Precision Fire and Frost hit (and cheaper Fire and Frost spells), Arcane Subtlety lowers the target's resistances. The spell hit field is character-wide, so an Arcane Mage would collect Elemental Precision's hit, and target resistances are not modelled. Upstream does not write them in talents.go."],
-  [['Critical Mass', 'Pyromaniac', 'Fire Power', 'Piercing Ice', 'Arctic Winds'], "Fire and Frost crit and damage. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write these in talents.go, which is all this ingest reads, and school-scoped crit has no field. Arctic Winds also lowers the chance to be hit."],
-  [['Spell Power', 'Ice Shards'], 'Raise spell crit damage, for all spells and for Frost spells. There is no crit-damage field for talents, the same gap as Elemental Fury.'],
-  [['Arcane Impact', 'Empowered Arcane Missiles', 'Improved Fireball', 'Incineration', 'Improved Flamestrike', 'Improved Frostbolt', 'Improved Cone of Cold', 'Wand Specialization', 'Pyroblast', 'Blast Wave', "Dragon's Breath", 'Summon Water Elemental'], "Change particular spells (Arcane Blast's crit, Arcane Missiles, Fireball's and Frostbolt's cast time, Fire Blast, Scorch, Flamestrike, Cone of Cold, wands) or teach a spell or the Water Elemental. TalentModifiers has no per-spell field for them, so none applies, even to Arcane Blast, Fireball and Frostbolt, which the estimates cast; nothing here models the Water Elemental."],
+  [["Winter's Chill"], 'A stacking debuff Frost spells keep up on the target. The Buffs tab carries it at a full stack, and the estimate reads it from there rather than from the talent.'],
+  [['Arcane Subtlety'], "Lowers the target's resistances. The encounter data gives a boss none but what its level does, which nothing lowers."],
+  [['Empowered Arcane Missiles', 'Incineration', 'Improved Flamestrike', 'Improved Cone of Cold', 'Wand Specialization', 'Pyroblast', 'Blast Wave', "Dragon's Breath", 'Summon Water Elemental'], "Change particular spells no estimate casts (Arcane Missiles, Fire Blast, Scorch, Flamestrike, Cone of Cold, wands) or teach a spell or the Water Elemental, whose damage has not been read."],
   [['Arcane Potency', 'Improved Scorch', 'Molten Fury'], 'Windowed bonuses: crit while Clearcasting, a stacking Fire vulnerability Scorch keeps up (no estimate casts Scorch; the Buffs tab carries the vulnerability itself, at a full stack), and damage below 20% health. Each needs a fight timeline.'],
   [['Magic Absorption', 'Arcane Fortitude', 'Improved Mana Shield', 'Improved Blink', 'Prismatic Cloak', 'Frost Warding', 'Frozen Core', 'Ice Barrier'], 'Survival: resistances, armour, damage taken, absorbs and the chance to be hit. A damage dealer has no incoming-damage stream here.'],
 ]
 
 const MAGE_NOT_READ = {
+  spell: pricedPerSpell(['Arcane Focus', 'Arcane Impact', 'Spell Power', 'Elemental Precision', 'Improved Fireball', 'Empowered Fireball', 'Critical Mass', 'Pyromaniac', 'Fire Power', 'Ignite', 'Improved Frostbolt', 'Empowered Frostbolt', 'Ice Shards', 'Piercing Ice', 'Arctic Winds']),
   ability: [],
   cooldown: [
     { talent: 'Arcane Power', spec: 'Arcane' },
@@ -1159,8 +1176,8 @@ const PRIEST_SKIPPED = [
   [['Shadow Weaving', 'Misery'], 'Target debuffs applied by casting. The Buffs tab carries both, Shadow Weaving at a full stack, and the estimate reads them from there rather than from the talent.'],
   [['Power Infusion'], 'A timed cooldown, not priced yet: the class cooldowns priced at duration over cooldown (`classCooldowns.ts`) do not include it.'],
   [['Improved Renew', 'Empowered Healing'], 'Per-spell coefficients; the healer path models one generic cast.'],
-  [['Improved Power Word: Shield', 'Focused Power', 'Divine Fury', 'Searing Light', 'Surge of Light', 'Improved Shadow Word: Pain', 'Improved Mind Blast', 'Shadow Power', 'Reflective Shield', 'Wand Specialization', 'Holy Nova', 'Lightwell'], "Change particular spells (Power Word: Shield, Smite and Mind Blast's hit, Smite, Holy Fire and the big heals' cast time, a free instant Smite after a crit, Shadow Word: Pain's duration, Mind Blast's cooldown and crit, wands) or teach Holy Nova or Lightwell. TalentModifiers has no per-spell field for them, so none applies, even to Shadow Word: Pain and Mind Blast, which the Shadow estimate casts."],
-  [['Holy Specialization', 'Shadow Focus', 'Darkness', 'Shadowform'], "Scoped to a school: Holy crit, Shadow hit, Shadow damage. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write these in talents.go, which is all this ingest reads, and school-scoped hit and crit have no field. Shadowform also cuts physical damage taken."],
+  [['Improved Power Word: Shield', 'Divine Fury', 'Searing Light', 'Surge of Light', 'Reflective Shield', 'Wand Specialization', 'Holy Nova', 'Lightwell'], "Change particular spells no damage estimate casts (Power Word: Shield, Smite, Holy Fire, the big heals, wands) or teach Holy Nova or Lightwell."],
+  [['Holy Specialization'], 'Holy crit, and the healer path reads no talent scoped to a school.'],
   [['Mental Agility', 'Mental Strength', 'Holy Concentration'], "Mana the healer estimates track: cheaper instant spells (Holy's Circle of Healing), maximum mana, and free heals after a proc (Discipline's Flash Heal). Their mana figures price each heal at base cost, StatBlock has no Mana field, and the proc needs a timeline. Upstream writes Mental Strength in talents.go."],
   [['Spiritual Healing'], 'Raises all healing, and there is no healing multiplier field.'],
   [['Improved Inner Fire', 'Focused Will', 'Spell Warding', 'Blessed Recovery', 'Blessed Resilience', 'Shadow Resilience', 'Pain Suppression'], "Survival: armour, damage taken, heals after a crit, the chance to be crit, and Pain Suppression's cooldown. A damage dealer or healer has no incoming-damage stream here."],
@@ -1168,6 +1185,7 @@ const PRIEST_SKIPPED = [
 ]
 
 const PRIEST_NOT_READ = {
+  spell: pricedPerSpell(['Shadow Focus', 'Darkness', 'Shadowform', 'Shadow Power', 'Focused Power', 'Improved Mind Blast', 'Improved Shadow Word: Pain']),
   ability: [{ talent: 'Mind Flay', spec: 'Shadow' }, { talent: 'Vampiric Touch', spec: 'Shadow' }, { talent: 'Circle of Healing', spec: 'Holy' }],
   // A one-charge cooldown, priced as one better cast per use in `classCooldowns.ts` (2026-12-12).
   cooldown: [{ talent: 'Inner Focus', spec: 'Shadow', note: 'A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Mind Blast with 25% more crit chance.' }],
@@ -1288,7 +1306,7 @@ const WARLOCK_SPELL_TALENTS = ['Bane', 'Shadow and Flame', 'Devastation', 'Ruin'
 
 const WARLOCK_NOT_READ = {
   spell: [
-    ...WARLOCK_SPELL_TALENTS.map((talent) => ({ talent, note: 'It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`).' })),
+    ...pricedPerSpell(WARLOCK_SPELL_TALENTS),
     { talent: 'Improved Life Tap', note: 'It raises the mana each Life Tap returns, so the estimate spends fewer globals tapping (`lifeTap.ts`).' },
   ],
   ability: [{ talent: 'Siphon Life', spec: 'Affliction' }, { talent: 'Unstable Affliction', spec: 'Affliction' }, { talent: 'Summon Felguard', spec: 'Demonology' }],

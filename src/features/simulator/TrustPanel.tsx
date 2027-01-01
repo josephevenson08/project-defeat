@@ -1,6 +1,6 @@
 import { DPS_REFERENCE_SOURCE } from '../../domain/simulation/dpsReference'
 import type { CharacterProfile } from '../character/characterTypes'
-import { specTrust, trustRange } from './bestCase'
+import { namedAbove, specTrust, trustRange } from './bestCase'
 import { formatNumber, versusObserved } from './simFormat'
 
 /**
@@ -12,7 +12,7 @@ import { formatNumber, versusObserved } from './simFormat'
  */
 export function TrustPanel({ character, scoreExact }: { character: CharacterProfile; scoreExact: number }) {
   const rows = specTrust()
-  const { low, high } = trustRange(rows)
+  const { below, above, high } = trustRange(rows)
   const thin = rows.filter((row) => row.thin)
   const max = Math.max(...rows.map((row) => row.dps))
   const yours = versusObserved(character.className, character.spec, scoreExact)
@@ -52,8 +52,11 @@ export function TrustPanel({ character, scoreExact }: { character: CharacterProf
       </ol>
       <p className="sim-small">
         Best case is the model&apos;s own number with rank-1 BiS, every buff and consumable and the sourced talents, the way the app&apos;s
-        tests measure it. Across the {rows.length - thin.length} DPS specs with a firm reference it reads <b>{low.toFixed(2)}×</b> to{' '}
-        <b>{high.toFixed(2)}×</b> low
+        tests measure it. Of the {rows.length - thin.length} DPS specs with a firm reference, {below.length} read below their players, by up to{' '}
+        <b>{high.toFixed(2)}×</b>
+        {above.length
+          ? `, and ${above.length} above them (${namedAbove(above)}), since a best case never moves and never runs out of mana`
+          : ''}
         {thin.map((row) => `; ${row.spec} ${row.className} is left out, its reference ${row.thin}`).join('')}
         {yours
           ? `; your character's ${formatNumber(scoreExact)} is ${yours.text} (${formatNumber(yours.observed)})`

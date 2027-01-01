@@ -210,6 +210,8 @@ export type SignatureAbility = {
   baseAmount?: AmountRange
   /** Present for DoT/HoT effects, and for direct abilities that leave a periodic component behind. */
   periodic?: PeriodicEffect
+  /** All or nothing against resistance, because it slows as well: no partial resists (`partialResistFactor`). */
+  binary?: boolean
   scaling: AbilityScaling
   needsVerification?: boolean
   notes?: string

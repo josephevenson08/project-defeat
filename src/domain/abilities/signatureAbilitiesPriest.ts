@@ -55,6 +55,7 @@ export const priestSignatureAbilities: readonly SignatureAbility[] = [
     effectType: 'DoT',
     castTimeSeconds: 3.0,
     channeled: true,
+    binary: true,
     gcdSeconds: 1.5,
     resource: { type: 'Mana', cost: 230 },
     periodic: {
@@ -100,7 +101,7 @@ export const priestSignatureAbilities: readonly SignatureAbility[] = [
         'Upstream: `core.BaseDamageConfigMagicNoRoll(1236/6, 0.183)`. 0.183 per tick over 6 ticks is 1.098 total, short of the 1.2 an 18s duration earns under duration/15 — another of the periodic coefficients TBC overrides rather than derives.',
     },
     notes:
-      'The cheapest global in the Shadow rotation by damage per cast time, since it is instant. Improved Shadow Word: Pain adds a tick per rank upstream and the Absolution 2-piece adds another; neither is modelled, so this is the 6-tick baseline.',
+      'The cheapest global in the Shadow rotation by damage per cast time, since it is instant. Improved Shadow Word: Pain adds a tick per rank, which `spellTalents.ts` applies to this 6-tick baseline; the Absolution 2-piece adds another and is not modelled.',
   },
   {
     className: 'Priest',
@@ -126,11 +127,10 @@ export const priestSignatureAbilities: readonly SignatureAbility[] = [
       spellPowerCoefficient: 1.0,
       spellPowerCoefficientPerTick: 0.2,
       coefficientNotes:
-        '**Derived, not sourced, and that is why this entry is flagged.** wowsims does not implement Vampiric Touch at the pinned commit — there is no `vampiric_touch.go` — so unlike every other DoT here there is no second source to check against, and the plain duration/15 rule is what fills the gap: 15s / 15 = 1.0, split 0.2 across five ticks. Three of the four Affliction DoTs turned out to be overrides rather than the formula, so this one has a real chance of being wrong in the same way.',
+        'Upstream: `core.BaseDamageConfigMagicNoRoll(650/5, 0.2)` in vampiric_touch.go, over five ticks of 3 seconds, which is the plain duration/15 rule: 15s / 15 = 1.0. Until 2027-01-01 this entry was flagged as derived and said wowsims had no such file at the pinned commit. It has one, and it agrees.',
     },
-    needsVerification: true,
     notes:
-      "The mana-return half — party members gain mana equal to 5% of the Priest's Shadow damage — is the reason a raid brings this spec and is not modelled: it raises other players' output, not this one's. Base damage and duration are read from the rank 3 tooltip; only the coefficient is derived.",
+      "The mana-return half — party members gain mana equal to 5% of the Priest's Shadow damage — is the reason a raid brings this spec and is not modelled: it raises other players' output, not this one's. Base damage and duration are read from the rank 3 tooltip, and the coefficient from wowsims.",
   },  {
     className: 'Priest',
     spec: 'Shadow',

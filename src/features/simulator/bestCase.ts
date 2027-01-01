@@ -152,10 +152,22 @@ export function specTrust(): readonly SpecTrust[] {
 }
 
 /**
- * How low the model reads across the DPS specs with a firm reference, and which spec reads lowest. A
- * spec whose reference is marked `thin` is left out, since its ratio says more about the reference.
+ * Where the model reads against the logs, across the DPS specs with a firm reference: the ones below
+ * their players, lowest first (`worst`, `high` times low), and the ones `above`, furthest first. A spec
+ * whose reference is marked `thin` is left out, since its ratio says more about the reference.
+ *
+ * **Some read above since 2027-01-01**, when the casters' spell talents were priced. A best case is a
+ * fight with every buff, no movement and mana that never runs out, and a 95th percentile is not, so a
+ * model with little left out can pass it. wowsims does, for the same four specs; on wowsims' own stats
+ * this model reads below it over a minute, which is how a double count is told from that
+ * (`tests/planner.spec.ts`).
  */
 export function trustRange(rows: readonly SpecTrust[] = specTrust()) {
-  const sorted = rows.filter((row) => !row.thin).sort((a, b) => a.ratio - b.ratio)
-  return { low: sorted[0].ratio, high: sorted[sorted.length - 1].ratio, worst: sorted[sorted.length - 1] }
+  const firm = rows.filter((row) => !row.thin).sort((a, b) => b.ratio - a.ratio)
+  const below = firm.filter((row) => row.ratio >= 1)
+  return { below, above: firm.filter((row) => row.ratio < 1).reverse(), high: below[0].ratio, worst: below[0] }
 }
+
+/** "Frost Mage 1.43×, Fire Mage 1.30×": specs above their players, and by how much. */
+export const namedAbove = (rows: readonly SpecTrust[]) =>
+  rows.map((row) => `${row.spec} ${row.className} ${(1 / row.ratio).toFixed(2)}×`).join(', ')

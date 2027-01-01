@@ -139,12 +139,12 @@ test('the tooltip says what the simulator reads, in plain words, for every class
   const find = (className: 'Mage' | 'Shaman', name: string) =>
     getTalentData(className)!.trees.flatMap((tree) => tree.talents).find((entry) => entry.name === name)!
   // Once filed under labels no talent has ("Empowered Fireball / Frostbolt", "Winters Chill").
-  expect(talentSimStatus('Mage', find('Mage', 'Empowered Frostbolt'), 0).kind).toBe('skip')
+  expect(talentSimStatus('Mage', find('Mage', 'Empowered Arcane Missiles'), 0).kind).toBe('skip')
   expect(talentSimStatus('Mage', find('Mage', "Winter's Chill"), 0).kind).toBe('skip')
   // Stormstrike's Nature debuff is skipped, but its strike is in Enhancement's rotation.
   expect(talentSimStatus('Shaman', find('Shaman', 'Stormstrike'), 1).kind).toBe('ability')
-  // Once called "a cost, a cooldown or utility", which spell hit is not.
-  expect(talentSimStatus('Mage', find('Mage', 'Elemental Precision'), 3).text).toMatch(/^Not simulated: It changes hit or resistances for some schools/)
+  // Once called "a cost, a cooldown or utility", which spell hit is not; then refused; priced on its spells since 2027-01-01.
+  expect(talentSimStatus('Mage', find('Mage', 'Elemental Precision'), 3).text).toMatch(/^It changes particular spells, and the simulator prices it/)
   // A talent whose effect is a Buffs-tab entry points there.
   expect(talentSimStatus('Druid', getTalentData('Druid')!.trees.flatMap((tree) => tree.talents).find((entry) => entry.name === 'Leader of the Pack')!, 1).text).toBe(
     "It is on the Buffs tab as Leader of the Pack: tick it there. The talent point itself isn't read.",

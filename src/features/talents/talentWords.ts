@@ -116,7 +116,7 @@ export function talentEffectLines(talentId: number, rank: number): string[] {
  * which can name several talents ("Seal Fate / Ruthlessness"). A test holds every key to a label.
  */
 const MOMENT_BY_MOMENT = "It procs or is a cooldown, and the simulator doesn't play the fight out moment by moment."
-const PARTICULAR_SPELLS = 'It changes or teaches particular spells, and the simulator only reads talents that change you as a whole, even for a spell it casts.'
+const PARTICULAR_SPELLS = "It changes or teaches particular spells, and the simulator doesn't count this one yet."
 const PARTICULAR_ABILITIES = 'It changes or teaches particular abilities, and the simulator only reads talents that change you as a whole, even for an ability it uses.'
 const NOT_USED = "It strengthens an ability the simulator doesn't use."
 const SURVIVAL = "It helps you survive, and the simulator doesn't model damage taken by a damage dealer or healer."
@@ -168,29 +168,26 @@ const PLAIN_SKIP: Record<string, string> = {
   "Hunter|Improved Hunter's Mark": "It strengthens Hunter's Mark, which the Buffs tab lists but doesn't apply yet.",
   'Hunter|Efficiency': "It makes shots cheaper, and the simulator's mana figure uses Steady Shot's base cost.",
   'Shaman|Toughness / Anticipation / Shield Specialization': "It helps you take hits, and the simulator scores a Shaman's damage only.",
-  'Shaman|Elemental Fury / Concussion / Call of Thunder': "It changes particular spells, and the simulator casts one generic spell for the spec.",
   'Shaman|Shamanistic Rage / Stormstrike (Nature debuff)': "It is an ability you press, and the simulator doesn't plan when you'd press it.",
-  'Shaman|Call of Flame / Improved Lightning Shield / Lightning Mastery / Lightning Overload / Improved Healing Wave / Healing Way / Improved Chain Heal / Earth Shield':
-    PARTICULAR_SPELLS,
+  'Shaman|Call of Flame / Improved Lightning Shield / Improved Healing Wave / Healing Way / Improved Chain Heal / Earth Shield':
+    "It changes or teaches spells no damage estimate casts, or a heal the simulator prices without talents.",
   'Shaman|Unrelenting Storm / Ancestral Knowledge / Tidal Focus': HEALER_MANA,
   'Shaman|Elemental Devastation': "It procs, and the simulator doesn't play the fight out moment by moment.",
   "Shaman|Elemental Warding / Elemental Shields / Spirit Weapons / Nature's Guardian": SURVIVAL,
   'Shaman|Guardian Totems / Enhancing Totems / Improved Weapon Totems / Restorative Totems': 'It strengthens totems, and the Buffs tab uses the untalented ones.',
   'Shaman|Elemental Weapons': 'It strengthens weapon imbues, and the simulator uses the untalented Windfury Weapon.',
   "Shaman|Mental Quickness / Nature's Blessing": "Its spell power isn't read from talents yet.",
-  'Shaman|Purification / Tidal Mastery / Elemental Precision':
-    'It changes only some kinds of spell (heals, Lightning, or Fire, Frost and Nature), and the simulator only reads talents that change all your spells.',
+  'Shaman|Purification': "Its healing bonus isn't read from talents yet.",
   'Druid|Subtlety': "It lowers threat, which the simulator doesn't score.",
-  'Druid|Survival of the Fittest': "It lowers the chance you're crit, which the simulator doesn't model for damage.",
   'Druid|Heart of the Wild (Stamina and attack power halves) / Furor': "It depends on your form, and the simulator doesn't model forms yet.",
   'Druid|Moonkin Form / Tree of Life': "It is a form with a party-wide effect, and the simulator models neither forms nor your party.",
   'Druid|Omen of Clarity / Primal Fury': "It procs, and the simulator doesn't play the fight out moment by moment.",
-  'Druid|Starlight Wrath / Focused Starlight / Improved Moonfire / Vengeance / Moonfury / Wrath of Cenarius / Insect Swarm / Brambles': PARTICULAR_SPELLS,
+  'Druid|Improved Moonfire / Insect Swarm / Brambles': "It changes or teaches a spell the simulator doesn't cast.",
   'Druid|Feral Aggression / Shredding Attacks / Savage Fury / Predatory Instincts / Mangle': PARTICULAR_ABILITIES,
   'Druid|Improved Rejuvenation / Empowered Touch / Improved Regrowth / Swiftmend / Empowered Rejuvenation / Gift of Nature':
     'It strengthens particular heals, or all healing, and the simulator has nowhere to apply either, even to Lifebloom, which it casts.',
   'Druid|Dreamstate': "Its mana regeneration isn't read: the simulator's mana figures read only MP5 and Spirit.",
-  "Druid|Nature's Grace / Nature's Swiftness / Force of Nature": MOMENT_BY_MOMENT,
+  "Druid|Nature's Swiftness / Force of Nature": MOMENT_BY_MOMENT,
   'Druid|Feral Swiftness / Nurturing Instinct / Improved Leader of the Pack': SURVIVAL,
   'Druid|Improved Mark of the Wild': UNTALENTED_BUFF,
   'Paladin|Spell Warding / Improved Righteous Fury': "It lowers damage you take, which the simulator doesn't model for damage.",
@@ -205,13 +202,9 @@ const PLAIN_SKIP: Record<string, string> = {
   "Paladin|Redoubt / Reckoning / One-Handed Weapon Specialization / Improved Holy Shield / Holy Shield / Ardent Defender / Avenger's Shield": TANK_NOT_READ,
   'Paladin|Improved Judgement / Fanaticism': "It changes Judgement, and the simulator uses the base Judgement.",
   'Paladin|Blessed Life / Pursuit of Justice / Eye for an Eye / Divine Purpose': SURVIVAL,
-  "Mage|Ignite / Winter's Chill": "It changes particular spells or schools, and the simulator casts one generic spell for the spec.",
-  'Mage|Empowered Fireball / Empowered Frostbolt': "It strengthens one spell, and the simulator casts one generic spell for the spec.",
-  'Mage|Arcane Subtlety / Arcane Focus / Elemental Precision':
-    'It changes hit or resistances for some schools of magic, and the simulator only reads hit that applies to all your spells.',
-  'Mage|Critical Mass / Pyromaniac / Fire Power / Piercing Ice / Arctic Winds': "It changes one school of magic, and the simulator doesn't read school bonuses from Mage talents yet.",
-  'Mage|Spell Power / Ice Shards': "It raises crit damage, which the simulator doesn't take from talents yet.",
-  "Mage|Arcane Impact / Empowered Arcane Missiles / Improved Fireball / Incineration / Improved Flamestrike / Improved Frostbolt / Improved Cone of Cold / Wand Specialization / Pyroblast / Blast Wave / Dragon's Breath / Summon Water Elemental":
+  "Mage|Winter's Chill": 'It is a debuff on the boss, which the Buffs tab carries: the simulator reads it from there, not from your talents.',
+  'Mage|Arcane Subtlety': "It lowers the target's resistances, and the simulator's boss has none that can be lowered.",
+  "Mage|Empowered Arcane Missiles / Incineration / Improved Flamestrike / Improved Cone of Cold / Wand Specialization / Pyroblast / Blast Wave / Dragon's Breath / Summon Water Elemental":
     PARTICULAR_SPELLS,
   'Mage|Arcane Potency / Improved Scorch / Molten Fury':
     "It works only for a while (while Clearcasting, while Scorch is kept up, below 20% health), and the simulator doesn't play the fight out moment by moment.",
@@ -219,9 +212,9 @@ const PLAIN_SKIP: Record<string, string> = {
   'Priest|Shadow Weaving / Misery': 'It is a debuff on the boss, which the Buffs tab carries: the simulator reads it from there, not from your talents.',
   'Priest|Power Infusion': "It is a cooldown the simulator doesn't price yet.",
   'Priest|Improved Renew / Empowered Healing': 'It strengthens particular heals, and the simulator casts one generic heal.',
-  'Priest|Improved Power Word: Shield / Focused Power / Divine Fury / Searing Light / Surge of Light / Improved Shadow Word: Pain / Improved Mind Blast / Shadow Power / Reflective Shield / Wand Specialization / Holy Nova / Lightwell':
+  'Priest|Improved Power Word: Shield / Divine Fury / Searing Light / Surge of Light / Reflective Shield / Wand Specialization / Holy Nova / Lightwell':
     PARTICULAR_SPELLS,
-  'Priest|Holy Specialization / Shadow Focus / Darkness / Shadowform': "It changes one school of magic, and the simulator doesn't read school bonuses from Priest talents yet.",
+  'Priest|Holy Specialization': "It raises Holy crit alone, which the simulator doesn't read from talents yet.",
   'Priest|Mental Agility / Mental Strength / Holy Concentration': HEALER_MANA,
   'Priest|Spiritual Healing': "Its healing bonus isn't read from talents yet.",
   'Priest|Improved Inner Fire / Focused Will / Spell Warding / Blessed Recovery / Blessed Resilience / Shadow Resilience / Pain Suppression': SURVIVAL,

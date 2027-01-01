@@ -35,7 +35,7 @@
     "Warlock"
   ],
   "generatedBy": "tools/ingest/ingest-talent-effects.mjs",
-  "effectCount": 95,
+  "effectCount": 100,
   "effects": [
     {
       "className": "Warrior",
@@ -692,6 +692,71 @@
       "kind": "spiritRegenWhileCasting",
       "unit": "fraction of Spirit regen retained while casting, per rank",
       "perRank": 0.1,
+      "source": "sim/druid/talents.go"
+    },
+    {
+      "className": "Druid",
+      "talentId": 1794,
+      "talent": "Survival of the Fittest",
+      "tree": "Feral",
+      "maxRank": 3,
+      "kind": "statFactor",
+      "unit": "fraction per rank",
+      "perRank": 0.01,
+      "stat": "strength",
+      "caveat": "The attributes only: the lower chance to be crit has nothing to change here.",
+      "source": "sim/druid/talents.go"
+    },
+    {
+      "className": "Druid",
+      "talentId": 1794,
+      "talent": "Survival of the Fittest",
+      "tree": "Feral",
+      "maxRank": 3,
+      "kind": "statFactor",
+      "unit": "fraction per rank",
+      "perRank": 0.01,
+      "stat": "agility",
+      "caveat": "The attributes only: the lower chance to be crit has nothing to change here.",
+      "source": "sim/druid/talents.go"
+    },
+    {
+      "className": "Druid",
+      "talentId": 1794,
+      "talent": "Survival of the Fittest",
+      "tree": "Feral",
+      "maxRank": 3,
+      "kind": "statFactor",
+      "unit": "fraction per rank",
+      "perRank": 0.01,
+      "stat": "stamina",
+      "caveat": "The attributes only: the lower chance to be crit has nothing to change here.",
+      "source": "sim/druid/talents.go"
+    },
+    {
+      "className": "Druid",
+      "talentId": 1794,
+      "talent": "Survival of the Fittest",
+      "tree": "Feral",
+      "maxRank": 3,
+      "kind": "statFactor",
+      "unit": "fraction per rank",
+      "perRank": 0.01,
+      "stat": "intellect",
+      "caveat": "The attributes only: the lower chance to be crit has nothing to change here.",
+      "source": "sim/druid/talents.go"
+    },
+    {
+      "className": "Druid",
+      "talentId": 1794,
+      "talent": "Survival of the Fittest",
+      "tree": "Feral",
+      "maxRank": 3,
+      "kind": "statFactor",
+      "unit": "fraction per rank",
+      "perRank": 0.01,
+      "stat": "spirit",
+      "caveat": "The attributes only: the lower chance to be crit has nothing to change here.",
       "source": "sim/druid/talents.go"
     },
     {
@@ -1829,25 +1894,6 @@
     },
     {
       "className": "Shaman",
-      "talent": "Elemental Fury / Concussion / Call of Thunder",
-      "talents": [
-        {
-          "talentId": 565,
-          "talent": "Elemental Fury"
-        },
-        {
-          "talentId": 563,
-          "talent": "Concussion"
-        },
-        {
-          "talentId": 562,
-          "talent": "Call of Thunder"
-        }
-      ],
-      "reason": "Spell-side talents with nowhere to attach: Elemental Fury raises spell *crit damage*, which has no field, and Concussion and Call of Thunder are scoped to named Nature spells, which TalentModifiers has no per-spell field for. (This used to say no spell school was recorded; abilities record one now, and Demonic Sacrifice, the one school-scoped talent ingested, reads it. The reason before that, that calculateCasterDps took no talents, stopped being true on 2026-08-19.)"
-    },
-    {
-      "className": "Shaman",
       "talent": "Shamanistic Rage / Stormstrike (Nature debuff)",
       "talents": [
         {
@@ -1864,7 +1910,7 @@
     },
     {
       "className": "Shaman",
-      "talent": "Call of Flame / Improved Lightning Shield / Lightning Mastery / Lightning Overload / Improved Healing Wave / Healing Way / Improved Chain Heal / Earth Shield",
+      "talent": "Call of Flame / Improved Lightning Shield / Improved Healing Wave / Healing Way / Improved Chain Heal / Earth Shield",
       "talents": [
         {
           "talentId": 561,
@@ -1873,14 +1919,6 @@
         {
           "talentId": 607,
           "talent": "Improved Lightning Shield"
-        },
-        {
-          "talentId": 721,
-          "talent": "Lightning Mastery"
-        },
-        {
-          "talentId": 1686,
-          "talent": "Lightning Overload"
         },
         {
           "talentId": 586,
@@ -1899,7 +1937,7 @@
           "talent": "Earth Shield"
         }
       ],
-      "reason": "Change particular spells (Fire totems, Lightning Shield, Lightning Bolt's cast time and its second bolt, Healing Wave, Chain Heal) or teach Earth Shield. TalentModifiers has no per-spell field for them, so none applies, even to Lightning Bolt and Chain Heal, which the Elemental and Restoration estimates cast."
+      "reason": "Change particular spells no damage estimate casts (Fire totems, Lightning Shield, Healing Wave), strengthen Chain Heal, which the healer path prices with no talents, or teach Earth Shield."
     },
     {
       "className": "Shaman",
@@ -2005,22 +2043,14 @@
     },
     {
       "className": "Shaman",
-      "talent": "Purification / Tidal Mastery / Elemental Precision",
+      "talent": "Purification",
       "talents": [
         {
           "talentId": 592,
           "talent": "Purification"
-        },
-        {
-          "talentId": 594,
-          "talent": "Tidal Mastery"
-        },
-        {
-          "talentId": 1685,
-          "talent": "Elemental Precision"
         }
       ],
-      "reason": "Scoped to kinds of spell rather than to the character: +10% healing (there is no healing multiplier field), crit for healing and Lightning spells, and hit for Fire, Frost and Nature spells. Upstream does not write them in talents.go."
+      "reason": "+10% healing, and there is no healing multiplier field."
     },
     {
       "className": "Druid",
@@ -2032,17 +2062,6 @@
         }
       ],
       "reason": "Reduces threat, which nothing here scores."
-    },
-    {
-      "className": "Druid",
-      "talent": "Survival of the Fittest",
-      "talents": [
-        {
-          "talentId": 1794,
-          "talent": "Survival of the Fittest"
-        }
-      ],
-      "reason": "Reduces the chance to be crit, which the damage path does not model."
     },
     {
       "className": "Druid",
@@ -2092,31 +2111,11 @@
     },
     {
       "className": "Druid",
-      "talent": "Starlight Wrath / Focused Starlight / Improved Moonfire / Vengeance / Moonfury / Wrath of Cenarius / Insect Swarm / Brambles",
+      "talent": "Improved Moonfire / Insect Swarm / Brambles",
       "talents": [
-        {
-          "talentId": 762,
-          "talent": "Starlight Wrath"
-        },
-        {
-          "talentId": 1822,
-          "talent": "Focused Starlight"
-        },
         {
           "talentId": 763,
           "talent": "Improved Moonfire"
-        },
-        {
-          "talentId": 792,
-          "talent": "Vengeance"
-        },
-        {
-          "talentId": 790,
-          "talent": "Moonfury"
-        },
-        {
-          "talentId": 1786,
-          "talent": "Wrath of Cenarius"
         },
         {
           "talentId": 788,
@@ -2127,7 +2126,7 @@
           "talent": "Brambles"
         }
       ],
-      "reason": "Change particular Balance spells (Starfire's and Wrath's cast time, crit, crit damage, damage and coefficient, Moonfire, Thorns, Entangling Roots) or teach Insect Swarm. TalentModifiers has no per-spell field for them, so none applies, even to Starfire, which the Balance estimate casts."
+      "reason": "Change or teach spells no estimate casts: Moonfire, Insect Swarm, Thorns and Entangling Roots. The Balance estimate casts Starfire alone."
     },
     {
       "className": "Druid",
@@ -2200,12 +2199,8 @@
     },
     {
       "className": "Druid",
-      "talent": "Nature's Grace / Nature's Swiftness / Force of Nature",
+      "talent": "Nature's Swiftness / Force of Nature",
       "talents": [
-        {
-          "talentId": 789,
-          "talent": "Nature's Grace"
-        },
         {
           "talentId": 831,
           "talent": "Nature's Swiftness"
@@ -2215,7 +2210,7 @@
           "talent": "Force of Nature"
         }
       ],
-      "reason": "A faster cast after a spell crit, an instant cast, and treants on a cooldown. Each needs a timeline, and nothing here models the treants."
+      "reason": "An instant cast, and treants on a cooldown. The Balance estimate prices neither: no Balance build takes the first, and nothing here models the treants."
     },
     {
       "className": "Druid",
@@ -2471,110 +2466,33 @@
     },
     {
       "className": "Mage",
-      "talent": "Ignite / Winter's Chill",
+      "talent": "Winter's Chill",
       "talents": [
-        {
-          "talentId": 34,
-          "talent": "Ignite"
-        },
         {
           "talentId": 68,
           "talent": "Winter's Chill"
         }
       ],
-      "reason": "Per-spell and school-scoped: Ignite is a burn left by Fire crits, and Winter's Chill a stacking debuff Frost spells keep up (the Buffs tab carries the debuff itself). Each needs a timeline or a per-spell field TalentModifiers does not have."
+      "reason": "A stacking debuff Frost spells keep up on the target. The Buffs tab carries it at a full stack, and the estimate reads it from there rather than from the talent."
     },
     {
       "className": "Mage",
-      "talent": "Empowered Fireball / Empowered Frostbolt",
-      "talents": [
-        {
-          "talentId": 1734,
-          "talent": "Empowered Fireball"
-        },
-        {
-          "talentId": 1740,
-          "talent": "Empowered Frostbolt"
-        }
-      ],
-      "reason": "Raise one spell's coefficient; the generic cast profile has no per-spell coefficient to raise."
-    },
-    {
-      "className": "Mage",
-      "talent": "Arcane Subtlety / Arcane Focus / Elemental Precision",
+      "talent": "Arcane Subtlety",
       "talents": [
         {
           "talentId": 74,
           "talent": "Arcane Subtlety"
-        },
-        {
-          "talentId": 76,
-          "talent": "Arcane Focus"
-        },
-        {
-          "talentId": 1649,
-          "talent": "Elemental Precision"
         }
       ],
-      "reason": "Hit and resistance scoped to schools: Arcane Focus is Arcane hit, Elemental Precision Fire and Frost hit (and cheaper Fire and Frost spells), Arcane Subtlety lowers the target's resistances. The spell hit field is character-wide, so an Arcane Mage would collect Elemental Precision's hit, and target resistances are not modelled. Upstream does not write them in talents.go."
+      "reason": "Lowers the target's resistances. The encounter data gives a boss none but what its level does, which nothing lowers."
     },
     {
       "className": "Mage",
-      "talent": "Critical Mass / Pyromaniac / Fire Power / Piercing Ice / Arctic Winds",
+      "talent": "Empowered Arcane Missiles / Incineration / Improved Flamestrike / Improved Cone of Cold / Wand Specialization / Pyroblast / Blast Wave / Dragon's Breath / Summon Water Elemental",
       "talents": [
-        {
-          "talentId": 33,
-          "talent": "Critical Mass"
-        },
-        {
-          "talentId": 1733,
-          "talent": "Pyromaniac"
-        },
-        {
-          "talentId": 35,
-          "talent": "Fire Power"
-        },
-        {
-          "talentId": 61,
-          "talent": "Piercing Ice"
-        },
-        {
-          "talentId": 1738,
-          "talent": "Arctic Winds"
-        }
-      ],
-      "reason": "Fire and Frost crit and damage. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write these in talents.go, which is all this ingest reads, and school-scoped crit has no field. Arctic Winds also lowers the chance to be hit."
-    },
-    {
-      "className": "Mage",
-      "talent": "Spell Power / Ice Shards",
-      "talents": [
-        {
-          "talentId": 1826,
-          "talent": "Spell Power"
-        },
-        {
-          "talentId": 73,
-          "talent": "Ice Shards"
-        }
-      ],
-      "reason": "Raise spell crit damage, for all spells and for Frost spells. There is no crit-damage field for talents, the same gap as Elemental Fury."
-    },
-    {
-      "className": "Mage",
-      "talent": "Arcane Impact / Empowered Arcane Missiles / Improved Fireball / Incineration / Improved Flamestrike / Improved Frostbolt / Improved Cone of Cold / Wand Specialization / Pyroblast / Blast Wave / Dragon's Breath / Summon Water Elemental",
-      "talents": [
-        {
-          "talentId": 81,
-          "talent": "Arcane Impact"
-        },
         {
           "talentId": 1727,
           "talent": "Empowered Arcane Missiles"
-        },
-        {
-          "talentId": 26,
-          "talent": "Improved Fireball"
         },
         {
           "talentId": 1141,
@@ -2583,10 +2501,6 @@
         {
           "talentId": 31,
           "talent": "Improved Flamestrike"
-        },
-        {
-          "talentId": 37,
-          "talent": "Improved Frostbolt"
         },
         {
           "talentId": 64,
@@ -2613,7 +2527,7 @@
           "talent": "Summon Water Elemental"
         }
       ],
-      "reason": "Change particular spells (Arcane Blast's crit, Arcane Missiles, Fireball's and Frostbolt's cast time, Fire Blast, Scorch, Flamestrike, Cone of Cold, wands) or teach a spell or the Water Elemental. TalentModifiers has no per-spell field for them, so none applies, even to Arcane Blast, Fireball and Frostbolt, which the estimates cast; nothing here models the Water Elemental."
+      "reason": "Change particular spells no estimate casts (Arcane Missiles, Fire Blast, Scorch, Flamestrike, Cone of Cold, wands) or teach a spell or the Water Elemental, whose damage has not been read."
     },
     {
       "className": "Mage",
@@ -2716,15 +2630,11 @@
     },
     {
       "className": "Priest",
-      "talent": "Improved Power Word: Shield / Focused Power / Divine Fury / Searing Light / Surge of Light / Improved Shadow Word: Pain / Improved Mind Blast / Shadow Power / Reflective Shield / Wand Specialization / Holy Nova / Lightwell",
+      "talent": "Improved Power Word: Shield / Divine Fury / Searing Light / Surge of Light / Reflective Shield / Wand Specialization / Holy Nova / Lightwell",
       "talents": [
         {
           "talentId": 343,
           "talent": "Improved Power Word: Shield"
-        },
-        {
-          "talentId": 1771,
-          "talent": "Focused Power"
         },
         {
           "talentId": 1181,
@@ -2737,18 +2647,6 @@
         {
           "talentId": 1766,
           "talent": "Surge of Light"
-        },
-        {
-          "talentId": 482,
-          "talent": "Improved Shadow Word: Pain"
-        },
-        {
-          "talentId": 481,
-          "talent": "Improved Mind Blast"
-        },
-        {
-          "talentId": 1778,
-          "talent": "Shadow Power"
         },
         {
           "talentId": 1773,
@@ -2767,30 +2665,18 @@
           "talent": "Lightwell"
         }
       ],
-      "reason": "Change particular spells (Power Word: Shield, Smite and Mind Blast's hit, Smite, Holy Fire and the big heals' cast time, a free instant Smite after a crit, Shadow Word: Pain's duration, Mind Blast's cooldown and crit, wands) or teach Holy Nova or Lightwell. TalentModifiers has no per-spell field for them, so none applies, even to Shadow Word: Pain and Mind Blast, which the Shadow estimate casts."
+      "reason": "Change particular spells no damage estimate casts (Power Word: Shield, Smite, Holy Fire, the big heals, wands) or teach Holy Nova or Lightwell."
     },
     {
       "className": "Priest",
-      "talent": "Holy Specialization / Shadow Focus / Darkness / Shadowform",
+      "talent": "Holy Specialization",
       "talents": [
         {
           "talentId": 401,
           "talent": "Holy Specialization"
-        },
-        {
-          "talentId": 463,
-          "talent": "Shadow Focus"
-        },
-        {
-          "talentId": 462,
-          "talent": "Darkness"
-        },
-        {
-          "talentId": 521,
-          "talent": "Shadowform"
         }
       ],
-      "reason": "Scoped to a school: Holy crit, Shadow hit, Shadow damage. A school damage multiplier exists (Demonic Sacrifice uses it), but upstream does not write these in talents.go, which is all this ingest reads, and school-scoped hit and crit have no field. Shadowform also cuts physical damage taken."
+      "reason": "Holy crit, and the healer path reads no talent scoped to a school."
     },
     {
       "className": "Priest",
@@ -3465,6 +3351,55 @@
     },
     {
       "className": "Shaman",
+      "kind": "spell",
+      "talentId": 721,
+      "talent": "Lightning Mastery",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Shaman",
+      "kind": "spell",
+      "talentId": 563,
+      "talent": "Concussion",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Shaman",
+      "kind": "spell",
+      "talentId": 562,
+      "talent": "Call of Thunder",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Shaman",
+      "kind": "spell",
+      "talentId": 594,
+      "talent": "Tidal Mastery",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Shaman",
+      "kind": "spell",
+      "talentId": 565,
+      "talent": "Elemental Fury",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Shaman",
+      "kind": "spell",
+      "talentId": 1685,
+      "talent": "Elemental Precision",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Shaman",
+      "kind": "spell",
+      "talentId": 1686,
+      "talent": "Lightning Overload",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Shaman",
       "kind": "utility",
       "talentId": 564,
       "talent": "Convection"
@@ -3579,6 +3514,48 @@
       "talentId": 1785,
       "talent": "Improved Faerie Fire",
       "debuff": "improved-faerie-fire"
+    },
+    {
+      "className": "Druid",
+      "kind": "spell",
+      "talentId": 762,
+      "talent": "Starlight Wrath",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Druid",
+      "kind": "spell",
+      "talentId": 1822,
+      "talent": "Focused Starlight",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Druid",
+      "kind": "spell",
+      "talentId": 792,
+      "talent": "Vengeance",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Druid",
+      "kind": "spell",
+      "talentId": 790,
+      "talent": "Moonfury",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Druid",
+      "kind": "spell",
+      "talentId": 1786,
+      "talent": "Wrath of Cenarius",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Druid",
+      "kind": "spell",
+      "talentId": 789,
+      "talent": "Nature's Grace",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
     },
     {
       "className": "Druid",
@@ -3810,6 +3787,111 @@
     },
     {
       "className": "Mage",
+      "kind": "spell",
+      "talentId": 76,
+      "talent": "Arcane Focus",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 81,
+      "talent": "Arcane Impact",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 1826,
+      "talent": "Spell Power",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 1649,
+      "talent": "Elemental Precision",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 26,
+      "talent": "Improved Fireball",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 1734,
+      "talent": "Empowered Fireball",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 33,
+      "talent": "Critical Mass",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 1733,
+      "talent": "Pyromaniac",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 35,
+      "talent": "Fire Power",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 34,
+      "talent": "Ignite",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 37,
+      "talent": "Improved Frostbolt",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 1740,
+      "talent": "Empowered Frostbolt",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 73,
+      "talent": "Ice Shards",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 61,
+      "talent": "Piercing Ice",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
+      "kind": "spell",
+      "talentId": 1738,
+      "talent": "Arctic Winds",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Mage",
       "kind": "utility",
       "talentId": 75,
       "talent": "Arcane Concentration"
@@ -3969,6 +4051,55 @@
       "talent": "Inner Focus",
       "spec": "Shadow",
       "note": "A one-charge cooldown, priced in `classCooldowns.ts` as one better cast each time it comes off cooldown: one Mind Blast with 25% more crit chance."
+    },
+    {
+      "className": "Priest",
+      "kind": "spell",
+      "talentId": 463,
+      "talent": "Shadow Focus",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Priest",
+      "kind": "spell",
+      "talentId": 462,
+      "talent": "Darkness",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Priest",
+      "kind": "spell",
+      "talentId": 521,
+      "talent": "Shadowform",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Priest",
+      "kind": "spell",
+      "talentId": 1778,
+      "talent": "Shadow Power",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Priest",
+      "kind": "spell",
+      "talentId": 1771,
+      "talent": "Focused Power",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Priest",
+      "kind": "spell",
+      "talentId": 481,
+      "talent": "Improved Mind Blast",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
+    },
+    {
+      "className": "Priest",
+      "kind": "spell",
+      "talentId": 482,
+      "talent": "Improved Shadow Word: Pain",
+      "note": "It changes particular spells, and the simulator prices it on each spell it changes (`spellTalents.ts`)."
     },
     {
       "className": "Priest",

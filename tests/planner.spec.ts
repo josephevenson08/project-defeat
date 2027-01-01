@@ -513,7 +513,9 @@ import {
 } from '../src/domain/talents/talentModifiers'
 import { applyRacialTraits, racialPetDamageMultiplier } from '../src/domain/character/applyRacialTraits'
 import { fillerCastsWithTaps, lifeTapMana, LIFE_TAP } from '../src/domain/simulation/lifeTap'
-import { impactCoefficient, spellCritMultiplierWith, spellTalents, talentedSpell } from '../src/domain/simulation/spellTalents'
+import { emptyStats } from '../src/domain/stats/statTypes'
+import { impactCoefficient, spellCritMultiplierWith, spellCritWorth, spellHitTalents, spellTalents, talentedSpell } from '../src/domain/simulation/spellTalents'
+import { partialResistFactor } from '../src/domain/simulation/spellTable'
 import { createEmptyStats } from '../src/domain/stats/statUtils'
 import {
   averagedCooldownEffect,
@@ -5928,6 +5930,76 @@ test('Windfury rolls on both hands, and the proc rate is the one a real log show
  * it went with it.
  */
 
+/**
+ * wowsims' own stored results at the pinned commit (`sim/<class>/Test<Spec>.results` @3301fca), full
+ * buffs, one target: the stats it worked out (`CharacterStats-Default`, its school's spell power added),
+ * and the DPS it got over its two fight lengths, 300 and 60 seconds (`test_utils.go`). Fire, Frost and
+ * Elemental wear Phase 1 gear, as does the first Balance; Shadow Phase 3; Destruction Phase 4.
+ *
+ * A second yardstick beside the logs, read on 2027-01-01, because it answers a question the logs cannot:
+ * whether a spec that reads high is counted twice. `aboveLogs` is the highest of its stored results for
+ * the spec in Phase 1 or 2 gear, which is what shows that an ideal fight passes the 95th percentile.
+ */
+const wowsimsRuns: readonly {
+  className: TbcClass
+  spec: TbcSpec
+  race: TbcRace
+  stats: { spellPower: number; spellHitRating: number; spellCritRating: number; spellHasteRating?: number; mp5: number }
+  debuffs: readonly string[]
+  /** Bloodlust and Drums of Battle, where its buff list has them. */
+  lust?: true
+  drums?: true
+  /** Its improved Curse of the Elements is 13%, this app's 10%. */
+  improvedCurse?: true
+  long: number
+  short: number
+  aboveLogs?: number
+}[] = [
+  { className: 'Mage', spec: 'Fire', race: 'Troll', stats: { spellPower: 978 + 351, spellHitRating: 197, spellCritRating: 592, mp5: 100 }, debuffs: ['curse-of-elements', 'misery', 'improved-scorch', 'improved-seal-of-the-crusader'], lust: true, drums: true, improvedCurse: true, long: 1569.8, short: 2356.3, aboveLogs: 1569.8 },
+  { className: 'Mage', spec: 'Frost', race: 'Troll', stats: { spellPower: 978 + 80, spellHitRating: 197, spellCritRating: 592, mp5: 100 }, debuffs: ['curse-of-elements', 'misery', 'winters-chill', 'improved-seal-of-the-crusader'], lust: true, drums: true, improvedCurse: true, long: 1633.2, short: 2215.9, aboveLogs: 1633.2 },
+  { className: 'Shaman', spec: 'Elemental', race: 'Troll', stats: { spellPower: 1157 + 123, spellHitRating: 112, spellCritRating: 693, mp5: 334 }, debuffs: ['misery', 'improved-seal-of-the-crusader'], lust: true, drums: true, long: 1512, short: 1858.3, aboveLogs: 1512 },
+  { className: 'Druid', spec: 'Balance', race: 'Tauren', stats: { spellPower: 1003 + 352, spellHitRating: 160, spellCritRating: 536, mp5: 228 }, debuffs: ['curse-of-elements', 'misery'], drums: true, improvedCurse: true, long: 1307.8, short: 1356.3, aboveLogs: 1439.4 },
+  { className: 'Priest', spec: 'Shadow', race: 'Undead', stats: { spellPower: 1323 + 238, spellHitRating: 175, spellCritRating: 559, spellHasteRating: 177, mp5: 142 }, debuffs: ['curse-of-elements', 'misery', 'shadow-weaving'], improvedCurse: true, long: 1519.7, short: 1543.3 },
+  { className: 'Warlock', spec: 'Destruction', race: 'Human', stats: { spellPower: 1463 + 134, spellHitRating: 189, spellCritRating: 596, spellHasteRating: 208, mp5: 50 }, debuffs: ['curse-of-elements', 'misery'], lust: true, drums: true, improvedCurse: true, long: 1827.9, short: 2297 },
+]
+
+test("on wowsims' own stats, no caster reads above what wowsims gets", () => {
+  /*
+   * **The check for something counted twice, and it needs no players.** The same stats, debuffs and
+   * talents into both models: what this one leaves out (trinkets, a meta gem's crit damage, the Water
+   * Elemental, cooldowns lined up with Bloodlust) makes it read low, and nothing but a double count or
+   * a cost left out makes it read high. Bloodlust and Drums are averaged over the fight by hand here,
+   * because the app's own Bloodlust assumes a fight of 116 seconds.
+   *
+   * Over 60 seconds mana is no limit to either, so every spec must read below. Over 300, wowsims' Fire
+   * Mage runs out (it drinks Flame Caps instead of mana gems) and this model has no mana to run out
+   * of, so it is allowed the tenth it reads above.
+   */
+  const ratios: string[] = []
+  for (const run of wowsimsRuns) {
+    const points = talentBuilds.builds.find((build) => build.className === run.className && build.spec === run.spec)!.points as Record<number, number>
+    const at = (seconds: 300 | 60) => {
+      const drums = run.drums ? (80 * Math.ceil(seconds / 120) * 30) / seconds : 0
+      const lust = run.lust ? (30 * 40) / seconds : 0
+      const stats = {
+        ...emptyStats,
+        ...run.stats,
+        spellHasteRating: (run.stats.spellHasteRating ?? 0) + drums + lust * RATING_PER_PERCENT.spellHaste,
+      }
+      const character: CharacterProfile = { faction: 'Horde', race: run.race, className: run.className, spec: run.spec }
+      const { scoreExact } = calculateSimulation(character, defaultGear, stats, 'Caster DPS', run.debuffs, undefined, points)
+      return (scoreExact * (run.improvedCurse ? 1.13 / 1.1 : 1)) / (seconds === 300 ? run.long : run.short)
+    }
+    const [long, short] = [at(300), at(60)]
+    ratios.push(`${run.spec} ${long.toFixed(2)} / ${short.toFixed(2)}`)
+    const name = `${run.spec} ${run.className}`
+    expect(short, `${name} over 60 seconds: above wowsims is something counted twice`).toBeLessThan(1)
+    expect(long, `${name} over 300 seconds`).toBeLessThan(run.spec === 'Fire' ? 1.12 : 1)
+    expect(long, `${name} is the same spec, not a fraction of it`).toBeGreaterThan(0.75)
+  }
+  console.log(`\nOn wowsims' stats, this model over wowsims (300s / 60s): ${ratios.join(', ')}`)
+})
+
 test('every DPS spec is measured against what players actually parse', () => {
   /*
    * **The simulator had no way to be wrong.** Every number it produced was internally consistent and
@@ -6045,20 +6117,27 @@ ${talentBuilds.buildCount - 2} of 20 specs use a wowsims raiding build, Subtlety
   expect(dpsReference).toHaveLength(20)
 
   /*
-   * **No spec may read above its reference**, and this is the assertion with teeth.
+   * **No spec may read above its reference unless wowsims does too**, and this is the assertion with teeth.
    *
-   * The model understates everywhere, so a spec that suddenly reads *high* is not good news — it is a
-   * double-count, a multiplier applied twice, or a proc rate taken literally when it should not have
-   * been. That failure mode has already happened once this session: upstream's 0.36 Windfury constant
-   * predicted nearly double the procs a real log shows. A one-directional bound catches the next one
-   * without needing to be retuned every time the model improves.
+   * A spec that suddenly reads *high* is not good news by itself: it has been a double count, a multiplier
+   * applied twice, and a proc rate taken literally (upstream's 0.36 Windfury constant predicted nearly
+   * double the procs a real log shows). So the bound holds for every spec but the ones shown to be
+   * neither: wowsims' stored result for the spec is above the same 95th percentile, and on wowsims' own
+   * stats this model reads below it (the test above). Four casters, since their spell talents were
+   * priced (2027-01-01). A best case stands still with every buff and mana that never runs out, and
+   * the top 5% of real fights do not.
    */
-  for (const row of rows) {
-    if (row.thin) continue
-    expect(row.modelled, `${row.spec} reads above what players parse, which means something is counted twice`).toBeLessThan(
-      row.target,
-    )
+  const aboveLogs = rows.filter((row) => !row.thin && row.modelled >= row.target)
+  for (const row of aboveLogs) {
+    const run = wowsimsRuns.find((each) => `${each.className} ${each.spec}` === row.spec)
+    expect(run?.aboveLogs ?? 0, `${row.spec} reads above what players parse, and nothing shows it is not counted twice`).toBeGreaterThan(row.target)
   }
+  expect(aboveLogs.map((row) => row.spec).sort(), 'exactly these, until something is read or fixed').toEqual([
+    'Druid Balance',
+    'Mage Fire',
+    'Mage Frost',
+    'Shaman Elemental',
+  ])
 
   /*
    * **One spec is exempt, by the owner's call (2026-11-02), and the exemption is data, not a skip.**
@@ -6086,7 +6165,7 @@ ${talentBuilds.buildCount - 2} of 20 specs use a wowsims raiding build, Subtlety
    * Pinned loosely on purpose: the bound is what the prose claims, so improving the model fails this
    * and forces the sentence to be rewritten, which is the point.
    */
-  const firm = rows.filter((row) => !row.thin)
+  const firm = rows.filter((row) => !row.thin && row.ratio >= 1)
   const best = Math.min(...firm.map((row) => row.ratio))
   const worst = Math.max(...firm.map((row) => row.ratio))
 
@@ -6099,10 +6178,13 @@ ${talentBuilds.buildCount - 2} of 20 specs use a wowsims raiding build, Subtlety
    * Failing on an improvement is the feature. It is the only thing that has reliably forced this
    * project's prose to keep up with its code.
    */
-  expect(best, 'featureFlags.ts claims the best spec is around 1.00x').toBeGreaterThan(1)
+  expect(best, 'featureFlags.ts claims the closest spec below its players is around 1.01x').toBeGreaterThan(1)
   expect(best).toBeLessThan(1.1)
-  expect(worst, 'featureFlags.ts claims the worst spec is around 1.81x').toBeGreaterThan(1.75)
-  expect(worst).toBeLessThan(1.9)
+  expect(worst, 'featureFlags.ts claims the worst spec is around 1.72x').toBeGreaterThan(1.65)
+  expect(worst).toBeLessThan(1.8)
+  const highest = Math.max(...rows.filter((row) => !row.thin).map((row) => 1 / row.ratio))
+  expect(highest, 'and that the furthest above, Frost, is around 1.43x').toBeGreaterThan(1.35)
+  expect(highest).toBeLessThan(1.5)
 })
 
 test('a multiplier on a derived stat is applied after the stat is derived', () => {
@@ -6284,13 +6366,15 @@ test('a channel is the filler, not a DoT to be maintained', () => {
   expect(critRow(/^Mind Flay DPS/), 'a channel does not crit in TBC').toBe(row(/^Mind Flay DPS/))
 
   /*
-   * And Vampiric Touch is flagged, which is the honest half: wowsims does not implement it at the
-   * pinned commit, so its coefficient is the duration/15 formula rather than a sourced value — and
-   * three of the four Affliction DoTs turned out to be overrides rather than the formula.
+   * And Vampiric Touch's 0.2 a tick is sourced. It was flagged as derived from duration/15 until
+   * 2027-01-01, on the belief that wowsims had no file for it at the pinned commit; `vampiric_touch.go`
+   * is there and says `BaseDamageConfigMagicNoRoll(650/5, 0.2)`.
    */
   const vt = getRotationAbilities('Priest', 'Shadow').find((ability) => ability.name === 'Vampiric Touch')!
-  expect(vt.needsVerification, 'a derived coefficient must say so').toBe(true)
+  expect(vt.needsVerification, 'read, not derived').toBeFalsy()
   expect(vt.scaling.basis).toBe('duration/15')
+  expect(vt.scaling.spellPowerCoefficientPerTick).toBe(0.2)
+  expect(vt.periodic).toMatchObject({ ticks: 5, tickIntervalSeconds: 3, perTickBaseAmount: 130 })
 })
 
 test('only a spec with a rage bar is told its rage income', () => {
@@ -6925,11 +7009,12 @@ test('warlock spell talents change the spells they name, and a warlock pays for 
   /*
    * The talents the ingest cannot read, because they live in wowsims' spell files rather than
    * talents.go, priced by hand in `spellTalents.ts` (2026-12-14). Each is listed in the ingest as a
-   * `spell` talent so the caveat stops naming it, and the two lists must name the same talents.
+   * `spell` talent so the caveat stops naming it, and the two lists must name the same talents. The
+   * mage's, shaman's, priest's and druid's joined them on 2027-01-01.
    */
-  const warlockTalents = getTalentData('Warlock')!.trees.flatMap((tree) => tree.talents)
   for (const entry of spellTalents) {
-    expect(warlockTalents.find((talent) => talent.id === entry.talentId)?.name, `${entry.talent} is that talent`).toBe(entry.talent)
+    const talents = getTalentData(entry.className)!.trees.flatMap((tree) => tree.talents)
+    expect(talents.find((talent) => talent.id === entry.talentId)?.name, `${entry.talent} is that talent`).toBe(entry.talent)
   }
   const listed = rawTalentEffects.notRead.filter((each) => each.kind === 'spell').map((each) => each.talentId)
   expect(new Set(listed), 'the ingest lists exactly these, plus Improved Life Tap').toEqual(
@@ -6998,6 +7083,101 @@ test('warlock spell talents change the spells they name, and a warlock pays for 
     expect(Number(tapping?.value)).toBeLessThan(20)
   }
   expect(bestCaseSimulation('Mage', 'Fire', 'Caster DPS').result.breakdown.some((row) => row.label === 'Time spent on Life Tap')).toBe(false)
+})
+
+test("the other casters' spell talents change the spells they name, by what wowsims and the tooltip say", () => {
+  const pointsOf = (className: TbcClass, spec: TbcSpec) =>
+    talentBuilds.builds.find((build) => build.className === className && build.spec === spec)!.points as Record<number, number>
+  const spell = (className: TbcClass, spec: TbcSpec, name: string) =>
+    talentedSpell(
+      sampleSignatureAbilities.find((ability) => ability.className === className && ability.spec === spec && ability.name === name)!,
+      className,
+      pointsOf(className, spec),
+    )
+  const worth = (each: ReturnType<typeof spell>) => spellCritWorth(SPELL_CRIT_DAMAGE_MULTIPLIER, each)
+
+  // Arcane Blast: Arcane Focus's 10% hit, Arcane Impact's 6% crit, Spell Power's half again the crit bonus.
+  const blast = spell('Mage', 'Arcane', 'Arcane Blast')
+  expect(blast).toMatchObject({ hitChance: 0.1, critBonus: 0.5, damageMultiplier: 1, critBurn: 0 })
+  expect(blast.critChance).toBeCloseTo(0.06, 10)
+  expect(worth(blast)).toBeCloseTo(1.75, 10)
+
+  // Fireball: 3.0 seconds, 1.15 of spell power, 9% crit, 10% damage, 3% hit, and Ignite's 40% of the whole crit: 1.5 × 1.4.
+  const fireball = spell('Mage', 'Fire', 'Fireball')
+  expect(fireball.ability.castTimeSeconds).toBeCloseTo(3, 10)
+  expect(fireball.ability.scaling.spellPowerCoefficient).toBeCloseTo(1.15, 10)
+  expect(fireball.critChance).toBeCloseTo(0.09, 10)
+  expect(fireball.damageMultiplier).toBeCloseTo(1.1, 10)
+  expect(fireball.hitChance, "the tooltip's 3%, not doubled").toBeCloseTo(0.03, 10)
+  expect(worth(fireball), 'Ignite is a share of the crit, not of its bonus').toBeCloseTo(2.1, 10)
+
+  // Frostbolt: 2.5 seconds, 0.1 more of spell power, a 100% crit bonus, 6% and 5% multiplied; binary, so nothing resisted in part.
+  const frostbolt = spell('Mage', 'Frost', 'Frostbolt')
+  expect(frostbolt.ability.castTimeSeconds).toBeCloseTo(2.5, 10)
+  expect(frostbolt.ability.scaling.spellPowerCoefficient).toBeCloseTo(0.8143 + 0.1, 10)
+  expect(frostbolt.damageMultiplier).toBeCloseTo(1.06 * 1.05, 10)
+  expect(worth(frostbolt)).toBeCloseTo(2, 10)
+  expect(frostbolt.ability.binary).toBe(true)
+
+  // Lightning Bolt: 2.0 seconds, 10% crit from two trees, Elemental Fury's 100%, and a fifth of bolts fire a second at half damage.
+  const bolt = spell('Shaman', 'Elemental', 'Lightning Bolt')
+  expect(bolt.ability.castTimeSeconds).toBeCloseTo(2, 10)
+  expect(bolt.critChance).toBeCloseTo(0.1, 10)
+  expect(bolt.hitChance).toBeCloseTo(0.06, 10)
+  expect(bolt.damageMultiplier).toBeCloseTo(1.05, 10)
+  expect(bolt.freeCopy).toBeCloseTo(0.2 * 0.5, 10)
+  expect(worth(bolt)).toBeCloseTo(2, 10)
+
+  // Starfire: 3.0 seconds, 1.2 of spell power, 4% crit, a 100% crit bonus, and Nature's Grace's half second after a crit.
+  const starfire = spell('Druid', 'Balance', 'Starfire')
+  expect(starfire.ability.castTimeSeconds).toBeCloseTo(3, 10)
+  expect(starfire.ability.scaling.spellPowerCoefficient).toBeCloseTo(1.2, 10)
+  expect(starfire.critChance).toBeCloseTo(0.04, 10)
+  expect(starfire.castTimeAfterCrit).toBe(0.5)
+  expect(worth(starfire)).toBeCloseTo(2, 10)
+  // No rotation casts a spell with it: the estimate shortens the average cast on the single-spell path only.
+  for (const { className, specs } of tbcClasses) {
+    for (const spec of specs) {
+      const rotation = getRotationAbilities(className, spec)
+      if (rotation.length < 2) continue
+      for (const ability of rotation) expect(talentedSpell(ability, className, { 789: 1 }).castTimeAfterCrit, `${spec} ${ability.name}`).toBe(0)
+    }
+  }
+
+  // Shadow: Darkness and Shadowform on everything, Mind Blast every 5.5 seconds, Shadow Word: Pain two ticks longer.
+  const mindBlast = spell('Priest', 'Shadow', 'Mind Blast')
+  expect(mindBlast.ability.cooldownSeconds).toBeCloseTo(5.5, 10)
+  expect(mindBlast.critChance).toBeCloseTo(0.12, 10)
+  const pain = spell('Priest', 'Shadow', 'Shadow Word: Pain')
+  expect(pain.ability.periodic).toMatchObject({ ticks: 8, durationSeconds: 24, totalBaseAmount: 8 * 206, perTickBaseAmount: 206 })
+  expect(pain.ability.scaling.spellPowerCoefficient).toBeCloseTo(8 * 0.183, 10)
+  for (const each of [mindBlast, pain, spell('Priest', 'Shadow', 'Mind Flay'), spell('Priest', 'Shadow', 'Vampiric Touch')]) {
+    expect(each.damageMultiplier, each.ability.name).toBeCloseTo(1.1 * 1.15, 10)
+    expect(each.hitChance, each.ability.name).toBeCloseTo(0.1, 10)
+  }
+
+  // And what helps a spell hit is named for the Gear tab.
+  expect(spellHitTalents(blast.ability, 'Mage', pointsOf('Mage', 'Arcane'))).toEqual([{ talent: 'Arcane Focus', value: 0.1 }])
+  expect(spellHitTalents(fireball.ability, 'Mage', { 76: 5 }), 'Arcane Focus does nothing for Fire').toEqual([])
+
+  // No damage caster is told these are missing any more, and each says it is priced.
+  for (const [className, spec] of [['Mage', 'Fire'], ['Mage', 'Frost'], ['Shaman', 'Elemental'], ['Priest', 'Shadow'], ['Druid', 'Balance']] as const) {
+    const note = bestCaseSimulation(className, spec, 'Caster DPS').result.unmodelledTalentNote ?? ''
+    for (const entry of spellTalents.filter((each) => each.className === className)) expect(note, `${spec}: ${entry.talent}`).not.toContain(entry.talent)
+  }
+})
+
+test("a boss's level takes 6% off a spell in partial resists, and nothing off one that slows", () => {
+  // wowsims: 28 resistance at level 73 over a cap of 350, a coefficient of 0.08, on its table's first stretch.
+  const [quarter, half, most] = [0.55, 0.18, 0.03].map((atAThird) => atAThird * 0.24)
+  expect(partialResistFactor(3)).toBeCloseTo(1 - (0.25 * quarter + 0.5 * half + 0.75 * most), 10)
+  expect(partialResistFactor(3)).toBeCloseTo(0.94, 3)
+  expect(partialResistFactor(3, true), 'Frostbolt and Mind Flay are all or nothing').toBe(1)
+  expect(partialResistFactor(0), 'and an equal has no level on you').toBe(1)
+  expect(
+    sampleSignatureAbilities.filter((ability) => ability.binary).map((ability) => ability.name).sort(),
+    "the two wowsims flags SpellFlagBinary",
+  ).toEqual(['Frostbolt', 'Mind Flay'])
 })
 
 test('a school multiplier reaches the spells of that school and no others', () => {
@@ -7942,10 +8122,10 @@ test('the caveat names refused talents that share a group, by id rather than by 
   expect(arms, 'the talent taken, not the group it is filed under').not.toMatch(/Mace|Poleaxe/)
   expect(arms, 'a modelled talent is not a gap').not.toContain('Two-Handed')
 
-  const frost = noteFor('Mage', 'Frost', pointsFor('Mage', [['Arcane Instability', 3], ["Winter's Chill", 5], ['Empowered Frostbolt', 5]]))
+  const frost = noteFor('Mage', 'Frost', pointsFor('Mage', [['Arcane Instability', 3], ["Winter's Chill", 5], ['Summon Water Elemental', 1]]))
   expect(frost).toContain("Winter's Chill")
-  expect(frost).toContain('Empowered Frostbolt')
-  expect(frost, 'nor its group mates').not.toMatch(/Ignite|Combustion|Empowered Fireball/)
+  expect(frost).toContain('Summon Water Elemental')
+  expect(frost, 'nor its group mates').not.toMatch(/Empowered Arcane Missiles|Pyroblast|Blast Wave/)
   expect(frost, 'a modelled talent is not a gap').not.toContain('Arcane Instability')
 
   // Without them the same specs stay quiet: their modelled talents alone are no gap.
@@ -7964,12 +8144,11 @@ test('the caveat names refused talents that share a group, by id rather than by 
   }
 })
 
-test('a Frost Mage is told about the damage talents the estimate never mentioned', () => {
+test('a Frost Mage is told about the damage talents the estimate leaves out', () => {
   /*
    * The last silent gap: talents the ingest neither extracted nor refused reached no caveat at all.
-   * No Frost Mage talent is modelled, and Elemental Precision (Fire and Frost hit), Ice Shards (Frost
-   * crit damage) and Piercing Ice (Frost damage) are core to the spec, so the estimate was low by
-   * all three and said nothing. They are refused by name now, like every talent that changes output.
+   * Elemental Precision, Ice Shards and Piercing Ice were the ones this named until they were priced
+   * per spell (2027-01-01). The Water Elemental is what a Frost Mage's estimate still leaves out.
    */
   const byName = new Map(getTalentData('Mage')!.trees.flatMap((tree) => tree.talents).map((talent) => [talent.name, talent.id]))
   const pointsFor = (entries: readonly (readonly [string, number])[]) =>
@@ -7979,15 +8158,15 @@ test('a Frost Mage is told about the damage talents the estimate never mentioned
   const stats = calculateStats(character, gear)
   const noteFor = (points: Record<number, number>) => calculateSimulation(character, gear, stats, 'Caster DPS', [], undefined, points).unmodelledTalentNote
 
-  const note = noteFor(pointsFor([['Elemental Precision', 3], ['Ice Shards', 5], ['Piercing Ice', 3], ['Arcane Instability', 3]]))
-  expect(note).toContain('Elemental Precision')
-  expect(note).toContain('Ice Shards')
-  expect(note).toContain('Piercing Ice')
-  expect(note, 'a modelled talent is not a gap').not.toContain('Arcane Instability')
+  const note = noteFor(pointsFor([['Summon Water Elemental', 1], ['Molten Fury', 2], ['Ice Shards', 5], ['Arcane Instability', 3]]))
+  expect(note).toContain('Summon Water Elemental')
+  expect(note).toContain('Molten Fury')
+  expect(note, 'a talent priced on its spells is not a gap').not.toContain('Ice Shards')
+  expect(note, 'nor is a modelled one').not.toContain('Arcane Instability')
   expect(note, 'and it points to where each reason is').toMatch(/tooltip on the Talents tab says why/)
 
-  // Elemental Precision alone is enough to be named, and utility alone stays quiet.
-  expect(noteFor(pointsFor([['Elemental Precision', 3]]))).toContain('Elemental Precision')
+  // One alone is enough to be named, and utility alone stays quiet.
+  expect(noteFor(pointsFor([['Summon Water Elemental', 1]]))).toContain('Summon Water Elemental')
   expect(noteFor(pointsFor([['Frostbite', 3], ['Improved Frost Nova', 2], ['Permafrost', 3]])), 'crowd control is not a gap').toBeUndefined()
 })
 

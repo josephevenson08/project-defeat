@@ -71,7 +71,7 @@ import { attackPowerToWhiteDps, computeArmorMitigation, directSpellCoefficient, 
 import { defaultSimulationTarget } from '../../domain/simulation/sampleEncounters'
 import type { SpellSchool } from '../../domain/abilities/abilityTypes'
 import type { SimulationTarget } from '../../domain/simulation/encounterTypes'
-import { computeSpellCritChance, computeSpellHitChance } from '../../domain/simulation/spellTable'
+import { computeSpellCritChance, computeSpellHitChance, partialResistFactor } from '../../domain/simulation/spellTable'
 import {
   classHasTalentEffects,
   classesWithTalentEffects,
@@ -86,7 +86,7 @@ import {
 import type { TalentPoints } from '../../domain/talents/talentTypes'
 import { racialPetDamageMultiplier } from '../../domain/character/applyRacialTraits'
 import { fillerCastsWithTaps, lifeTapMana, LIFE_TAP, type ManaFromTaps } from '../../domain/simulation/lifeTap'
-import { impactCoefficient, spellCritMultiplierWith, talentedSpell } from '../../domain/simulation/spellTalents'
+import { impactCoefficient, spellCritWorth, talentedSpell } from '../../domain/simulation/spellTalents'
 import type { TbcClass } from '../../domain/character/characterTypes'
 import type { CharacterProfile, CharacterRole } from '../character/characterTypes'
 import { twoHanderOccupiesOffHand } from '../../domain/gear/slotCompatibility'
@@ -1435,8 +1435,10 @@ function calculatePhysicalDps(
    * are Nature and a Paladin's seal and judgement Holy, so Misery reaches both and Curse of the
    * Elements neither.
    */
-  const holyTaken = debuffs.schoolDamageTaken.Holy
-  const natureTaken = debuffs.schoolDamageTaken.Nature
+  // A seal and a poison are spells to the boss, and its level resists part of them as it does a caster's.
+  const resisted = partialResistFactor(target.level - PLAYER_LEVEL)
+  const holyTaken = debuffs.schoolDamageTaken.Holy * resisted
+  const natureTaken = debuffs.schoolDamageTaken.Nature * resisted
   // Blood Frenzy's physical damage taken reaches every physical source here: swings, specials, the
   // bleeds and the pets.
   const physicalTaken = debuffs.schoolDamageTaken.Physical
@@ -1859,10 +1861,11 @@ function calculateCasterDps(
    * `computeSpellHitChance` floors miss at 1% and talent hit has to sit on the same side of that
    * floor. Added to the result instead, a hit-capped caster would be pushed past 100%.
    */
-  const spellHitChance = computeSpellHitChance(
-    levelDiff,
-    ratingToFraction(stats.spellHitRating, RATING_PER_PERCENT.spellHit) + talents.spellHitChance,
-  )
+  const hitFromGearAndTalents = ratingToFraction(stats.spellHitRating, RATING_PER_PERCENT.spellHit) + talents.spellHitChance
+  // A spell's own hit talents (Arcane Focus, Shadow Focus, Elemental Precision) join it under the same floor.
+  const hitChanceWith = (ownHit = 0) => computeSpellHitChance(levelDiff, hitFromGearAndTalents + ownHit)
+  // The spell this spec is known by: what the single-cast path casts, and what the breakdown shows.
+  const singleHitChance = hitChanceWith(singleTalents?.hitChance)
   const spellCritChance =
     computeSpellCritChance(ratingToFraction(stats.spellCritRating, RATING_PER_PERCENT.spellCrit) + talents.spellCritChance) +
     debuffs.spellCritTakenBonus
@@ -1876,12 +1879,18 @@ function calculateCasterDps(
     1,
     spellCritChance + (singleSchool ? debuffs.schoolCritTaken[singleSchool] : 0) + (singleTalents?.critChance ?? 0),
   )
-  const singleCritMultiplier = spellCritMultiplierWith(SPELL_CRIT_DAMAGE_MULTIPLIER, singleTalents?.critBonus ?? 0)
+  const singleCritMultiplier = spellCritWorth(SPELL_CRIT_DAMAGE_MULTIPLIER, singleTalents)
   // Percentage haste from buffs is not rating and does not pass through the conversion: Bloodlust is
   // 30% of cast speed whatever the gear says, exactly as it is 30% of swing speed for a melee spec.
   // Icy Veins joins it the same way, averaged over its cooldown.
   const hastePercent = ratingToFraction(stats.spellHasteRating, RATING_PER_PERCENT.spellHaste) + buffs.hastePercent + cooldowns.castSpeed
-  const effectiveCastTime = cast.castTimeSeconds / (1 + hastePercent)
+  /*
+   * Nature's Grace: every crit takes half a second off the next cast, and a spec that casts one spell
+   * back to back spends each before it can earn another, so the average cast is that much shorter times
+   * the chance to crit. No rotation below casts a spell that has it.
+   */
+  const savedByCrits = (singleTalents?.castTimeAfterCrit ?? 0) * singleHitChance * singleCritChance
+  const effectiveCastTime = (cast.castTimeSeconds - savedByCrits) / (1 + hastePercent)
   // A warlock buys its mana back with Life Tap, a global each (`lifeTap.ts`); every other caster's is free.
   const mana: ManaFromTaps | undefined =
     character.className === 'Warlock'
@@ -1901,12 +1910,12 @@ function calculateCasterDps(
    * Sanctity Aura is Holy only and a buff has no school field — so what lands is the school-agnostic
    * kind, which today is Ferocious Inspiration.
    */
-  const singleAbilityDps = expectedDamagePerCast * spellHitChance * castsPerSecond * (1 + buffs.damageMultiplier) * cooldownDamage
+  const singleAbilityDps = expectedDamagePerCast * singleHitChance * castsPerSecond * (1 + buffs.damageMultiplier) * cooldownDamage
 
   const breakdown: SimulationBreakdownEntry[] = [
     { label: 'Base damage per cast', value: round(cast.baseAmount) },
     { label: 'Spell power scaling', value: round(stats.spellPower * cast.coefficient * castsPerSecond) },
-    { label: 'Spell hit chance', value: toPercent(spellHitChance) },
+    { label: 'Spell hit chance', value: toPercent(singleHitChance) },
     { label: 'Spell crit chance', value: toPercent(singleCritChance) },
     { label: 'Casts per second', value: round(castsPerSecond) },
   ]
@@ -1939,6 +1948,8 @@ function calculateCasterDps(
   const talentedRotation = getRotationAbilities(character.className, character.spec).map(talented)
   const rotationAbilities = talentedRotation.map((spell) => spell.ability)
   const talentsOn = (name: string) => talentedRotation.find((spell) => spell.ability.name === name)
+  const hitOn = (name: string) => hitChanceWith(talentsOn(name)?.hitChance)
+  const resistOn = (ability: SignatureAbility | undefined) => partialResistFactor(levelDiff, ability?.binary)
   /*
    * A rotation is "one or more maintained DoTs plus something else", not "two or more DoTs" — the
    * first version required two and quietly left Destruction on the single-ability path, where its one
@@ -1952,7 +1963,7 @@ function calculateCasterDps(
         stats.spellPower,
         (ability) => {
           const spell = talentsOn(ability.name)
-          const multiplier = spellCritMultiplierWith(SPELL_CRIT_DAMAGE_MULTIPLIER, spell?.critBonus ?? 0)
+          const multiplier = spellCritWorth(SPELL_CRIT_DAMAGE_MULTIPLIER, spell)
           return 1 + Math.min(1, spellCritChance + (spell?.critChance ?? 0)) * (multiplier - 1)
         },
         hastePercent,
@@ -1965,7 +1976,12 @@ function calculateCasterDps(
    * still casts something with a school. Applied here rather than inside `damagePerCast` so the two
    * paths read the multiplier from one place.
    */
-  const singleSchoolFactor = (singleSchool ? schoolMultiplier(singleSchool) : 1) * (singleTalents?.damageMultiplier ?? 1)
+  const singleSchoolFactor =
+    (singleSchool ? schoolMultiplier(singleSchool) : 1) *
+    (singleTalents?.damageMultiplier ?? 1) *
+    // Lightning Overload: a landed bolt's free copy, which has to land as well.
+    (1 + singleHitChance * (singleTalents?.freeCopy ?? 0)) *
+    resistOn(cast.ability)
   let dps = singleAbilityDps * singleSchoolFactor
   let casterSources: { name: string; dps: number }[] = [{ name: cast.label, dps }]
 
@@ -1999,7 +2015,7 @@ function calculateCasterDps(
         oneChargeGain(cooldown, {
           hitDamage: damagePerCast * (1 + buffs.damageMultiplier) * cooldownDamage * singleSchoolFactor,
           critChance: singleCritChance,
-          hitChance: spellHitChance,
+          hitChance: singleHitChance,
           critMultiplier: singleCritMultiplier,
           castSeconds: effectiveCastTime,
           gcdSeconds,
@@ -2022,14 +2038,20 @@ function calculateCasterDps(
      * only, and would stop the moment a spec mixed two.
      */
     const schoolFactor = (name: string) => {
-      const school = rotationAbilities.find((ability) => ability.name === name)?.spellSchool
-      // And the spell's own talents: Shadow Mastery, Contagion, Emberstorm.
-      return (school ? schoolMultiplier(school) : 1) * (talentsOn(name)?.damageMultiplier ?? 1)
+      const spell = talentsOn(name)
+      const school = spell?.ability.spellSchool
+      // And the spell's own talents (Shadow Mastery, Contagion, Emberstorm), and what the boss's level resists of it.
+      return (
+        (school ? schoolMultiplier(school) : 1) *
+        (spell?.damageMultiplier ?? 1) *
+        (1 + hitOn(name) * (spell?.freeCopy ?? 0)) *
+        resistOn(spell?.ability)
+      )
     }
     const dotDps =
-      rotation.dots.reduce((sum, dot) => sum + dot.dps * schoolFactor(dot.name), 0) * spellHitChance * shared
+      rotation.dots.reduce((sum, dot) => sum + dot.dps * schoolFactor(dot.name) * hitOn(dot.name), 0) * shared
     const fillerDps =
-      (rotation.filler ? rotation.filler.dps * schoolFactor(rotation.filler.name) : 0) * spellHitChance * shared
+      (rotation.filler ? rotation.filler.dps * schoolFactor(rotation.filler.name) * hitOn(rotation.filler.name) : 0) * shared
 
     // The charges spent on one spell of the rotation: Inner Focus before Mind Blast, Amplify Curse before Curse of Agony.
     for (const cooldown of oneCharge) {
@@ -2043,8 +2065,8 @@ function calculateCasterDps(
           // Periodic damage does not crit in TBC, so a charge on a DoT reads no crit.
           critChance:
             ability.effectType === 'Direct Damage' ? Math.min(1, spellCritChance + (talentsOn(ability.name)?.critChance ?? 0)) : 0,
-          hitChance: spellHitChance,
-          critMultiplier: spellCritMultiplierWith(SPELL_CRIT_DAMAGE_MULTIPLIER, talentsOn(ability.name)?.critBonus ?? 0),
+          hitChance: hitOn(ability.name),
+          critMultiplier: spellCritWorth(SPELL_CRIT_DAMAGE_MULTIPLIER, talentsOn(ability.name)),
           castSeconds: Math.max(ability.gcdSeconds || 1.5, ability.castTimeSeconds) / (1 + hastePercent),
           gcdSeconds,
           streamDps: 0,
@@ -2062,7 +2084,7 @@ function calculateCasterDps(
     casterSources = [
       ...rotation.dots.map((dot) => ({
         name: dot.name,
-        dps: dot.dps * schoolFactor(dot.name) * spellHitChance * shared + charged(dot.name),
+        dps: dot.dps * schoolFactor(dot.name) * hitOn(dot.name) * shared + charged(dot.name),
       })),
       ...(rotation.filler ? [{ name: rotation.filler.name, dps: fillerDps + charged(rotation.filler.name) }] : []),
     ]
@@ -2070,7 +2092,7 @@ function calculateCasterDps(
     for (const dot of rotation.dots) {
       breakdown.push({
         label: `${dot.name} DPS`,
-        value: round(dot.dps * schoolFactor(dot.name) * spellHitChance * shared + charged(dot.name)),
+        value: round(dot.dps * schoolFactor(dot.name) * hitOn(dot.name) * shared + charged(dot.name)),
       })
     }
     if (rotation.filler) {

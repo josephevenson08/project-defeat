@@ -7,7 +7,7 @@ import { normalizeGearForCharacter } from '../src/domain/gear/characterItemRules
 import { emptyGear } from '../src/domain/gear/slotCompatibility'
 import { defaultSimulationTarget } from '../src/domain/simulation/sampleEncounters'
 import { deriveTalentModifiers } from '../src/domain/talents/talentModifiers'
-import { specTrust, trustRange } from '../src/features/simulator/bestCase'
+import { namedAbove, specTrust, trustRange } from '../src/features/simulator/bestCase'
 import { calculateSimulation } from '../src/features/simulator/calculateSimulation'
 import { calculateStats } from '../src/features/stats/calculateStats'
 
@@ -61,7 +61,7 @@ async function engineScore(page: Page) {
   return result.score
 }
 
-test('the trust panel’s data: every DPS spec’s best case against the logs, 1.00× to 1.81× low', () => {
+test('the trust panel’s data: every DPS spec’s best case against the logs, fifteen below and four above', () => {
   const rows = specTrust()
   expect(rows, 'all 20 DPS specs').toHaveLength(20)
   const fury = rows.find((row) => row.className === 'Warrior' && row.spec === 'Fury')!
@@ -73,23 +73,28 @@ test('the trust panel’s data: every DPS spec’s best case against the logs, 1
   // Warcraft Logs' Phase 2 95th percentile (2026-11-02); archon's 2,053 until then was the same measure.
   expect(fury.dps).toBe(2069)
 
-  const { low, high, worst } = trustRange(rows)
+  const { below, above, high, worst } = trustRange(rows)
   // 1.05 until the Hunters' off hand took the guide's enchant (2026-10-20): Marksmanship, the
   // lowest, went from 1,275.7 to 1,284.1 against its 1,341. 1.04 until Subtlety was measured at a
   // Subtlety build (2026-10-31): 1,267.3 against its 1,292. 1.02 until the references became Warcraft
   // Logs' Phase 2 95th percentiles (2026-11-02), and 1.07 until the physical debuffs went in the same
   // day: Subtlety, 1,388.2 against 1,391, is lowest now, with Marksmanship's thin reference left out.
-  expect(low.toFixed(2)).toBe('1.00')
+  // 1.01 since a poison is partly resisted as any spell is (2027-01-01): 1,384.
+  expect(below.at(-1)!.ratio.toFixed(2)).toBe('1.01')
   // 2.13 (Destruction) until the school debuffs (2026-11-01): Improved Scorch and Misery reach its Fire.
   // 1.91 until the class cooldowns (2026-11-02): Arcane Power and Icy Veins. 1.82 until the one-charge
   // cooldowns (2026-12-12): Presence of Mind, 1,147.4 to 1,153.1.
-  expect(high.toFixed(2)).toBe('1.81')
-  // Computed, so it follows the model. The prototype's hand-written panel still named Demonology.
-  expect(`${worst.spec} ${worst.className}`).toBe('Arcane Mage')
-  for (const row of rows) {
-    if (row.thin) continue
-    expect(row.best, `${row.spec} ${row.className} reads above its reference`).toBeLessThan(row.dps)
-  }
+  // 1.81 (Arcane) until the casters' spell talents (2027-01-01) took it to 1.64; partial resists, the same
+  // day, took 6% off Demonology, which is the lowest now.
+  expect(high.toFixed(2)).toBe('1.72')
+  // Computed, so it follows the model.
+  expect(`${worst.spec} ${worst.className}`).toBe('Demonology Warlock')
+  /*
+   * Four read above since those talents were priced. `tests/planner.spec.ts` holds why that is not a
+   * double count: wowsims is above the logs for the same four, and above this model on its own stats.
+   */
+  expect(below).toHaveLength(15)
+  expect(namedAbove(above)).toBe('Frost Mage 1.43×, Fire Mage 1.30×, Balance Druid 1.13×, Elemental Shaman 1.07×')
   // The one thin reference is Marksmanship's, and the range leaves it out (the owner's call, 2026-11-02).
   expect(rows.filter((row) => row.thin).map((row) => `${row.spec} ${row.className}`)).toEqual(['Marksmanship Hunter'])
 })
@@ -153,9 +158,11 @@ test('the trust panel lists all 20 DPS specs with yours marked, and the range is
   await expect(trust.locator('li')).toHaveCount(20)
   await expect(trust.locator('li[aria-current="true"]')).toHaveCount(1)
   await expect(trust.locator('li[aria-current="true"]')).toContainText('Fury Warrior')
-  await expect(trust).toContainText('it reads 1.00× to 1.81× low')
-  await expect(page.getByTestId('simulation-range')).toContainText('the model reads 1.00× to 1.81× low')
-  await expect(page.getByTestId('simulation-range')).toContainText('Lowest today: Arcane Mage')
+  await expect(trust).toContainText('Of the 19 DPS specs with a firm reference, 15 read below their players, by up to 1.72×, and 4 above them (Frost Mage 1.43×')
+  const range = page.getByTestId('simulation-range')
+  await expect(range).toContainText('15 read below their players, by up to 1.72× (Demonology Warlock)')
+  await expect(range).toContainText('4 read above them: Frost Mage 1.43×, Fire Mage 1.30×, Balance Druid 1.13×, Elemental Shaman 1.07×')
+  await expect(range).toContainText('wowsims reads above the logs for the same specs')
 
   // The rotation count is the ability catalogue's, not a sentence written by hand.
   const counts = tbcClasses.flatMap((entry) => entry.specs.map((spec) => getRotationAbilities(entry.className, spec).length))

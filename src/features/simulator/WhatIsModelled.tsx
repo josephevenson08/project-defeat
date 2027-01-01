@@ -1,7 +1,7 @@
 import { Panel } from '../../components/layout/Panel'
 import { getRotationAbilities } from '../../domain/abilities'
 import { tbcClasses } from '../../domain/character/tbcClasses'
-import { specTrust, trustRange } from './bestCase'
+import { namedAbove, specTrust, trustRange } from './bestCase'
 import { DPS_REFERENCE_PHASE } from '../../domain/simulation/dpsReference'
 
 /**
@@ -28,7 +28,7 @@ const rotationCoverage = tbcClasses
  * makes the sentence plainly false to whoever adds it.
  */
 export function WhatIsModelled() {
-  const { low, high, worst } = trustRange()
+  const { below, above, high, worst } = trustRange()
   const thinRows = specTrust().filter((row) => row.thin)
   const thinCount = thinRows.length
   const firmCount = specTrust().length - thinCount
@@ -58,6 +58,11 @@ export function WhatIsModelled() {
             <li>Feral&apos;s Rake and Rip bleeds (their ticks ignore armor), and Feral Attack Power on the weapons that carry it.</li>
             <li>Slice and Dice for every rogue, Combat Potency, and Instant and Deadly poisons on the spell table.</li>
             <li>Talents reach all {specs} specs; spells record a damage school, so Demonic Sacrifice applies per spell.</li>
+            <li>
+              The talents that change particular spells, for warlocks, mages, shamans, priests and druids: Ruin, Ignite, Lightning
+              Overload, Shadowform, Nature&apos;s Grace and the rest, each on the spells it names.
+            </li>
+            <li>Partial resists: a boss three levels up takes 6% off every spell that does not also slow.</li>
           </ul>
         </div>
         <div className="sim-model-no">
@@ -76,11 +81,10 @@ export function WhatIsModelled() {
               exception: what it spends above its regeneration comes back through Life Tap, and each tap costs a global. Aspect of the
               Viper, Judgement of Wisdom, Shamanistic Rage and potions are unmodelled.
             </li>
-            <li>Caster estimates model their signature spells only: no cooldowns, procs, downranking or multi-spell priority.</li>
+            <li>Caster estimates model their signature spells only: no downranking or multi-spell priority, and cooldowns are averaged.</li>
             <li>
-              A named list of talent groups is still refused; per-spell effects such as Ignite, Shadow Weaving and every &ldquo;Improved
-              &lt;nuke&gt;&rdquo; lead it. The warlock&apos;s are priced (Bane, Ruin, Shadow Mastery and the rest). Expect a talented
-              estimate to read low, casters most.
+              A named list of talent groups is still refused, each with its reason on the Talents tab: what needs a fight played out moment
+              by moment, and the melee abilities&apos; own talents.
             </li>
             <li>No multi-iteration variance and no result charts, so every number is a point estimate.</li>
             <li>Bestial Wrath and Mangle are still missing; Flametongue and Elemental Weapons are not applied.</li>
@@ -88,9 +92,12 @@ export function WhatIsModelled() {
         </div>
       </div>
       <p className="sim-quote" data-testid="simulation-range">
-        Measured against Warcraft Logs&apos; Phase {DPS_REFERENCE_PHASE} 95th percentiles for the {firmCount} DPS specs with a firm reference, the model reads{' '}
-        <b>{low.toFixed(2)}×</b> to <b>{high.toFixed(2)}×</b> low, and none may read above its reference. Lowest today: {worst.spec}{' '}
-        {worst.className}.{thinNames ? ` ${thinNames} ${thinCount === 1 ? 'is' : 'are'} left out: too few parses of a spec raiders were told not to play.` : ''}
+        Measured against Warcraft Logs&apos; Phase {DPS_REFERENCE_PHASE} 95th percentiles for the {firmCount} DPS specs with a firm reference, {below.length} read{' '}
+        below their players, by up to <b>{high.toFixed(2)}×</b> ({worst.spec} {worst.className}).
+        {above.length
+          ? ` ${above.length} read above them: ${namedAbove(above)}. A best case never moves and never runs out of mana, and wowsims reads above the logs for the same specs.`
+          : ''}
+        {thinNames ? ` ${thinNames} ${thinCount === 1 ? 'is' : 'are'} left out: too few parses of a spec raiders were told not to play.` : ''}
       </p>
       <p className="sim-small">
         The tab is shown for the DPS specs (Physical DPS and Caster DPS) by the owner&apos;s call on 2026-08-21. Healer and Tank math is

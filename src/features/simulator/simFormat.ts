@@ -44,7 +44,7 @@ export function versusObserved(className: TbcClass, spec: TbcSpec, scoreExact: n
         ? `${ratio.toFixed(2)}× below the 95th percentile of ${specPlayers(className, spec)}`
         : reference.thin
           ? `${(1 / ratio).toFixed(2)}× above the 95th percentile of ${specPlayers(className, spec)}, a thin reference (${reference.thin})`
-          : `${(1 / ratio).toFixed(2)}× above the 95th percentile of ${specPlayers(className, spec)}, which the model should never be`,
+          : `${(1 / ratio).toFixed(2)}× above the 95th percentile of ${specPlayers(className, spec)}, which an estimate that never moves or runs out of mana can be`,
   }
 }
 

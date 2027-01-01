@@ -1,3 +1,4 @@
+import { getSignatureAbility } from '../abilities'
 import { getActiveRacialTraits } from '../character/applyRacialTraits'
 import type { CharacterProfile, CharacterRole } from '../character/characterTypes'
 import { getBuffById } from '../buffs/sampleBuffs'
@@ -9,6 +10,7 @@ import { computeBaseMissChance, computeSkillDiff } from './attackTable'
 import { RATING_PER_PERCENT } from './combatConstants'
 import type { SimulationTarget } from './encounterTypes'
 import { computeBaseSpellMissChance } from './spellTable'
+import { spellHitTalents } from './spellTalents'
 
 /**
  * The hit cap, for every spec: how much hit rating the gear has to bring before nothing the spec
@@ -21,7 +23,9 @@ import { computeBaseSpellMissChance } from './spellTable'
  *   swings from two weapons miss far more, so for a dual-wielder hit past this still pays.
  * - **Ranged attacks** (Hunters): the ranged table's miss chance, the same base, with Surefooted.
  * - **Spells** (casters): the spell table's miss chance down to its 1% floor, less talent hit, Inspiring
- *   Presence and spell-hit buffs such as Totem of Wrath.
+ *   Presence and spell-hit buffs such as Totem of Wrath. Talent hit includes what a talent gives the
+ *   spec's own spell (Arcane Focus, Shadow Focus, Elemental Precision), since 2027-01-01: an Arcane Mage
+ *   with Arcane Focus 5/5 needs 76 rating, not 202.
  * - **Healers** have no cap: a heal cannot miss.
  */
 export type HitCapKind = 'special' | 'ranged' | 'spell'
@@ -73,6 +77,10 @@ export function hitCapFor({ character, role, gear, talentPoints, activeBuffIds, 
 
   const sources: HitCapSource[] = []
   for (const { talent, value } of talentSourcesOf(talentPoints, kind === 'spell' ? 'spellHitChance' : 'meleeHitChance')) {
+    sources.push({ kind: 'talent', name: talent, percent: percent(value) })
+  }
+  const signature = kind === 'spell' ? getSignatureAbility(character.className, character.spec) : undefined
+  for (const { talent, value } of signature ? spellHitTalents(signature, character.className, talentPoints) : []) {
     sources.push({ kind: 'talent', name: talent, percent: percent(value) })
   }
   // Racials and buffs grant rating, which comes off the cap at the rate it is converted at.
