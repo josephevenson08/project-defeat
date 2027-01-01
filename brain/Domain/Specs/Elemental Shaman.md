@@ -20,7 +20,7 @@ tags: [brain/domain, domain/spec, role/Caster-DPS]
 - Spell power coefficient: 0.794 (basis: hardcoded exception)
 - Cost: 300 Mana
 
-> Elemental is a Lightning Bolt filler spec, with Chain Lightning (rank 6, spell 25442, 2.0s cast, 6s cooldown, 734-838, coefficient ~0.641-0.651) fired on cooldown and Earth Shock/Flame Shock woven in, plus a totem set to maintain. Lightning Overload procs free half-damage copies of Lightning Bolt, which meaningfully raises effective throughput above what a single-cast model predicts. Minor source conflict on Chain Lightning: wowsims uses 0.651, TBC server data uses 0.641 — this does not affect the Lightning Bolt value used here, where both sources agree on 0.794.
+> Elemental is a Lightning Bolt filler spec, with Chain Lightning (rank 6, spell 25442, 2.0s cast, 6s cooldown, 734-838, coefficient ~0.641-0.651) fired on cooldown and Earth Shock/Flame Shock woven in, plus a totem set to maintain. Lightning Overload procs free half-damage copies of Lightning Bolt, priced at its average since 2027-01-01 (`spellTalents.ts`). Minor source conflict on Chain Lightning: wowsims uses 0.651, TBC server data uses 0.641 — this does not affect the Lightning Bolt value used here, where both sources agree on 0.794.
 
 ## Best in slot
 

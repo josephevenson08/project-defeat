@@ -50,22 +50,37 @@
 
   *(This bullet said only Terestian's Stranglestaff carried the stat until 2026-09-10. That was true
   when written and became false when the catalogue was re-ingested.)*
-- Caster and healer estimates model one real signature ability per spec rather than a rotation — no
-  cooldowns, procs, downranking, or multi-spell priority.
+- Caster and healer estimates model one real signature ability per spec rather than a rotation, the five
+  rotation specs aside — no downranking or multi-spell priority. Cooldowns are averaged (below), and the
+  procs priced are the talents' whose average is exact (Ignite, Lightning Overload, Nature's Grace).
+- **No caster but the warlock pays for mana.** The mage, shaman, priest and druid estimates cast their
+  spell for the whole fight. Against wowsims' own stats that is right for a fight of a minute or two and
+  too generous for five: its Fire Mage runs dry there, and this one cannot.
 - No multi-iteration variance and no result charts, so every number is a point estimate.
 - **Talents reach all 27 specs, but coverage is not completeness.** 579 talents are ingested across
   all nine classes, and since 2026-08-21 their machine-readable effects reach the always-visible stat
   rail, the gear rankings and the upgrade finder as well as the estimate. **A named list of talent
   groups is still refused**, each with a reason — the count is asserted from the data rather than
   written here, because the figure that used to sit in this sentence went stale the moment the ingest
-  changed. **One kind dominates now**: per-spell effects (Ignite, Shadow Weaving, every
-  "Improved &lt;nuke&gt;"). The warlock's are priced since 2026-12-14 (`spellTalents.ts`: Bane,
-  Shadow and Flame, Devastation, Ruin, Improved Immolate, Emberstorm, Shadow Mastery, Contagion,
-  Empowered Corruption), read from wowsims' spell files and the tooltips; where the two disagree
-  the tooltip wins, and the entry says so. The other classes' are next. The stat-pipeline
+  changed. What is left needs a fight played out moment by moment, or changes one melee ability. **The
+  talents that change particular spells are priced** in `spellTalents.ts`, the warlock's since
+  2026-12-14 (Bane, Ruin, Shadow Mastery and the rest) and the mage's, shaman's, priest's and druid's
+  since 2027-01-01 (Ignite, Empowered Frostbolt, Lightning Overload, Shadowform, Wrath of Cenarius and
+  the rest), read from wowsims' spell files and the tooltips; where the two disagree
+  the tooltip wins, and the entry says so. The stat-pipeline
   effects this sentence used to name alongside them — Toughness, Vitality, Divine Strength — stopped
   being refused on 2026-08-21 when talents reached `calculateStats`, and a test now fails if any
-  refusal still claims otherwise. **Expect a talented estimate to read low**, especially for casters.
+  refusal still claims otherwise. **Expect a melee estimate to read low, and a mage, Elemental or Balance
+  one to read high** (next point).
+- **Four casters read above their players** (since 2027-01-01, when their spell talents were priced):
+  Frost 1,648 against a 95th percentile of 1,152, Fire 1,874 against 1,436, Balance 1,592 against 1,408
+  and Elemental 1,533 against 1,429. It was checked for something counted twice: wowsims' stored results
+  are above the same percentiles for the same four, and on wowsims' own stats this model reads below
+  wowsims (over five minutes Fire reads 8% above it, because theirs runs out of mana). What is left is what a best case is: every buff, no movement, mana that never runs out. Read
+  those four as a ceiling.
+- **Partial resists are an average** (since 2027-01-01): a boss three levels up takes 6% off every spell
+  that is not all-or-nothing (Frostbolt and Mind Flay are), a Rogue's poisons and a Paladin's seals
+  included. The Felguard's attacks are physical and take none. No boss has resistance of its own here.
 - **Spells record a damage school**, sourced per ability rather than guessed from the class. That is
   what lets a school-scoped bonus like Demonic Sacrifice apply to the right spells and no others.
 - **A Demonology warlock's Felguard is modelled**, scaling off 57% of the owner's spell power rather
@@ -92,8 +107,8 @@
   cooldowns (since 2026-12-12: Combustion, Elemental Mastery, Nature's Swiftness, Presence of Mind,
   Inner Focus, Amplify Curse) are each priced as what they add to one cast, once per cooldown, on the
   spell they are spent on. Cold Blood and Shadowstep are still refused: the rogue estimate casts none
-  of the finishers Cold Blood is spent on, and either would put Assassination (1,423 against 1,434) or
-  Subtlety (1,388 against 1,391) above its reference, which is the owner's call. Pets whose damage is
+  of the finishers Cold Blood is spent on, and either would put Assassination (1,418 against 1,434) or
+  Subtlety (1,384 against 1,391) above its reference, which is the owner's call. Pets whose damage is
   unread (Water Elemental, Fire Elemental Totem, Force of Nature, Shadowfiend) are out. The racials
   follow the same rule since 2026-12-12: Blood Fury's stats at duration ÷ cooldown, in its three class
   versions, and Berserking at 10%, its full-health figure; its 30% when badly hurt is not priced.

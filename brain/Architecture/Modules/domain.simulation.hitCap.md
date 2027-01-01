@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/simulation/hitCap.ts
-lines: 139
+lines: 147
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.simulation.hitCap
 
-`src/domain/simulation/hitCap.ts` · **domain** layer · 139 lines
+`src/domain/simulation/hitCap.ts` · **domain** layer · 147 lines
 
 From the top of the file:
 
@@ -23,7 +23,9 @@ From the top of the file:
 >   swings from two weapons miss far more, so for a dual-wielder hit past this still pays.
 > - **Ranged attacks** (Hunters): the ranged table's miss chance, the same base, with Surefooted.
 > - **Spells** (casters): the spell table's miss chance down to its 1% floor, less talent hit, Inspiring
->   Presence and spell-hit buffs such as Totem of Wrath.
+>   Presence and spell-hit buffs such as Totem of Wrath. Talent hit includes what a talent gives the
+>   spec's own spell (Arcane Focus, Shadow Focus, Elemental Precision), since 2027-01-01: an Arcane Mage
+>   with Arcane Focus 5/5 needs 76 rating, not 202.
 > - **Healers** have no cap: a heal cannot miss.
 
 ## Exports
@@ -34,6 +36,7 @@ From the top of the file:
 
 ## Imports
 
+- [[domain.abilities.index]] — `src/domain/abilities/index.ts`
 - [[domain.buffs.sampleBuffs]] — `src/domain/buffs/sampleBuffs.ts`
 - [[domain.buffs.sampleTargetDebuffs]] — `src/domain/buffs/sampleTargetDebuffs.ts`
 - [[domain.character.applyRacialTraits]] — `src/domain/character/applyRacialTraits.ts`
@@ -43,6 +46,7 @@ From the top of the file:
 - [[domain.simulation.combatConstants]] — `src/domain/simulation/combatConstants.ts`
 - [[domain.simulation.encounterTypes]] — `src/domain/simulation/encounterTypes.ts`
 - [[domain.simulation.spellTable]] — `src/domain/simulation/spellTable.ts`
+- [[domain.simulation.spellTalents]] — `src/domain/simulation/spellTalents.ts`
 - [[domain.talents.talentModifiers]] — `src/domain/talents/talentModifiers.ts`
 - [[domain.talents.talentTypes]] — `src/domain/talents/talentTypes.ts`
 

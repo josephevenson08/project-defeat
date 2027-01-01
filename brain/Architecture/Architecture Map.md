@@ -158,7 +158,7 @@ Per-feature panels plus the calculation functions that drive them. This is where
 Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `features` or `components`, which is what keeps the domain reusable.
 
 - [[domain.abilities.abilityTypes]] · 16 importers
-- [[domain.abilities.index]] · 4 importers
+- [[domain.abilities.index]] · 5 importers
 - [[domain.abilities.sampleSignatureAbilities]] · 2 importers
 - [[domain.abilities.signatureAbilitiesDruid]] · 1 importers
 - [[domain.abilities.signatureAbilitiesHunter]] · 1 importers
@@ -292,7 +292,7 @@ Typed TBC knowledge: rules, formulas, and data. Nothing here imports from `featu
 - [[domain.simulation.sliceAndDice]] · 1 importers
 - [[domain.simulation.specialAttacks]] · 1 importers
 - [[domain.simulation.spellTable]] · 2 importers
-- [[domain.simulation.spellTalents]] · 1 importers
+- [[domain.simulation.spellTalents]] · 2 importers
 - [[domain.simulation.warlockPet]] · 1 importers
 - [[domain.simulation.weaponImbues]] · 1 importers
 - [[domain.stats.describeStats]] · 5 importers

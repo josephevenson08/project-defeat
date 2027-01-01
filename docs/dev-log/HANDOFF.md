@@ -1,6 +1,6 @@
 # Project Defeat — handoff
 
-**Started 2026-08-09, substantially rewritten 2026-08-15, current to 2026-12-24 (the port complete and live; the move to Phase 4 waits on Wowhead pages the owner saves by hand).** A self-contained brief for picking
+**Started 2026-08-09, substantially rewritten 2026-08-15, current to 2027-01-01 (the port complete and live; the move to Phase 4 waits on Wowhead pages the owner saves by hand).** A self-contained brief for picking
 this up in a fresh chat. If `git log` disagrees with this file, trust git.
 
 **Start here:** read "Where this is right now", directly below. It covers everything needed to continue. The port's
@@ -10,14 +10,29 @@ further down this file is the record of how earlier decisions were reached, newe
 
 ---
 
-## Where this is right now (2026-12-24 — READ THIS FIRST)
+## Where this is right now (2027-01-01 — READ THIS FIRST)
 
 ### For the next chat, in one paragraph
 
-**The app is finished and live for Phase 2; the open work is moving it to Phase 4, and that waits on saved Wowhead pages.** The redesign port is complete (see "Where this was on 2026-10-24" below). The plan is [`PLAN_FOR_CURRENT_ITERATION.md`](../../PLAN_FOR_CURRENT_ITERATION.md), kept current by a scheduled run each morning (Day 49 on 2026-12-21). **Track A** (packages 1 to 3: one phase module, room in the types, a catalogue spot-check) is built and merged into `main`. **Track B** (the new loot, rankings and tier lists) needs Wowhead's pages, and Wowhead refuses the ingest scripts, so the owner saves them by hand; they are in a ZIP on the owner's other computer, to be dropped in the owner's Downloads folder. While that waits, whole-app search (Ctrl K), a Discord bot and three Gear tab fixes were built; each has a section below. **Sunwell is dated 2027-01-14**, about three weeks out. **The owner has given standing permission to commit and push finished work**; pushing `main` redeploys the live site.
+**The app is finished and live for Phase 2; the open work is moving it to Phase 4, and that waits on saved Wowhead pages.** The redesign port is complete (see "Where this was on 2026-10-24" below). The plan is [`PLAN_FOR_CURRENT_ITERATION.md`](../../PLAN_FOR_CURRENT_ITERATION.md), kept current by a scheduled run each morning (Day 60 on 2027-01-01). **Track A** (packages 1 to 3: one phase module, room in the types, a catalogue spot-check) is built and merged into `main`. **Track B** (the new loot, rankings and tier lists) needs Wowhead's pages, and Wowhead refuses the ingest scripts, so the owner saves them by hand; they are in a ZIP on the owner's other computer, to be dropped in the owner's Downloads folder. While that waits, whole-app search (Ctrl K), a Discord bot, three Gear tab fixes and the casters' spell talents were built; each has a section below. **Sunwell is dated 2027-01-14**, two weeks out. **The owner has given standing permission to commit and push finished work**; pushing `main` redeploys the live site.
 
-### Next, in order (2026-12-24)
+### Done on 2027-01-01: the other casters' spell talents, partial resists, and four specs above the logs
 
+On the branch `caster-spell-talents`, pushed. **It waits for the owner's word to merge into `main`** (merging redeploys the site), because it lets four specs read above real players, and exempting a spec from that check has always been the owner's call.
+
+- **The mage's, shaman's, priest's and druid's per-spell talents are in `spellTalents.ts`** beside the warlock's: 36 rows, each from the pinned spell file and the tooltip, the tooltip winning where they disagree (Elemental Precision on Frostbolt: wowsims doubles it, the tooltip does not). New kinds of effect: a spell's own hit, a burn that is a share of the crit (Ignite), a free copy (Lightning Overload), a shorter cast after a crit (Nature's Grace), extra ticks and a shorter cooldown.
+- **Partial resists** (`partialResistFactor` in `spellTable.ts`, from wowsims' `spell_resistances.go`): a level 73 boss takes 6% off every spell that is not binary (Frostbolt and Mind Flay are), poisons and seals included. This was a cost left out everywhere, so the warlocks, the rogues and Retribution went down a little.
+- **Survival of the Fittest's 3% to all attributes** is read for Feral (it had been refused as crit reduction only).
+- **The Gear tab's hit cap counts a talent that helps the spec's own spells hit:** Arcane and Shadow need 76 rating, not 202; Fire and Frost 164.
+- **Best cases** (reference): Arcane 1,153 → 1,273 (2,092), Fire 1,112 → 1,874 (1,436), Frost 927 → 1,648 (1,152), Elemental 857 → 1,533 (1,429), Balance 913 → 1,592 (1,408), Shadow 858 → 1,234 (1,337), Destruction 1,643 → 1,544 (1,845), Affliction 1,607 → 1,510 (1,643), Demonology 1,037 → 981 (1,687), Retribution 1,163 → 1,151, Combat 1,432 → 1,427, Assassination 1,423 → 1,418, Subtlety 1,388 → 1,384, Feral 1,115 → 1,127. Fifteen specs read 1.01× to 1.72× low (Demonology lowest), four read above.
+- **Why the four are believed.** wowsims' own stored results are above the same percentiles for the same four, in Phase 1 gear (Fire 1,570, Frost 1,633, Elemental 1,512; Balance 1,439 in Phase 2's). With wowsims' final stats fed into this model, ours over theirs is, at 300 and 60 seconds: Fire 1.08 / 0.83, Frost 0.80 / 0.68, Elemental 0.93 / 0.88, Balance 0.94 / 0.92, Shadow 0.97 / 0.95, Destruction 0.91 / 0.83. Fire's 1.08 is mana: theirs runs out. Both checks are tests now (`wowsimsRuns` in `tests/planner.spec.ts`), and a fifth spec going above fails.
+- **On screen:** the trust panel and "What is modelled" say how many read below and name the ones above, with the reason, all computed (`trustRange`, `namedAbove`).
+- **The 3D scene's device check moved into its lazy chunk** (`unavailable` in `motionLayer.ts`). The scene layer has a 2 KB budget in the main bundle (the owner's, 2026-10-26), and `main` was already at 2,045 of 2,048 bytes: the figure moves by hundreds with unrelated content, and this work tipped it over. It measures 1,796 now with the same test and limit. The switch says "on" for a moment longer before it says "unavailable" on a device that can't run it.
+- **Next in the same vein:** a mana budget for the casters that are not warlocks. It is what would bring the four down in a long fight, and what Arcane (1.64× low) needs before Arcane Blast's stacks can be priced. Then Moonfire and Insect Swarm in Balance's rotation, and the Water Elemental.
+
+### Next, in order (2027-01-01)
+
+0. **Merge `caster-spell-talents`, or not** (above).
 1. **When the owner says the ZIP is here:** unpack it into a new, empty folder (it is downloaded data), move the pages into `tools/ingest/saved-pages/` (ignored by git: the pages are Wowhead's, never commit them), run `node tools/ingest/saved-pages.mjs` and report which of the 47 are missing. Then packages 7 (tier lists, keeping Phase 2's beside the new ones), 6 (Phase 4 guides) and 4 (raid loot); see "Track B" below.
 2. **The Discord bot needs the owner's token** in `discord-bot/.env` (never committed); `discord-bot/SETUP.md` has the steps. Signing in, the link card and the Raspberry Pi files are untested until then.
 3. **Does Karazhan's door still need The Master's Key?** Only someone in the game can settle it. The answer goes in `today` in `sampleAttunements.ts`, and the site and the bot follow.
@@ -126,9 +141,9 @@ The Gear and Ranked Gear tabs offered Phase 2's best as an upgrade on Phase 3 ge
 - **Reissued holiday items are a real gap in *today's* app, not only in the Phase 4 work** (question 31, Days 38 to 40). The Anniversary reissued Brewfest, Midsummer (Ahune) and now Hallow's End rewards under **new item ids at new item levels** — for example the Horseman's Signet Ring at 281911 and The Horseman's Blade at 281923, both item level 141 — and the app holds only the old records. The Ahune items date from the Phase 2 period, so a player wearing one today is wearing something the catalogue cannot name.
   - **This was found independently once before.** On 2026-09-28 the first real in-game export, from the owner's own shaman, carried trinket **281739 — Empty Mug of Direbrew** — and the import reported it as not in the catalogue. The planning run reached the same item from the other direction. Two routes to one gap is the strongest evidence in the plan for answering question 31.
 
-### The suite (2026-12-24)
+### The suite (2027-01-01)
 
-**470 tests** (Edge, 4 workers, 4.5 to 8 minutes depending on what else is running). The last full run was 469 of 470; the one failure was the test's own rounding, fixed and rerun since: a 44px button at a fractional position can measure 43.99976, so the nine 44px checks now ask for 43.99. Two things a fresh checkout can hit: if `three` fails to resolve after a pull, run `npm install`; and `tests/scene.spec.ts` can lose its 15-second wait on a software renderer (SwiftShader) while other tests share the machine, which is not a code fault.
+**473 tests** (Edge, 4 workers, 4.5 to 8 minutes depending on what else is running; longer with the game open). The last full run, 2027-01-01, passed all 473 (6.6 minutes at 3 workers, with the game open). A 44px button at a fractional position can measure 43.99976, so the nine 44px checks now ask for 43.99. Two things a fresh checkout can hit: if `three` fails to resolve after a pull, run `npm install`; and `tests/scene.spec.ts` can lose its 15-second wait on a software renderer (SwiftShader) while other tests share the machine, which is not a code fault.
 
 ### Housekeeping
 
@@ -234,7 +249,7 @@ Each work commit is followed by a "Refresh the daily log" commit.
 
 ### How to check things
 
-- **The app's suite:** `npx playwright test -c playwright.edge.config.ts` (Playwright's own Chromium isn't installed, so it runs on Edge; about 11 minutes, 431 tests; `tests/global-setup.ts` warms the dev server first). Stop any dev server you started first: the suite starts its own on 127.0.0.1:5173.
+- **The app's suite:** `npx playwright test -c playwright.edge.config.ts` (Playwright's own Chromium isn't installed, so it runs on Edge; the count and time are under "The suite" above; `tests/global-setup.ts` warms the dev server first). Stop any dev server you started first: the suite starts its own on 127.0.0.1:5173.
 - **Prototype checks** (`docs/design/prototypes/tabs/checks/`, run from the repo root on Edge): `<step>-handson.mjs a|b|c|p` for each step, with `WIDTH=400` for a phone and `RM=1` for reduced motion; `check-bg.mjs`; `published.mjs` against a local build or the live site (`BASE=`).
 - **Generated prototype data,** to re-run when `src/` changes: `gen-gear-data.mjs`, `gen-talent-data.mjs`, `gen-buff-data.mjs`, `gen-sim-engine.mjs`, `gen-front-data.mjs`, `gen-raid-data.mjs`, `gen-tier-data.mjs`, `gen-prof-data.mjs`; and `npm run brain` for the vault.
 - **Deploy gate:** `tsc -b`, `npm run lint` and `npm run build` run in `deploy.yml` before every deploy.

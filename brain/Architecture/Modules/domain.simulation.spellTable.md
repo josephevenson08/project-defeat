@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/simulation/spellTable.ts
-lines: 36
+lines: 64
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.simulation.spellTable
 
-`src/domain/simulation/spellTable.ts` · **domain** layer · 36 lines
+`src/domain/simulation/spellTable.ts` · **domain** layer · 64 lines
 
 From the top of the file:
 
@@ -19,7 +19,7 @@ From the top of the file:
 
 ## Exports
 
-**function** — `computeBaseSpellMissChance`, `computeSpellCritChance`, `computeSpellHitChance`
+**function** — `computeBaseSpellMissChance`, `computeSpellCritChance`, `computeSpellHitChance`, `partialResistFactor`
 
 ## Imports
 

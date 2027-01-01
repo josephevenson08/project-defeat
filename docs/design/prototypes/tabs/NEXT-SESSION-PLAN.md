@@ -1,6 +1,10 @@
 # Next session plan: owner feedback on the tab prototypes
 
-## ▶ Where we left off (2026-12-14): the warlock's spell talents and Life Tap; start here
+## ▶ Where we left off (2027-01-01): every caster's spell talents, and partial resists; start here
+
+The mage's, shaman's, priest's and druid's talents are priced per spell like the warlock's, a boss resists 6% of what isn't all-or-nothing, and the Gear tab's hit cap counts Arcane Focus, Shadow Focus and Elemental Precision. Frost, Fire, Balance and Elemental read above the logs' 95th percentile now, and wowsims does too. On the branch `caster-spell-talents`, waiting for the owner's word to merge. The figures, the proof and what is next are in [`HANDOFF.md`](../../../dev-log/HANDOFF.md), "Done on 2027-01-01".
+
+## Where we left off (2026-12-14): the warlock's spell talents and Life Tap
 
 Bane, Shadow and Flame, Devastation, Ruin, Improved Immolate, Emberstorm, Shadow Mastery, Contagion and Empowered Corruption are priced per spell (`spellTalents.ts`), Destruction casts wowsims' Shadow Bolt rather than Incinerate, a hybrid DoT's impact crits, and a warlock buys its mana back with Life Tap globals (`lifeTap.ts`), which the talents made necessary by taking two specs over their references. Affliction 1,264 → 1,607, Destruction 1,043 → 1,643, Demonology 974 → 1,037; the range is unchanged at 1.00× to 1.81×. Next: the other casters' per-spell talents in the same table (Arcane, Elemental and Balance read lowest). See the handoff's 2026-12-14 section.
 

@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/abilities/abilityTypes.ts
-lines: 217
+lines: 219
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.abilities.abilityTypes
 
-`src/domain/abilities/abilityTypes.ts` · **domain** layer · 217 lines
+`src/domain/abilities/abilityTypes.ts` · **domain** layer · 219 lines
 
 From the top of the file:
 

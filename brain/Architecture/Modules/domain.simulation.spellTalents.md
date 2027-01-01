@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/simulation/spellTalents.ts
-lines: 235
+lines: 628
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.simulation.spellTalents
 
-`src/domain/simulation/spellTalents.ts` · **domain** layer · 235 lines
+`src/domain/simulation/spellTalents.ts` · **domain** layer · 628 lines
 
 From the top of the file:
 
@@ -22,12 +22,15 @@ From the top of the file:
 > Every effect is per rank. Within a talent ranks add; between talents the multipliers multiply,
 > which is how wowsims writes them (`DamageMultiplier: 1 * (1 + …) * (1 + …)`).
 > 
-> The warlock batch is first, because its spell files were read and every warlock spec casts what
-> it changes. Procs (Improved Shadow Bolt, Nightfall) are not here: they need a timeline.
+> The warlock's came first; the mage's, shaman's, priest's and druid's followed on 2027-01-01.
+> 
+> **A proc is here only where its average is exact.** Ignite's burn is a fixed share of every crit,
+> Lightning Overload a fixed chance on every landed bolt, and Nature's Grace one faster cast per
+> crit, so none of them needs a timeline. Improved Shadow Bolt and Nightfall do, and are not here.
 
 ## Exports
 
-**function** — `impactCoefficient`, `spellCritMultiplierWith`, `talentedSpell`
+**function** — `impactCoefficient`, `spellCritMultiplierWith`, `spellCritWorth`, `spellHitTalents`, `talentedSpell`
 
 **const** — `spellTalents`
 
@@ -40,6 +43,7 @@ From the top of the file:
 
 ## Imported by
 
+- [[domain.simulation.hitCap]] — `src/domain/simulation/hitCap.ts`
 - [[features.simulator.calculateSimulation]] — `src/features/simulator/calculateSimulation.ts`
 
 ## Concepts & phases

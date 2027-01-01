@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/simulator/TrustPanel.tsx
-lines: 66
+lines: 69
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.simulator.TrustPanel
 
-`src/features/simulator/TrustPanel.tsx` · **features** layer · 66 lines
+`src/features/simulator/TrustPanel.tsx` · **features** layer · 69 lines
 
 From the top of the file:
 

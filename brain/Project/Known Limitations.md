@@ -17,11 +17,11 @@ Kept deliberately blunt. A planner that overstates its accuracy is worse than on
 - **No mana-costed ability is capped by mana.** `StatBlock` has no mana field, so the estimate reports the mana per second the modelled rate spends rather than enforcing a pool it would have to invent. It reaches every mana-costed physical ability — the hunter shot that prompted it, and an Enhancement shaman's Stormstrike. The warlock is the exception (2026-12-14): its spend above MP5 comes back through Life Tap, a global a tap (`lifeTap.ts`).
 - The caster and healer paths model one real ability per spec ([[Signature Abilities]]) — cooldowns priced (timed ones averaged, one-charge ones as one better cast per use), but no procs, downranking, or multi-spell priority beyond the five rotation specs.
 - No multi-iteration variance and no result charts, so every number is a point estimate with no error bar.
-- Per-spell caster talents are priced for the warlock only (`spellTalents.ts`, 2026-12-14); the other classes' Improved Fireball, Improved Frostbolt, Lightning Mastery and the like are still refused.
+- Per-spell caster talents are priced for all five caster classes (`spellTalents.ts`; the warlock 2026-12-14, the rest 2027-01-01). Mana is not, outside the warlock's Life Tap, so Fire, Frost, Elemental and Balance read above their 95th percentile: a ceiling, not a parse.
 
 ## Talents
 
-- Talents reach all 27 specs, but **coverage is not completeness**: 99 talent groups are refused by name, each with a reason. A talented estimate reads low, especially for casters.
+- Talents reach all 27 specs, but **coverage is not completeness**: 94 talent groups are refused by name, each with a reason. What is left needs a timeline, or changes one melee ability.
 - Every refusal carries its own reason (per-spell effects, procs, cooldowns, utility). Stat-pipeline talents such as Toughness and Vitality are modelled: talents reach `calculateStats`, and the tank note names what Effective Health reads.
 - **Two talents that raise healing are modelled for their damage half only.** Spiritual Guidance and Lunar Guidance raise spell damage *and* healing in game, but wowsims implements no healer for either class at the pinned commit, so only the sourced half is ingested. A healer estimate reads low by it.
 

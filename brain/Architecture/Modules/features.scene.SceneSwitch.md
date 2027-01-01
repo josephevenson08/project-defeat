@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/scene/SceneSwitch.tsx
-lines: 33
+lines: 35
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.scene.SceneSwitch
 
-`src/features/scene/SceneSwitch.tsx` · **features** layer · 33 lines
+`src/features/scene/SceneSwitch.tsx` · **features** layer · 35 lines
 
 From the top of the file:
 

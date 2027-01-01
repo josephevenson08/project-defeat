@@ -704,9 +704,9 @@ written below each note's manual marker.
   whose stage 2 was rewritten on 2026-08-23 after none of its four specs survived contact — the
   resolver spends a shared budget greedily in priority order, so a second same-resource ability moves
   damage rather than adding it.
-- **Talents reach all 27 specs but a named list of groups is still refused**, dominated by per-spell
-  effects that need a spell school this simulator does not record. The stat-pipeline ones are no
-  longer among them.
+- **Talents reach all 27 specs but a named list of groups is still refused**: what needs a fight played
+  out moment by moment, and the melee abilities' own talents. The stat-pipeline ones and the casters'
+  per-spell ones (`spellTalents.ts`, finished 2027-01-01) are no longer among them.
 - **Two talents that raise healing are modelled for their damage half only.** Spiritual Guidance and
   Lunar Guidance raise spell damage *and* healing in game, but wowsims has no healer implemented for
   either class at the pinned commit, so only the sourced half is ingested. A healer estimate reads low

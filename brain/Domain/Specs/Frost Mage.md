@@ -20,7 +20,7 @@ tags: [brain/domain, domain/spec, role/Caster-DPS]
 - Spell power coefficient: 0.8143 (basis: castTime/3.5)
 - Cost: 330 Mana
 
-> Frost is a Frostbolt-spam spec and is the cleanest fit of any caster for a single-ability model. Frost was not a competitive raid DPS spec in Phase 1/2 (it is generally an Arcane or Fire mage that is brought), so accuracy here matters mostly for completeness. Frostbolt is a binary spell for resistance purposes, which is why Elemental Precision gives it double hit value.
+> Frost is a Frostbolt-spam spec and is the cleanest fit of any caster for a single-ability model. Frost was not a competitive raid DPS spec in Phase 1/2 (it is generally an Arcane or Fire mage that is brought), so accuracy here matters mostly for completeness. Frostbolt is a binary spell for resistance purposes, so it takes no partial resists; wowsims also gives it Elemental Precision twice over for that, which the tooltip does not say, so `spellTalents.ts` gives it once.
 
 ## Best in slot
 

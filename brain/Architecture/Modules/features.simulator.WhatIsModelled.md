@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/simulator/WhatIsModelled.tsx
-lines: 102
+lines: 109
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.simulator.WhatIsModelled
 
-`src/features/simulator/WhatIsModelled.tsx` · **features** layer · 102 lines
+`src/features/simulator/WhatIsModelled.tsx` · **features** layer · 109 lines
 
 From the top of the file:
 

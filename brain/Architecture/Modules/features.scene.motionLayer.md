@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/scene/motionLayer.ts
-lines: 217
+lines: 236
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.scene.motionLayer
 
-`src/features/scene/motionLayer.ts` · **features** layer · 217 lines
+`src/features/scene/motionLayer.ts` · **features** layer · 236 lines
 
 From the top of the file:
 
@@ -28,7 +28,7 @@ From the top of the file:
 
 ## Exports
 
-**function** — `setScene`, `startMotion`
+**function** — `setScene`, `startMotion`, `unavailable`
 
 ## Imports
 

@@ -2,14 +2,14 @@
 type: module
 layer: domain
 source: src/domain/abilities/signatureAbilitiesMage.ts
-lines: 78
+lines: 79
 generated: true
 tags: [brain/architecture, layer/domain]
 ---
 
 # domain.abilities.signatureAbilitiesMage
 
-`src/domain/abilities/signatureAbilitiesMage.ts` · **domain** layer · 78 lines
+`src/domain/abilities/signatureAbilitiesMage.ts` · **domain** layer · 79 lines
 
 _No doc comment at the top of this file._
 

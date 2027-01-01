@@ -20,7 +20,7 @@ tags: [brain/domain, domain/spec, role/Caster-DPS]
 - Spell power coefficient: 1 (basis: hardcoded exception)
 - Cost: 425 Mana
 
-> Fireball is the Fire mage filler. The real rotation also keeps a Scorch stack up for Improved Scorch and weaves Fire Blast, and Fire's damage profile leans heavily on Ignite rolling off crits — none of which a single-ability model captures, so Fire will be understated relative to Frost/Arcane in a crit-heavy setup. Improved Fireball shortens the cast by up to 0.5s; as of patch 2.3 this does not reduce the coefficient, which is why the 3.5s value is safe to keep at 1.0.
+> Fireball is the Fire mage filler. The real rotation also keeps a Scorch stack up for Improved Scorch and weaves Fire Blast, which this does not cast. Ignite is priced on every crit since 2027-01-01 (`spellTalents.ts`). Improved Fireball shortens the cast by up to 0.5s; as of patch 2.3 this does not reduce the coefficient, which is why the 3.5s value is safe to keep at 1.0.
 
 ## Best in slot
 

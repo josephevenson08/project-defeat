@@ -2,14 +2,14 @@
 type: module
 layer: features
 source: src/features/scene/sceneControl.ts
-lines: 157
+lines: 146
 generated: true
 tags: [brain/architecture, layer/features]
 ---
 
 # features.scene.sceneControl
 
-`src/features/scene/sceneControl.ts` · **features** layer · 157 lines
+`src/features/scene/sceneControl.ts` · **features** layer · 146 lines
 
 From the top of the file:
 
@@ -17,7 +17,8 @@ From the top of the file:
 > 
 > **This is the only part of the layer in the main bundle.** `three` and the scene live in
 > `waterScene.ts`, the DOM effects in `motionLayer.ts`, and both are imported on demand, after the
-> first screen is up, so a visitor who never sees the scene never downloads it.
+> first screen is up, so a visitor who never sees the scene never downloads it. The check of the device
+> is in the motion layer too (2027-01-01), which loads first either way: 2 KB is this file's budget.
 > 
 > **Who gets the still backdrop instead** (the `body::before` that step 0 paints for every tab):
 > - **Reduced motion**: nothing loads at all, the scene or the motion, and the switch says why.
