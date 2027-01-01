@@ -3,7 +3,8 @@
  *
  * **This is the only part of the layer in the main bundle.** `three` and the scene live in
  * `waterScene.ts`, the DOM effects in `motionLayer.ts`, and both are imported on demand, after the
- * first screen is up, so a visitor who never sees the scene never downloads it.
+ * first screen is up, so a visitor who never sees the scene never downloads it. The check of the device
+ * is in the motion layer too (2027-01-01), which loads first either way: 2 KB is this file's budget.
  *
  * **Who gets the still backdrop instead** (the `body::before` that step 0 paints for every tab):
  * - **Reduced motion**: nothing loads at all, the scene or the motion, and the switch says why.
@@ -45,6 +46,8 @@ function set(next: SceneState) {
   listeners.forEach((listener) => listener())
 }
 
+const cannot = (why: string) => set({ status: 'unavailable', why })
+
 function readPreference() {
   try {
     return localStorage.getItem(KEY) ?? 'on'
@@ -58,25 +61,6 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 function whenIdle(then: () => void) {
   if ('requestIdleCallback' in window) window.requestIdleCallback(then, { timeout: 2000 })
   else setTimeout(then, 1200)
-}
-
-/** Why this device gets the still backdrop, or nothing when it may run the scene. */
-function unavailable(force: boolean) {
-  const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
-  if (!force) {
-    if (device.connection?.saveData) return 'Data Saver is on'
-    if (device.deviceMemory !== undefined && device.deviceMemory < 4) return 'this device has little memory'
-    if (device.hardwareConcurrency > 0 && device.hardwareConcurrency <= 2) return 'this device has few processor cores'
-  }
-  let gl: WebGL2RenderingContext | null
-  try {
-    gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !force })
-  } catch {
-    gl = null
-  }
-  if (!gl) return force ? 'WebGL is off in this browser' : 'WebGL is off or runs in software here'
-  gl.getExtension('WEBGL_lose_context')?.loseContext()
-  return undefined
 }
 
 function sync() {
@@ -103,32 +87,37 @@ function sync() {
     set({ status: 'off' })
     return
   }
-  const why = unavailable(preference === 'force')
-  if (why) {
-    set({ status: 'unavailable', why })
-    return
+  const force = preference === 'force'
+  const failed = () => {
+    if (ticket === run) cannot('the scene could not load')
   }
   set({ status: 'loading' })
-  whenIdle(() => {
-    Promise.all([import('./waterScene'), layer])
-      .then(([water, m]) => {
-        if (ticket !== run) return
-        scene = water.startScene({
-          force: preference === 'force',
-          onFail: (reason) => {
-            if (ticket !== run) return
-            scene = undefined
-            m.setScene(undefined)
-            set({ status: 'unavailable', why: reason })
-          },
+  layer.then((m) => {
+    if (ticket !== run) return
+    const why = m.unavailable(force)
+    if (why) {
+      cannot(why)
+      return
+    }
+    whenIdle(() => {
+      import('./waterScene')
+        .then((water) => {
+          if (ticket !== run) return
+          scene = water.startScene({
+            force,
+            onFail: (reason) => {
+              if (ticket !== run) return
+              scene = undefined
+              m.setScene(undefined)
+              cannot(reason)
+            },
+          })
+          m.setScene(scene)
+          set({ status: 'on' })
         })
-        m.setScene(scene)
-        set({ status: 'on' })
-      })
-      .catch(() => {
-        if (ticket === run) set({ status: 'unavailable', why: 'the scene could not load' })
-      })
-  })
+        .catch(failed)
+    })
+  }, failed)
 }
 
 /** Once, from `main.tsx`, after the first render. */

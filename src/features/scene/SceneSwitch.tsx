@@ -8,9 +8,11 @@ import { setScenePreference, useSceneState } from './sceneControl'
  */
 export function SceneSwitch() {
   const scene = useSceneState()
+  const why = scene.status === 'unavailable' && scene.why
+  const reduced = scene.status === 'reduced'
   const pressed = scene.status === 'on' || scene.status === 'loading'
-  const fixed = scene.status === 'reduced' || scene.status === 'unavailable'
-  const word = scene.status === 'reduced' ? 'off (reduced motion)' : scene.status === 'unavailable' ? 'unavailable' : pressed ? 'on' : 'off'
+  const fixed = reduced || !!why
+  const word = why ? 'unavailable' : pressed ? 'on' : reduced ? 'off (reduced motion)' : 'off'
 
   return (
     <button
@@ -18,7 +20,7 @@ export function SceneSwitch() {
       className="scene-switch"
       aria-pressed={pressed}
       aria-disabled={fixed || undefined}
-      title={scene.status === 'unavailable' ? `The still backdrop instead: ${scene.why}.` : undefined}
+      title={why ? `The still backdrop instead: ${why}.` : undefined}
       onClick={() => {
         if (!fixed) setScenePreference(!pressed)
       }}
@@ -26,7 +28,7 @@ export function SceneSwitch() {
       data-status={scene.status}
     >
       3D scene: {word}
-      {scene.status === 'unavailable' && <span className="visually-hidden">, {scene.why}</span>}
+      {why && <span className="visually-hidden">, {why}</span>}
     </button>
   )
 }

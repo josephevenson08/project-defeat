@@ -27,6 +27,25 @@ const live = new Set<Animation>()
 const observers = new Set<IntersectionObserver>()
 let swellTimer: ReturnType<typeof setTimeout> | undefined
 
+/** Why this device gets the still backdrop, or nothing when it may run the scene. */
+export function unavailable(force: boolean) {
+  const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
+  if (!force) {
+    if (device.connection?.saveData) return 'Data Saver is on'
+    if (device.deviceMemory !== undefined && device.deviceMemory < 4) return 'this device has little memory'
+    if (device.hardwareConcurrency > 0 && device.hardwareConcurrency <= 2) return 'this device has few processor cores'
+  }
+  let gl: WebGL2RenderingContext | null
+  try {
+    gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !force })
+  } catch {
+    gl = null
+  }
+  if (!gl) return force ? 'WebGL is off in this browser' : 'WebGL is off or runs in software here'
+  gl.getExtension('WEBGL_lose_context')?.loseContext()
+  return undefined
+}
+
 export function setScene(next: SceneHandle | undefined) {
   scene = next
 }
